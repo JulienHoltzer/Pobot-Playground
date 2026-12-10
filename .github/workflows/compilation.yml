@@ -1,0 +1,128 @@
+# Vérifie que les sketches Arduino et les projets AVR compilent encore
+# avec les outils actuels. Les projets exclus sont listés dans README.md
+# (section « État de la compilation »).
+name: Compilation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  arduino:
+    name: Sketches Arduino (Uno)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          enable-warnings-report: true
+          libraries: |
+            - name: Servo
+            - name: MsTimer2
+            - name: LiquidCrystal
+            - name: LiquidCrystal I2C
+            - name: Firmata
+            - name: Stepper
+            - source-path: bibliotheques-tierces/arduino/LCD4884
+          sketch-paths: |
+            - plateformes/arduino/ateliers/SerialServo_JHR
+            - plateformes/arduino/ateliers/Servo_testJHR
+            - plateformes/arduino/ateliers/Test_integer
+            - plateformes/arduino/ateliers/Visualisation_IMU_JHR
+            - plateformes/arduino/ateliers/WineDemo_JHR
+            - plateformes/arduino/ateliers/XBee_Test_01
+            - plateformes/arduino/ateliers/test_blinkm_001
+            - plateformes/arduino/ateliers/ultrasonic_01
+            - plateformes/arduino/demos/BlinkWineDemo
+            - plateformes/arduino/demos/IHM2_0
+            - plateformes/arduino/outils/FirmataInterrupt
+            - plateformes/arduino/outils/OscilloAnalog3D_JHR
+            - plateformes/arduino/outils/OscilloAnalog_JHR
+            - plateformes/arduino/tests-simples/AcceleroDump
+            - plateformes/arduino/tests-simples/BlinkRGBPWM
+            - plateformes/arduino/tests-simples/BlinkTuto
+            - plateformes/arduino/tests-simples/BuzzerAnalog
+            - plateformes/arduino/tests-simples/Detect_Connection
+            - plateformes/arduino/tests-simples/DigitalOutput
+            - plateformes/arduino/tests-simples/Flexible
+            - plateformes/arduino/tests-simples/FonduEnchaineRGB
+            - plateformes/arduino/tests-simples/InterruptExternes
+            - plateformes/arduino/tests-simples/LampesBoutons
+            - plateformes/arduino/tests-simples/LedsRGB
+            - plateformes/arduino/tests-simples/LedsRGB2
+            - plateformes/arduino/tests-simples/MacroTest
+            - plateformes/arduino/tests-simples/Maximus
+            - plateformes/arduino/tests-simples/Modif_Timer
+            - plateformes/arduino/tests-simples/MotorPotar_001
+            - plateformes/arduino/tests-simples/MotorPotar_002
+            - plateformes/arduino/tests-simples/OptimizationCode
+            - plateformes/arduino/tests-simples/ReedSwitch
+            - plateformes/arduino/tests-simples/ServoPosition
+            - plateformes/arduino/tests-simples/ServoSimple
+            - plateformes/arduino/tests-simples/Sharp_I2C_JHR
+            - plateformes/arduino/tests-simples/Sharp_I2C_test_JHR
+            - plateformes/arduino/tests-simples/Sharp_PWM_JHR
+            - plateformes/arduino/tests-simples/TestAnalogWrite
+            - plateformes/arduino/tests-simples/TestBras
+            - plateformes/arduino/tests-simples/TestL298
+            - plateformes/arduino/tests-simples/TestLCD4884
+            - plateformes/arduino/tests-simples/TestLCD48x48
+            - plateformes/arduino/tests-simples/TestLCDKeypadShield
+            - plateformes/arduino/tests-simples/TestLCDi2cB2CQ
+            - plateformes/arduino/tests-simples/TestMMA7260Q
+            - plateformes/arduino/tests-simples/TestMoteurCC
+            - plateformes/arduino/tests-simples/TestMotorKnob
+            - plateformes/arduino/tests-simples/TestReset
+            - plateformes/arduino/tests-simples/TestServo
+            - plateformes/arduino/tests-simples/addition_char
+            - plateformes/arduino/tests-simples/proxir_01
+            - projets/accessoires-wii/arduino/ChuckPID
+            - projets/accessoires-wii/arduino/ChuckServoTest
+            - projets/accessoires-wii/arduino/ChuckWirelessTest
+            - projets/accessoires-wii/arduino/NunchuckPrint
+            - projets/accessoires-wii/arduino/WiiSansFil
+            - projets/accessoires-wii/arduino/WmpTest
+            - projets/cube-capacitif-3d/arduino/Interface3D
+            - projets/cube-capacitif-3d/arduino/Interface3D_JHR
+            - projets/cube-capacitif-3d/arduino/Interface3D_ms
+            - projets/demo-bras-matlog/arduino/test_leds
+            - projets/demo-bras-matlog/arduino/test_servos_bas
+            - projets/easy-bipede/arduino/EasyBipedeSequence
+            - projets/mario-chuck/arduino/MarioChuckDirect
+            - projets/mario-chuck/arduino/MarioChuckMaster
+            - projets/mario-chuck/arduino/MarioChuckSlave
+            - projets/pobot-easy/arduino/AsservissementOdo
+            - projets/pobot-easy/arduino/CalibreOdo
+            - projets/pobot-easy/arduino/CalibreServo
+            - projets/pobot-easy/arduino/CalibreServo2
+            - projets/pobot-easy/arduino/CoupeMed2009
+            - projets/pobot-easy/arduino/EasyLibraryDevelopment
+            - projets/pobot-easy/arduino/FirstDrivePobotEasy
+            - projets/pobot-easy/arduino/FirstTestOdoEasy
+            - projets/pobot-easy/arduino/RegulariteServo
+            - projets/pobot-easy/arduino/SecondTestOdoEasy
+            - projets/pobot-easy/arduino/SharpUsage
+            - projets/pobot-easy/arduino/TelecommandePobotEasy
+            - projets/pobot-easy/arduino/TroisiemeTestOdoEasy
+            - projets/pobot-easy/arduino/VitesseServo
+            - projets/pobot-easy/arduino/VitesseServo2
+            - projets/pobot-easy/arduino/VitesseServo3
+            - projets/tourelle-servo/TourelleServo
+            - projets/tourelle-servo/TourelleServo_JHR
+            - projets/zar-rp5/PremierTestRP5
+            - projets/zar-rp5/SecondTestRP5
+            - projets/zar-rp5/TestVitesseRP5
+
+  avr:
+    name: Projets AVR (avr-gcc)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer avr-gcc et avr-libc
+        run: sudo apt-get update && sudo apt-get install -y gcc-avr avr-libc binutils-avr
+      - name: Récupérer AVRlib (Procyon AVRlib, version maintenue)
+        run: git clone --depth 1 https://github.com/kcozens/avrlib-2014 "$RUNNER_TEMP/avrlib"
+      - name: Compiler les projets AVR
+        run: python3 outils/verifier-avr.py --strict "$RUNNER_TEMP/avrlib" $(cat outils/projets-avr.txt)
