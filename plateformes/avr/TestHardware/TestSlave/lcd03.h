@@ -1,6 +1,6 @@
 /**
  * @author Julien Holtzer pour Association Pobot 2008
- * @version 1.0 (10/11/2007) : création des fonctions
+ * @version 1.0 (10/11/2007) : crÃ©ation des fonctions
  */
 
 

@@ -1,24 +1,24 @@
 /*****************************************************************************
- * DÈmonstration AvrX et AVRlib
+ * D√©monstration AvrX et AVRlib
  * 
  * Exemple d'utilisation conjointe d'AvrX avec AVRlib
  * 
  * Cette application affiche un horloge avec bargraph sur un afficheur LCD 4x20,
- * en utilisant plusieurs t‚ches AvrX, ainsi qu'une communication par sÈmaphore
+ * en utilisant plusieurs t√¢ches AvrX, ainsi qu'une communication par s√©maphore
  * et par message.
  * 
- * Les t‚ches s'exÈcutant sont :
- * - la t‚che horloge, qui gËre le dÈcompte du temps et l'affiche sur le LCD
- * - la t‚che de scrutation du clavier (bouton poussoir de mise en pause)
- * - la t‚che de gestion des actions clavier 
- * - la t‚che de gestion de la mise en pause 
+ * Les t√¢ches s'ex√©cutant sont :
+ * - la t√¢che horloge, qui g√®re le d√©compte du temps et l'affiche sur le LCD
+ * - la t√¢che de scrutation du clavier (bouton poussoir de mise en pause)
+ * - la t√¢che de gestion des actions clavier 
+ * - la t√¢che de gestion de la mise en pause 
  * 
  * Auteur : Eric PASCUAL pour POBOT
  * Cible : ATmega
  * Compilateur : avr-gcc (WinAVR)
  */
 
-#include <avr/io.h>				// dÈfinitions des I/O
+#include <avr/io.h>				// d√©finitions des I/O
 #include <avr/interrupt.h>		// support des interruptions 
 #include <stdlib.h>
 #include <string.h>
@@ -45,30 +45,30 @@ typedef struct {
     unsigned char states;
 } Switch_Message;
 	
-// sÈmaphore de communication
+// s√©maphore de communication
 AVRX_MUTEX(sem) ;
 
 // indicateur de pause
 static volatile u08 clock_paused = 0 ;
-// dÈcompte du temps
+// d√©compte du temps
 static u08 hours = 0, mins = 0, secs = 0;
 
 
 /*
- * Interrupt handler pour le timer principal, utilisÈ pour le cadencement d'AvrX
+ * Interrupt handler pour le timer principal, utilis√© pour le cadencement d'AvrX
  */
 AVRX_SIGINT(SIG_OVERFLOW0)
 {
 	IntProlog();                // commutation en contexte kernel AvrX
-	EndCritical();				// autorise ‡ nouveau les interruptions
-	LED ^= 0x08 ;				// utilisÈ pour calibrer la frÈquence avec un oscillo
+	EndCritical();				// autorise √† nouveau les interruptions
+	LED ^= 0x08 ;				// utilis√© pour calibrer la fr√©quence avec un oscillo
 	TCNT0 = TCNT0_INIT;			// reset du compteur du timer 
     AvrXTimerHandler();         // gestion du temps AvrX
 	Epilog();                   // retour au contexte applicatif
 }
 
 /*
- * Utilitaire de formattage des valeurs affichÈes par l'horloge
+ * Utilitaire de formattage des valeurs affich√©es par l'horloge
  */
 static void display_99_at(u08 value, u08 x, u08 y) {
 	static char buffer[3] ;
@@ -84,19 +84,19 @@ static void display_99_at(u08 value, u08 x, u08 y) {
 } 
 
 /*
- * Remise ‡ zÈro de l'horloge
+ * Remise √† z√©ro de l'horloge
  */
 static void reset_clock(void) {
 	hours = mins = secs = 0 ;
 } 
  
 /*
- * T‚che de gestion du cadencement de l'horloge
+ * T√¢che de gestion du cadencement de l'horloge
  * 
- * PÈriodique, s'excÈutant toute les secondes
+ * P√©riodique, s'exc√©utant toute les secondes
  */
 AVRX_GCC_TASKDEF(clock_task, 24, 1) {
-	// attend le signal de dÈmarrage des t‚ches
+	// attend le signal de d√©marrage des t√¢ches
 	AvrXWaitSemaphore(&sem) ;
 
 	// initialise le LCD
@@ -120,7 +120,7 @@ AVRX_GCC_TASKDEF(clock_task, 24, 1) {
 	lcdGotoXY(15,3) ;
 	lcdDataWrite(7) ;
 	
-	// boucle principale de la t‚che
+	// boucle principale de la t√¢che
     while (1) {
     	if (!clock_paused) {
     		// gestion du temps si l'horloge n'est pas en pause
@@ -142,7 +142,7 @@ AVRX_GCC_TASKDEF(clock_task, 24, 1) {
 	    	display_99_at(mins, 9, 1) ;
 	    	display_99_at(secs, 12, 1) ;
 
-			// affichage du bargraph reprÈsentant les secondes
+			// affichage du bargraph repr√©sentant les secondes
 			lcdGotoXY(5, 3) ;
 			lcdProgressBar(secs, 60, 10) ;
     	}
@@ -156,27 +156,27 @@ AVRX_GCC_TASKDEF(clock_task, 24, 1) {
 }
 
 /*
- * T‚che de scrutation du clavier
+ * T√¢che de scrutation du clavier
  * 
- * PÈriodique, s'excÈutant toute les 1/10e de secondes
+ * P√©riodique, s'exc√©utant toute les 1/10e de secondes
  */
 AVRX_GCC_TASKDEF(keyb_polling_task, 16, 2) {
 	u08 new_state, old_state = 0;
 	static Switch_Message msg ;
 	
     while (1) {
-    	new_state = (~SWITCH) & 0x0f ; 		// lecture de l'Ètat des switches
-    										// NB : Ètat apppuyÈ = 1 ==> inversion des Ètats des pins 
+    	new_state = (~SWITCH) & 0x0f ; 		// lecture de l'√©tat des switches
+    										// NB : √©tat apppuy√© = 1 ==> inversion des √©tats des pins 
     	
-    	if (new_state != old_state) {		// s'il a changÈ,
-    		// on poste un message indiquant quels sont les changements et l'Ètat actuel
+    	if (new_state != old_state) {		// s'il a chang√©,
+    		// on poste un message indiquant quels sont les changements et l'√©tat actuel
     		msg.changes = new_state ^ old_state ;
     		msg.states = new_state ; 		
     		AvrXSendMessage(&kbd_queue, &(msg.mcb)) ;
-    		// on attend son acquittement avant de poursuivre pour Èviter de l'Ècraser par le suivant
+    		// on attend son acquittement avant de poursuivre pour √©viter de l'√©craser par le suivant
     		AvrXWaitMessageAck(&(msg.mcb));
     		
-    		old_state = new_state ;			// et on mÈmorise le nouvel Ètat
+    		old_state = new_state ;			// et on m√©morise le nouvel √©tat
     	}
     	
     	AvrXDelay(&tmr_keyb, 100);			// pause de 100ms avant scrutation suivante
@@ -187,37 +187,37 @@ AVRX_GCC_TASKDEF(keyb_polling_task, 16, 2) {
 }
 
 /*
- * T‚che de gestion des ÈvÈnements du clavier
+ * T√¢che de gestion des √©v√©nements du clavier
  * 
- * Asynchrone, cadencÈe par les messages envoyÈs par la t‚che de scrutation
+ * Asynchrone, cadenc√©e par les messages envoy√©s par la t√¢che de scrutation
  */
 AVRX_GCC_TASKDEF(keyb_handler, 16, 4) {
     MessageControlBlock *p;
     
-    // affichage du texte statique pour l'Ètat du clavier
+    // affichage du texte statique pour l'√©tat du clavier
     lcdGotoXY(13, 2) ;
     lcdPrintData(MSG4, strlen(MSG4)) ;
 
 	char kb_display[5] = "----" ;
     while (1) {
-    	// affichage de l'Ètat courant du clavier
+    	// affichage de l'√©tat courant du clavier
         lcdGotoXY(16, 2) ;
         lcdPrintData(kb_display, 4) ;
 
-		// attente du message de signalisation d'un ÈvÈnement clavier
+		// attente du message de signalisation d'un √©v√©nement clavier
         p = AvrXWaitMessage(&kbd_queue);
         
-        // rÈcupÈration des donnÈes du message (l'Ètat du clavier)
+        // r√©cup√©ration des donn√©es du message (l'√©tat du clavier)
         u08 changes  = ((Switch_Message*)p)->changes;
         u08 states  = ((Switch_Message*)p)->states;
         
         // acquittement du message
         AvrXAckMessage(p);
         
-        // gestion du nouvel Ètat du clavier
+        // gestion du nouvel √©tat du clavier
         if (changes & 0x01) { 				// appui sur la touche pause
         	if (states & 0x01) { 
-	    		AvrXSetSemaphore(&sem) ;	// demande de changement d'Ètat de la pause
+	    		AvrXSetSemaphore(&sem) ;	// demande de changement d'√©tat de la pause
     			kb_display[0] = 'X' ;
         	} else {
         		kb_display[0] = '-' ;
@@ -242,22 +242,22 @@ AVRX_GCC_TASKDEF(keyb_handler, 16, 4) {
 }
 
 /*
- * T‚che de gestion de la pause
- * Bascule l'Ètat de la pause ‡ chaque appui sur la touche pause
+ * T√¢che de gestion de la pause
+ * Bascule l'√©tat de la pause √† chaque appui sur la touche pause
  * 
- * Asynchrone, cadencÈe par le sÈmaphore de signalisation d'utilisation de la touche pause
+ * Asynchrone, cadenc√©e par le s√©maphore de signalisation d'utilisation de la touche pause
  */ 
 AVRX_GCC_TASKDEF(pause_task, 8, 3) {
 	while(1) {
-		// on attend le sÈmaphore qui indique qu'une touche a ÈtÈ appuyÈe 
+		// on attend le s√©maphore qui indique qu'une touche a √©t√© appuy√©e 
 		AvrXWaitSemaphore(&sem) ;
 		
-		// bascule de la LED tÈmoin
+		// bascule de la LED t√©moin
 		LED ^= 0x02 ;
-		// bascule de l'Ètat de pause de l'horloge
+		// bascule de l'√©tat de pause de l'horloge
     	clock_paused ^= 0x01 ;
     	
-    	// met ‡ jour l'indication d'Ètat sur le LCD
+    	// met √† jour l'indication d'√©tat sur le LCD
 		lcdGotoXY(0, 2) ;
     	if (clock_paused) {
 			lcdPrintData(MSG3, strlen(MSG3)) ;
@@ -270,30 +270,30 @@ AVRX_GCC_TASKDEF(pause_task, 8, 3) {
 //-----------------------------------------------------------------
 int main(void)
 {
-    AvrXSetKernelStack(0);		// dÈfinition du stack du kernel
+    AvrXSetKernelStack(0);		// d√©finition du stack du kernel
 
 
     MCUCR = 1<<SE;				// autorise l'instruction SLEEP
-    TCNT0 = TCNT0_INIT;			// initialise le timer 0 (utilisÈ pour la gestion des timers
-    TCCR0 = TMC8_CK64;			// dÈfinit son prescaler
+    TCNT0 = TCNT0_INIT;			// initialise le timer 0 (utilis√© pour la gestion des timers
+    TCCR0 = TMC8_CK64;			// d√©finit son prescaler
     TIMSK = 1<<TOIE0;			// active l'interruption Timer0 Overflow
 
     LEDDDR = 0xFF;				// configure en sortie le port des LEDs 
-    LED   = 0xFF;				// initialise toutes les sortie ‡ 1 => Èteint les LEDs 
+    LED   = 0xFF;				// initialise toutes les sortie √† 1 => √©teint les LEDs 
 
-    SWITCHDDR = 0x00 ;			// le port des switch est configurÈ en entrÈe
-    SWITCHPUP = 0xFF ;			// les pullups sont activÈes => appui sur le poussoir = entrÈe ‡ 0
+    SWITCHDDR = 0x00 ;			// le port des switch est configur√© en entr√©e
+    SWITCHPUP = 0xFF ;			// les pullups sont activ√©es => appui sur le poussoir = entr√©e √† 0
 
-	// lancement des diffÈrentes t‚ches
+	// lancement des diff√©rentes t√¢ches
     AvrXRunTask(TCB(clock_task));	
     AvrXRunTask(TCB(keyb_polling_task));	
     AvrXRunTask(TCB(keyb_handler));	
     AvrXRunTask(TCB(pause_task));	
 
-	// autorise le dÈmarrage de la t‚che horloge
+	// autorise le d√©marrage de la t√¢che horloge
     AvrXSetSemaphore(&sem) ;
 
-    Epilog();                   // bascule sur le contexte de la premiËre t‚che
+    Epilog();                   // bascule sur le contexte de la premi√®re t√¢che
     							// => active l'ensemble
     							
 	while(1) ;

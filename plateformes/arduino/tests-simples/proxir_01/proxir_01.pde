@@ -7,10 +7,10 @@
  * V - PWR -- 5V
  */
  
-// la valeur précédente de la détection
+// la valeur prÃ©cÃ©dente de la dÃ©tection
 int memoire = HIGH;  // HIGH = inactif pour le PROXIR
 
-// nombre de ms au début de la détection
+// nombre de ms au dÃ©but de la dÃ©tection
 unsigned long compte = 0; 
 
 
@@ -19,8 +19,8 @@ void setup()
    pinMode(11, INPUT);   
    pinMode(12, OUTPUT);         
    
-   digitalWrite(11,HIGH);       // pull-up sur l'entrée
-   digitalWrite(12,HIGH);       // activer la led émettrice du capteur
+   digitalWrite(11,HIGH);       // pull-up sur l'entrÃ©e
+   digitalWrite(12,HIGH);       // activer la led Ã©mettrice du capteur
   
    Serial.begin(9600);          // communiquer avec le PC
    
@@ -30,28 +30,28 @@ void setup()
 
 void loop()
 {
-  // ce qui va être envoyé à l'oscillo
+  // ce qui va Ãªtre envoyÃ© Ã  l'oscillo
   int val = 0;
   
   // la valeur courante du capteur
   int courant = digitalRead(11);
   
-  // agir au début de la détection (front descendant) !! attention inversion
+  // agir au dÃ©but de la dÃ©tection (front descendant) !! attention inversion
   if (memoire == HIGH && courant == LOW)
   {
-    // remise à zéro du compteur
+    // remise Ã  zÃ©ro du compteur
     compte = millis();
 
   } else
   
-  // agir pendant la détection
+  // agir pendant la dÃ©tection
   if (memoire == LOW && courant == LOW)
   {
-    // on va envoyer la valeur du compteur (ms courantes - ms mémorisées)
+    // on va envoyer la valeur du compteur (ms courantes - ms mÃ©morisÃ©es)
      val = (int) millis()-compte;       
   } else
   
-  // agir à la fin de la détection
+  // agir Ã  la fin de la dÃ©tection
   if (memoire == LOW && courant == HIGH)
   {
     val = (int) millis()-compte;
@@ -59,7 +59,7 @@ void loop()
     
   }
   
-  // préparer l'étape suivante en transférant l'état courant dans la mémoire
+  // prÃ©parer l'Ã©tape suivante en transfÃ©rant l'Ã©tat courant dans la mÃ©moire
   memoire = courant;
 
   Serial.print(0xff, BYTE);

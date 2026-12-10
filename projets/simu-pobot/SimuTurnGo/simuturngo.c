@@ -8,9 +8,9 @@
 
 
 void _export StartMatch (
-	int run_num,					// numéro du run dans le batch (>= 1)
-	int match_num,				// numéro du match dans le run (>= 1)
-  char *params)					// paramètres éventuels
+	int run_num,					// numÃ©ro du run dans le batch (>= 1)
+	int match_num,				// numÃ©ro du match dans le run (>= 1)
+  char *params)					// paramÃ¨tres Ã©ventuels
 {
  	printf("\n");
    printf("=== Start ===\r\n");
@@ -31,7 +31,7 @@ void _export cdecl Progress (
   SENSOR_VALUES_ARRAY sensor_values,  // vecteur des valeurs de capteurs
   ROBOT_POSITION_PTR position,				// pointeur sur la position (X,Y) du robot
   ROBOT_HEADING heading,							// cap du robot
-  MOTOR_SPEEDS_PTR motor_speeds				// pointeur sur les vitesses moteur à retourner
+  MOTOR_SPEEDS_PTR motor_speeds				// pointeur sur les vitesses moteur Ã  retourner
   )
 {
 	robotT = heading;
@@ -48,13 +48,13 @@ void _export cdecl Progress (
 
 char* _export cdecl About (void)
 {
- 	return "Contrôleur Turn & Go - Robot 2008";
+ 	return "ContrÃ´leur Turn & Go - Robot 2008";
 }
 
 
 
 /**
- * Utilitaire de correction d'un angle pour le ramener à l'intérieur de -180:180
+ * Utilitaire de correction d'un angle pour le ramener Ã  l'intÃ©rieur de -180:180
  */
 double corrigeTour(double angle)
 {
@@ -101,14 +101,14 @@ void calculs_turn_go(void)
 	switch (ordreCourant.type)
 	{
 		case MOVE_CAP:
-			// vérifier le cap
+			// vÃ©rifier le cap
 			erreur = corrigeTour(ordreCourant.cap - robotT);
-			// en-dessous de 10°
+			// en-dessous de 10Â°
 			if (erreur > 20 || erreur < -20) {
 				consigne_vitesse_gauche = signe(erreur)*-ordreCourant.vitesse;
 				consigne_vitesse_droite = signe(erreur)*ordreCourant.vitesse;		
 			} else {
-				// erreur inférieure à 10°
+				// erreur infÃ©rieure Ã  10Â°
 				consigne_vitesse_gauche = -ordreCourant.vitesse * erreur / 50;
 				consigne_vitesse_droite = ordreCourant.vitesse * erreur / 50;			
 			}	
@@ -169,19 +169,19 @@ void calculs_turn_go(void)
  */
 void detecte_fin_ordre(void)
 {
-	// la valeur de différence entre la position attendue et la position relevée
+	// la valeur de diffÃ©rence entre la position attendue et la position relevÃ©e
 	double diff;
 
-	// traitement des différents ordres possibles
-	// certains sont immédiats et vont retourner tout de suite (passer au suivant)
-	// d'autres nécessitent d'avoir atteint une certaine cible (position, validation..)
+	// traitement des diffÃ©rents ordres possibles
+	// certains sont immÃ©diats et vont retourner tout de suite (passer au suivant)
+	// d'autres nÃ©cessitent d'avoir atteint une certaine cible (position, validation..)
 	switch (ordreCourant.type) 
 	{
       case START:
       	flag_ordre_suivant = 1;
       	break;
 		case END:
-			// ne rien faire, l'action END est toujours la dernière
+			// ne rien faire, l'action END est toujours la derniÃ¨re
 			break;
 		case MOVE_CAP:
 			diff = robotT-ordreCourant.cap;
@@ -235,7 +235,7 @@ void detecte_fin_ordre(void)
  */
 void traite_ordre(void)
 {	
-	// exécution de l'ordre
+	// exÃ©cution de l'ordre
 	switch (ordreCourant.type) {
 		case START:
 		case WAIT:

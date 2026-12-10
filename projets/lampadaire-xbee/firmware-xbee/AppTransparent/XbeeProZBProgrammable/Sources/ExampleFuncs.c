@@ -79,10 +79,10 @@ void InitGpio(void){
   // patte 19 en pull-down
   IO_DIO1_ADC1_PE = 0;
  
-  // patte 19 en entrée
+  // patte 19 en entrÃ©e
   IO_DIO1_ADC1_D = 0;
   
-  // patte 19 à 0
+  // patte 19 Ã  0
   IO_DIO1_ADC1 = 0;
   
   
@@ -91,7 +91,7 @@ void InitGpio(void){
   // patte 4 en sortie
   IO_DIO4_ADC4_D = 1; 
  
-  // patte 4 en bas par défaut
+  // patte 4 en bas par dÃ©faut
   IO_DIO4_ADC4 = 0;
   
 

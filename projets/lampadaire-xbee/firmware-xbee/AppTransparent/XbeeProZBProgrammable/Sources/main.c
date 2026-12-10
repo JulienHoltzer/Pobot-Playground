@@ -205,7 +205,7 @@ void main(void) {
       CheckDIO();
     }
     
-    // programme spécifique
+    // programme spÃ©cifique
     
     
     
@@ -371,7 +371,7 @@ void ProcessReceivedRadioData(void)
     }
     
   
-    // montrer qu'on a reçu quelque chose
+    // montrer qu'on a reÃ§u quelque chose
     
     WriteToHostUARTLen("allume",6);
     
@@ -1279,17 +1279,17 @@ void CheckDIO(void)
   
   if (dioState != dioPreviousState){//has there been a change?
   
-    // il s'est passé quelque chose
-    // je préviens les voisins          
+    // il s'est passÃ© quelque chose
+    // je prÃ©viens les voisins          
   
        
     if (IO_DIO1_ADC1) {
       
-      // prévient le ou les autres
+      // prÃ©vient le ou les autres
       
       TransmitData("salut",5,dest64);
     
-      // et s'allume lui-même
+      // et s'allume lui-mÃªme
       
       IO_DIO4_ADC4 = 1;
     

@@ -1,24 +1,24 @@
 /*****************************************************************************
  * lcdtest.c
  * 
- * DÈmonstration AvrX et AVRlib
+ * D√©monstration AvrX et AVRlib
  * 
  * Exemple d'utilisation conjointe d'AvrX avec AVRlib
  * 
  * Cette application affiche un horloge avec bargraph sur un afficheur LCD 4x20,
- * en utilisant plusieurs t‚ches AvrX, ainsi qu'une communication par sÈmaphore.
+ * en utilisant plusieurs t√¢ches AvrX, ainsi qu'une communication par s√©maphore.
  * 
- * Les t‚ches s'exÈcutant sont :
- * - la t‚che horloge, qui gËre le dÈcompte du temps et l'affiche sur le LCD
- * - la t‚che de scrutation du clavier (bouton poussoir de mise en pause)
- * - la t‚che de gestion de la mise en pause 
+ * Les t√¢ches s'ex√©cutant sont :
+ * - la t√¢che horloge, qui g√®re le d√©compte du temps et l'affiche sur le LCD
+ * - la t√¢che de scrutation du clavier (bouton poussoir de mise en pause)
+ * - la t√¢che de gestion de la mise en pause 
  * 
  * Auteur : Eric PASCUAL pour POBOT
  * Cible : ATmega
  * Compilateur : avr-gcc (WinAVR)
  */
 
-#include <avr/io.h>				// dÈfinitions des I/O
+#include <avr/io.h>				// d√©finitions des I/O
 #include <avr/interrupt.h>		// support des interruptions 
 #include <stdlib.h>
 #include <string.h>

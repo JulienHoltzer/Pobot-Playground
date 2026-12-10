@@ -11,7 +11,7 @@
 
 #include "string.h"
 
-/** Définition des constantes **/
+/** DÃ©finition des constantes **/
 
 #define SLAVE_CODEUR_ADDR	0xA1
 
@@ -22,7 +22,7 @@
 #define	entraxeEnTics	2903,912154
 
 
-/** Définition des variables **/
+/** DÃ©finition des variables **/
 
 // compteurs de la lecture des encodeurs
 //s32 dLeft = 0;
@@ -36,7 +36,7 @@ typedef struct
 
 volatile ODO_MESSAGE stOdo_Message;
 
-// un flag pour commander l'analyse d'un déplacement
+// un flag pour commander l'analyse d'un dÃ©placement
 u08 flag_analyse = FALSE;
 
 /** Signature des fonctions **/
@@ -44,7 +44,7 @@ u08 flag_analyse = FALSE;
 void i2cSlaveReceiveService(u08 receiveDataLength, u08* receiveData);
 u08 i2cSlaveTransmitService(u08 transmitDataLengthMax, u08* transmitData);
 
-// analyse des compteurs (et calculs d'odométrie)
+// analyse des compteurs (et calculs d'odomÃ©trie)
 void analyseOdo(void);
 
 /**
@@ -53,11 +53,11 @@ void analyseOdo(void);
 int main(void)
 {
 	
-	/** Démarrage et initialisations **/
+	/** DÃ©marrage et initialisations **/
 	
 	/* initialisation des flags */
 	
-	/* initalisation des périphériques utilisés */
+	/* initalisation des pÃ©riphÃ©riques utilisÃ©s */
 
 	timerInit();
 	//
@@ -82,11 +82,11 @@ int main(void)
 	
 	/**  Boucle principale **/
 
-	// mise à zéro
+	// mise Ã  zÃ©ro
 	stOdo_Message.dLeft = 0;
 	stOdo_Message.dRight = 0; 
 	
-	// première analyse au démarrage
+	// premiÃ¨re analyse au dÃ©marrage
 	analyseOdo();
 	
 	//
@@ -112,7 +112,7 @@ void analyseOdo(void)
 	stOdo_Message.dLeft = encoderGetPosition(0);
 	stOdo_Message.dRight = encoderGetPosition(1);		
 	
-	// remettre à 0
+	// remettre Ã  0
 	//encoderSetPosition(0,0);
 	//encoderSetPosition(1,0);
 	
@@ -124,7 +124,7 @@ void analyseOdo(void)
  */
 void i2cSlaveReceiveService(u08 receiveDataLength, u08* receiveData)
 {
-	// rien, pas de réception du maitre pour l'instant
+	// rien, pas de rÃ©ception du maitre pour l'instant
 }
 
 /**
@@ -135,7 +135,7 @@ u08 i2cSlaveTransmitService(u08 transmitDataLengthMax, u08* transmitData)
 	// passage 
 	//sbi(PORTB,4);
 		
-	// copie des données dans le buffer d'envoi I2C
+	// copie des donnÃ©es dans le buffer d'envoi I2C
 	memcpy(transmitData, (u08*) &stOdo_Message, sizeof(stOdo_Message));
 	
 	// demander un nouveau calcul (ce qui permet de laisser le plus de temps
@@ -143,6 +143,6 @@ u08 i2cSlaveTransmitService(u08 transmitDataLengthMax, u08* transmitData)
 	
 	// baisser le pico de test oscillo
 	//cbi(PORTB,4);
-	// retour du nombre de caractères à transmettre
+	// retour du nombre de caractÃ¨res Ã  transmettre
 	return sizeof(stOdo_Message);
 }

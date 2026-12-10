@@ -9,7 +9,7 @@ void calculs_logique_floue(void);
 void detecte_fin_ordre(void);
 void traite_ordre(void);
 
-/** Définitions & variables pour le turn&go **/
+/** DÃ©finitions & variables pour le turn&go **/
 typedef struct
 {
 	int type;
@@ -36,7 +36,7 @@ enum ORDERS_TYPE
 
 volatile int indexOrdre;
 
-// drapeau indiquant qu'il faut passer à l'exécution de l'ordre suivant
+// drapeau indiquant qu'il faut passer Ã  l'exÃ©cution de l'ordre suivant
 volatile int flag_ordre_suivant;
 
 /*
@@ -75,7 +75,7 @@ ACTION_DEF strOrdres[]=
 
 
 
-// test du déplacement en X
+// test du dÃ©placement en X
 /*
 ACTION_DEF strOrdres[]=
 {
@@ -130,10 +130,10 @@ ACTION_DEF strOrdres[]=
 {
 	{START,-45,1295,-669,0},
 	{MOVE_CAP,-90,900,-853,60},
-	{MOVE_CAP,-90,705,-853,60},  // prise des balles bleu proches à x=700
+	{MOVE_CAP,-90,705,-853,60},  // prise des balles bleu proches Ã  x=700
 	{TURB_ON,0,0,0,1},           // turbine aspire 
 	{TURB_POS,180,0,0,0},        // turbine en position haute
-	{MOVE_CAP,-90,205,-853,60},  // prise des balles bleu proches à x=200
+	{MOVE_CAP,-90,205,-853,60},  // prise des balles bleu proches Ã  x=200
 	{PINCE_F,0,0,0,0},           // fermeture pince
 	{MOVE_CAP,90,-1100,800,60},  // position de tir
 	{TURB_ON,0,0,0,-1},          // turbine souffle
@@ -145,16 +145,16 @@ ACTION_DEF strOrdres[]=
 	{TURB_ON,0,0,0,-1},          // turbine souffle
 	{TURB_POS,0,0,0,0},          // turbine en position basse
 	{WAIT,5,0,0,0},              // attente fin du tir
-	{MOVE_CAP,180,800,-500,60},  // traversé du terrain en diagonale pour distributeur
+	{MOVE_CAP,180,800,-500,60},  // traversÃ© du terrain en diagonale pour distributeur
 	{MOVE_CAP,180,800,-1045,60}, // docking
 	{PINCE_F,0,0,0,0},           // fermeture pince
-	{MOVE_POS,180,800,-1035,-60},// marche arrière pour sortir un balle
+	{MOVE_POS,180,800,-1035,-60},// marche arriÃ¨re pour sortir un balle
 	{TURB_ON,0,0,0,1},           // turbine aspire 
 	{TURB_POS,180,0,0,0},        // turbine en position haute
 	{PINCE_O,0,0,0,0},           // ouverture pince
 	{MOVE_CAP,180,800,-1045,60}, // docking
 	{PINCE_F,0,0,0,0},           // fermeture pince
-	{MOVE_POS,180,800,-1035,-60},// marche arrière pour sortir un balle
+	{MOVE_POS,180,800,-1035,-60},// marche arriÃ¨re pour sortir un balle
 	{MOVE_CAP,90,-1100,800,-60}, // position de tir
 	{TURB_ON,0,0,0,-1},          // turbine souffle
 	{WAIT,5,0,0,0},              // attente fin du tir
@@ -165,10 +165,10 @@ ACTION_DEF strOrdres[]=
 	{TURB_ON,0,0,0,-1},          // turbine souffle
 	{TURB_POS,0,0,0,0},          // turbine en position basse
 	{WAIT,5,0,0,0},              // attente fin du tir
-	{MOVE_CAP,180,800,-500,60},  // traversé du terrain en diagonale pour distributeur
+	{MOVE_CAP,180,800,-500,60},  // traversÃ© du terrain en diagonale pour distributeur
 	{MOVE_CAP,180,800,-1045,60}, // docking
 	{PINCE_F,0,0,0,0},           // fermeture pince
-	{MOVE_POS,180,800,-1035,-60},// marche arrière pour sortir un balle
+	{MOVE_POS,180,800,-1035,-60},// marche arriÃ¨re pour sortir un balle
 	{MOVE_CAP,90,-1100,800,-60}, // position de tir
 	{TURB_ON,0,0,0,-1},          // turbine souffle
 	{WAIT,5,0,0,0},              // attente fin du tir

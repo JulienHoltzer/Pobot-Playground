@@ -90,8 +90,8 @@
 char *couleur[4]={"Rouge","Vert","Bleu", "Blanc"};
 
 /* TC : for beautiful printings ! */
-char * etat_quille[4] = {"Couchée", "Debout", "Pile", "Pas une quille"};
-char * positions_ponts[5] = {"Pas détectés", "Position 1 (contre le bord)", "Position 2", "Position 3", "Position 4" };
+char * etat_quille[4] = {"CouchÃ©e", "Debout", "Pile", "Pas une quille"};
+char * positions_ponts[5] = {"Pas dÃ©tectÃ©s", "Position 1 (contre le bord)", "Position 2", "Position 3", "Position 4" };
 
 
 void usage (char *pname)

@@ -54,15 +54,15 @@ void ecrireStockMemoire(int val);
   
 void timerTemperature(void);
 
-// indice de stockage des températures
+// indice de stockage des tempÃ©ratures
 int index = 0;
 
-// chronomètre
+// chronomÃ¨tre
 int count_ms = 0;
 int count_sec= 0;
 int count_min= 0;
 
-// déclenchement de la capture
+// dÃ©clenchement de la capture
 int flag_exec_temperature = TRUE;
 
 // lecture UART
@@ -121,10 +121,10 @@ int main(void)
 	while (1)
 	{	
 		// traitement de la capture
-		// déclenché par le timer (toutes les FREQUENCE_CAPTURE minutes)
+		// dÃ©clenchÃ© par le timer (toutes les FREQUENCE_CAPTURE minutes)
 		if (flag_exec_temperature)
 		{
-			// désactiver
+			// dÃ©sactiver
 			flag_exec_temperature = FALSE;
 				
 			sbi(PORTB,0);
@@ -139,14 +139,14 @@ int main(void)
 			
 			if (index < 255)
 			{
-				// incrémenter l'indice de stockage
+				// incrÃ©menter l'indice de stockage
 				index++;			
 				ecrireStockMemoire(index);
 				
-				// laisser du temps à la mémoire
+				// laisser du temps Ã  la mÃ©moire
 				delay_ms(10);
 				
-				// enregistrer dans la mémoire
+				// enregistrer dans la mÃ©moire
 				int temp = lireTemperature();
 				uartSendByte(temp);
 				cmd[0] = index;
@@ -157,7 +157,7 @@ int main(void)
 			}
 		}		
 		
-		// traitement de la console série
+		// traitement de la console sÃ©rie
 		
 		if (uartReceiveByte(&caractere))
 		{			
@@ -172,14 +172,14 @@ int main(void)
 				case 'r':
 					ecrireStockMemoire(0);					
 					index = 0;
-					// effacer toutes les températures
+					// effacer toutes les tempÃ©ratures
 					for (count = 0; count < 250; count++)
 					{
 						cmd[0] = count;
 						cmd[1] = 0xFF;
 						cmdSize = 2;
 						i2cMasterSend(MEM_ADDRESS,cmdSize,cmd);					
-						// il faut laisser du temps à la mémoire
+						// il faut laisser du temps Ã  la mÃ©moire
 						delay_ms(3);
 					}
 					break;
@@ -187,7 +187,7 @@ int main(void)
 					uartSendByte(index);
 					break;
 				case 's':
-					// lancer un stockage supplémentaire
+					// lancer un stockage supplÃ©mentaire
 					flag_exec_temperature = TRUE;
 					break;
 				case 't':
@@ -224,30 +224,30 @@ int main(void)
 void timerTemperature(void)
 {
 	
-	/** (1) réarmer le timer **/
+	/** (1) rÃ©armer le timer **/
 	TCNT0 = 76; // 256 - valeur pour 50 ms 
 	
-	// incrémenter le compteur des 50 ms
+	// incrÃ©menter le compteur des 50 ms
 	count_ms++;
 	
-	// détecter
+	// dÃ©tecter
 	if (count_ms >= 20)
 	{
-		// incrémenter le compteur des secondes
+		// incrÃ©menter le compteur des secondes
 		count_sec++;		
 		count_ms = 0;
 	}
 	
 	if (count_sec >= 60)
 	{
-		// incrémenter le compteur des minutes
+		// incrÃ©menter le compteur des minutes
 		count_min++;
 		count_sec = 0;		
 	}
 	
 	if (count_min >= FREQUENCE_CAPTURE)
 	{	
-		// activer le traitement de la température
+		// activer le traitement de la tempÃ©rature
 		flag_exec_temperature = TRUE;
 		count_min = 0;		
 	} 		
@@ -256,11 +256,11 @@ void timerTemperature(void)
 
 
 /**
- * Lire l'indice courant du stock dans la mémoire de la RTC
+ * Lire l'indice courant du stock dans la mÃ©moire de la RTC
  */
 int lireStockMemoire(void)
 {
-	cmd[0] = 0x00;	// première mémoire
+	cmd[0] = 0x00;	// premiÃ¨re mÃ©moire
 	cmdSize = 1;
 	//
 	i2cMasterSend(MEM_ADDRESS,cmdSize,cmd);
@@ -270,11 +270,11 @@ int lireStockMemoire(void)
 }
 
 /** 
- * Ecrire l'indice courant dans la mémoire de la RTC
+ * Ecrire l'indice courant dans la mÃ©moire de la RTC
  */
 void ecrireStockMemoire(int val)
 {
-	cmd[0] = 0x00;	// première mémoire
+	cmd[0] = 0x00;	// premiÃ¨re mÃ©moire
 	cmd[1] = val;
 	cmdSize = 2;
 	//
@@ -340,7 +340,7 @@ int lireMois(void)
 
 
 /**
- * Lecture de la température sur le LM75
+ * Lecture de la tempÃ©rature sur le LM75
  */
 int lireTemperature(void)
 {	
@@ -351,26 +351,26 @@ int lireTemperature(void)
 	
 	// Lecture I2C
 	cmd[0] = 0x00;	// registre 00 	
-	cmdSize = 1;	// 1 seul octet à envoyer
+	cmdSize = 1;	// 1 seul octet Ã  envoyer
 	
-	// TEMP_ADDRESS = 0x90 car pour AVRlib il faut ajouter le 0 à la fin
-	// donc on passe de 100 1000 (0x48) à 1001 0000 (0x90)
+	// TEMP_ADDRESS = 0x90 car pour AVRlib il faut ajouter le 0 Ã  la fin
+	// donc on passe de 100 1000 (0x48) Ã  1001 0000 (0x90)
 	i2cMasterSend(TEMP_ADDRESS,cmdSize,cmd);					
 	i2cMasterReceive(TEMP_ADDRESS,2,cmd);
 	
 	msb = cmd[0];
 	lsb = cmd[1];
 	
-	// Récupération et retrait du bit de signe
+	// RÃ©cupÃ©ration et retrait du bit de signe
 	if (msb & 0x80) {
-		// en complément à 2, le bit de poids le plus fort à 1 signifie nombre négatif
+		// en complÃ©ment Ã  2, le bit de poids le plus fort Ã  1 signifie nombre nÃ©gatif
 		multiplicateur = -1;
 	} else {
 		multiplicateur = 1;
 	}
 	msb = msb & 0x7F;
 	
-	// Calcul température (première version, pas de virgule)
+	// Calcul tempÃ©rature (premiÃ¨re version, pas de virgule)
 	return ((msb << 1)/2) * multiplicateur;
 	
 }

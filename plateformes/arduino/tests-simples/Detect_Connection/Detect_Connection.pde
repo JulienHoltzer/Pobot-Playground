@@ -21,7 +21,7 @@ void loop()
 boolean isConnected(void) 
 {
   int count = 0;
-  // mettre à zéro
+  // mettre Ã  zÃ©ro
   pinMode(14,OUTPUT);
   digitalWrite(14,LOW);
   pinMode(14,INPUT);  

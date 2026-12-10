@@ -4,10 +4,10 @@
 #include "Marionnette.h"
 #include "WiiChuck.h"
 
-// la marionnette connectée à la carte Arduino
+// la marionnette connectÃ©e Ã  la carte Arduino
 Marionnette mario;
 
-// le nunchuck connecté à la carte Arduino
+// le nunchuck connectÃ© Ã  la carte Arduino
 WiiChuck chuck = WiiChuck();
 
 enum State { 
@@ -15,7 +15,7 @@ enum State {
 
 State state = INIT;
 
-// initialisation du matériel
+// initialisation du matÃ©riel
 void setup() 
 {
   //

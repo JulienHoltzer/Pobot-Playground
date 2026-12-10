@@ -6,7 +6,7 @@
 #include "Articulation.h"
 #include "WiiChuck.h"
 
-// Configuration à changer
+// Configuration Ã  changer
 #define PIN_PAN  9
 #define SMIN_PAN  10
 #define SMAX_PAN  170

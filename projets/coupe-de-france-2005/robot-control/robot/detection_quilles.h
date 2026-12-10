@@ -4,7 +4,7 @@
 #define QUILLE_COUCHEE 0
 
 // 640x480
-// ratio min poir quille couchée, pour ne pas avoir de haut de quille debout detecté comme quille couchée
+// ratio min poir quille couchÃ©e, pour ne pas avoir de haut de quille debout detectÃ© comme quille couchÃ©e
 //#define QUILLE_XY_RATIO_MIN_COUCHEE 0.15
 // seuils X/Y
 //#define QUILLE_XY_RATIO_MIN_DEBOUT 1.4
@@ -12,20 +12,20 @@
 // les ratios acceptables pour une quille debout
 //#define QUILLE_SURFACE_Y_RATIO_MIN 25.0 
 //#define QUILLE_SURFACE_Y_RATIO_MAX 260.0 
-// la surface minimale d'une quille (même couchée), sinon c'est une tache !
+// la surface minimale d'une quille (mÃªme couchÃ©e), sinon c'est une tache !
 //#define QUILLE_SURFACE_MIN 1500 
 
-// ratio min pour quille couchée, pour ne pas avoir de haut de quille debout detecté comme quille couchée
+// ratio min pour quille couchÃ©e, pour ne pas avoir de haut de quille debout detectÃ© comme quille couchÃ©e
 #define QUILLE_XY_RATIO_MIN_COUCHEE 0.15
 // seuils X/Y
-// si trop de quilles debout détectées couchées on peut passer à 1.40 (voire 1.35 ??)
-//  mais on aura des quilles couchées dans l'axe qui vont être vues comme debout
+// si trop de quilles debout dÃ©tectÃ©es couchÃ©es on peut passer Ã  1.40 (voire 1.35 ??)
+//  mais on aura des quilles couchÃ©es dans l'axe qui vont Ãªtre vues comme debout
 #define QUILLE_XY_RATIO_MIN_DEBOUT 1.45
 #define QUILLE_XY_RATIO_MAX_DEBOUT 2.0
 // les ratios acceptables pour une quille debout ATTENTION : max < min de pile !!!
 #define QUILLE_SURFACE_Y_RATIO_MIN 13.5 
 #define QUILLE_SURFACE_Y_RATIO_MAX 150.0 
-// la surface minimale d'une quille (même couchée), sinon c'est une tache !
+// la surface minimale d'une quille (mÃªme couchÃ©e), sinon c'est une tache !
 #define QUILLE_SURFACE_MIN 500
 // ratio min max d'une pile
 #define PILE_XY_RATIO_MIN 0.3

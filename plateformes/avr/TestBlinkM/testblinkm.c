@@ -7,7 +7,7 @@
 #include "i2c.h"
 
 /*******************************/
-/** Définition des constantes **/
+/** DÃ©finition des constantes **/
 /*******************************/
 
 /**
@@ -32,13 +32,13 @@ int main(void)
 	
 	// initialisation des I/O
 	sbi(DDRD,3);	// led verte en sortie
-	sbi(PORTD,3);	// éteindre la led
-	cbi(DDRD,2);	// bouton d'entrée
+	sbi(PORTD,3);	// Ã©teindre la led
+	cbi(DDRD,2);	// bouton d'entrÃ©e
 	cbi(PORTD,2);
 	
 	// initialisation des blinkm
 	
-	// arrêter le script
+	// arrÃªter le script
 	
 	cmd[0] = 'o';
 	cmdSize = 1;
@@ -89,7 +89,7 @@ int main(void)
 		//
 		delay_ms(500);
 		
-		// interrogation du détecteur de distance
+		// interrogation du dÃ©tecteur de distance
 		cmd[0] = 0x42; // read distance
 		cmdSize = 1; 
 		i2cMasterSend(0x02,cmdSize,cmd);

@@ -39,7 +39,7 @@ void setup()
   servo[2].attach(10); 
   servo[3].attach(11);
 
-  // les consignes par défaut  
+  // les consignes par dÃ©faut  
   consigne[0] = YEUX_CENTER;
   consigne[1] = BOUCHE_CLOSE;
   consigne[2] = ROLL_MED;
@@ -48,7 +48,7 @@ void setup()
 
 void loop()
 {
-  // 1. mise à jour des positions
+  // 1. mise Ã  jour des positions
   if (position[0] < consigne[0])
   {
     position[0] += increment_yeux[indexIncrYeux];   
@@ -60,7 +60,7 @@ void loop()
 
   // 2. commande des servos
 
-  // les yeux (seulement si activé)
+  // les yeux (seulement si activÃ©)
   if (marche[0]) {
     servo[0].write(position[0]);
   }
@@ -70,7 +70,7 @@ void loop()
   servo[2].write(consigne[2]);
   servo[3].write(consigne[3]);
 
-  // réception des consignes
+  // rÃ©ception des consignes
   while (Serial.available()) {
     switch (Serial.read())
     {
@@ -111,7 +111,7 @@ void loop()
     }
   }
 
-  // mise à jour des consignes
+  // mise Ã  jour des consignes
 
   if (abs(consigne[0]-position[0]) < increment_yeux[indexIncrYeux])
   {

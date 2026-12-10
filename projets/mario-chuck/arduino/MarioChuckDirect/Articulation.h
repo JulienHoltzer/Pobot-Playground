@@ -12,9 +12,9 @@ private:
 
   MegaServo servo;
 
-  // on ne stocke que les valeurs intéressantes
+  // on ne stocke que les valeurs intÃ©ressantes
 
-  // l'angle du servo (pourrait être remplacé par un retour d'info réel
+  // l'angle du servo (pourrait Ãªtre remplacÃ© par un retour d'info rÃ©el
   int svalue;
 
   // les minimums
@@ -26,7 +26,7 @@ private:
   // si on applique un filtre parabolique
   boolean square;
 
-  // le coeff pour passer de la position réelle à s
+  // le coeff pour passer de la position rÃ©elle Ã  s
   float pcoeff;
 
   // le coeff pour passer du nunchuck au servo

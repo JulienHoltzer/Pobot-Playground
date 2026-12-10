@@ -70,7 +70,7 @@ void loop()
       Serial.println("> Robot forward");
       break;
     case '5':
-      // arrière
+      // arriÃ¨re
       servG.attach(10);
       servD.attach(9);
       servG.write(POS_NEUTRE_G-10);
@@ -78,7 +78,7 @@ void loop()
       Serial.println("> Robot backward");
       break;
     case '4':
-      // à gauche
+      // Ã  gauche
       servG.attach(10);
       servD.attach(9);
       servG.write(POS_NEUTRE_G+10);
@@ -86,7 +86,7 @@ void loop()
       Serial.println("> Robot left");
       break;
     case '6':
-      // à droite
+      // Ã  droite
       servG.attach(10);
       servD.attach(9);
       servG.write(POS_NEUTRE_G-10);

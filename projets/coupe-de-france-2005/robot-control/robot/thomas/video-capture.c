@@ -86,7 +86,7 @@
 char *couleur[3]={"Rouge","Vert","Bleu"};
 
 /* TC : for beautiful printings ! */
-char * etat_quille[4] = {"Couchée", "Debout", "Pile", "Pas une quille"};
+char * etat_quille[4] = {"CouchÃ©e", "Debout", "Pile", "Pas une quille"};
 
 /*
  */

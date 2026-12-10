@@ -1,6 +1,6 @@
 #include "detection_distance.h"
 
-/* TC : detection de la position de l'objet en fonction de son ordonnée la plus basse */ 
+/* TC : detection de la position de l'objet en fonction de son ordonnÃ©e la plus basse */ 
 int detectDistance(int y2, int xBary) {
 
 	float cst_dist_a;

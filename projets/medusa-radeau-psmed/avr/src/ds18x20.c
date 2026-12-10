@@ -45,7 +45,7 @@ void DS18X20_uart_put_temp(const uint8_t subzero,
 	itoa(cel_frac_bits*DS18X20_FRACCONV,buffer,10);
 	for (i=0;i<4-strlen(buffer);i++) uart_puts_P("0");
 	uart_puts(buffer);
-	uart_puts_P("캜");
+	uart_puts_P("째C");
 }
 
 void DS18X20_show_id_uart( uint8_t *id, size_t n )
@@ -249,7 +249,7 @@ uint8_t DS18X20_start_meas( uint8_t with_power_extern, uint8_t id[])
 /* reads temperature (scratchpad) of a single sensor (uses skip-rom)
    output: subzero==1 if temp.<0, cel: full celsius, mcel: frac 
    in millicelsius*0.1
-   i.e.: subzero=1, cel=18, millicel=5000 = -18,5000캜 */
+   i.e.: subzero=1, cel=18, millicel=5000 = -18,5000째C */
 uint8_t DS18X20_read_meas_single(uint8_t familycode, uint8_t *subzero, 
 	uint8_t *cel, uint8_t *cel_frac_bits)
 {
@@ -270,7 +270,7 @@ uint8_t DS18X20_read_meas_single(uint8_t familycode, uint8_t *subzero,
 /* converts to decicelsius
    input is ouput from meas_to_cel
    returns absolute value of temperatur in decicelsius
-	i.e.: sz=0, c=28, frac=15 returns 289 (=28.9캜)
+	i.e.: sz=0, c=28, frac=15 returns 289 (=28.9째C)
 0	0	0	
 1	625	625	1
 2	1250	250	
@@ -351,7 +351,7 @@ uint8_t	DS18X20_get_power_status(uint8_t id[])
 /* reads temperature (scratchpad) of sensor with rom-code id
    output: subzero==1 if temp.<0, cel: full celsius, mcel: frac 
    in millicelsius*0.1
-   i.e.: subzero=1, cel=18, millicel=5000 = -18,5000캜 */
+   i.e.: subzero=1, cel=18, millicel=5000 = -18,5000째C */
 uint8_t DS18X20_read_meas(uint8_t id[], uint8_t *subzero, 
 	uint8_t *cel, uint8_t *cel_frac_bits)
 {

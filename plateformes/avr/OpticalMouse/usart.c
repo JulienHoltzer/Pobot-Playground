@@ -1,5 +1,5 @@
 /*
-    Bibliothèque de fonctions pour l'utilisation de l'USART
+    BibliothÃ¨que de fonctions pour l'utilisation de l'USART
 
     Documentation API : voir usart.h
     
@@ -14,41 +14,41 @@
 
 #include "usart.h"
 
-// descripteur de buffer circulaire pour les communications série
+// descripteur de buffer circulaire pour les communications sÃ©rie
 typedef struct {
-    volatile unsigned char head ;            // pointeur d'écriture
+    volatile unsigned char head ;            // pointeur d'Ã©criture
     volatile unsigned char tail ;            // pointeur de lecture
-    volatile unsigned char nbchars ;        // nombre de caractères en attente
+    volatile unsigned char nbchars ;        // nombre de caractÃ¨res en attente
     volatile unsigned char size ;            // taille du buffer
 } BUFFER_DESC ;
 
-// buffer de réception
+// buffer de rÃ©ception
 static char rxbuff[32] ;
 static volatile BUFFER_DESC rxdesc ;
 
-// buffer d'émission
+// buffer d'Ã©mission
 static char txbuff[32] ;
 static volatile BUFFER_DESC txdesc ;
 
 /*
     Interrupt handler USART Rx complete
 
-    Déclenchée dès qu'un caractère est disponible dans le registre de réception
+    DÃ©clenchÃ©e dÃ¨s qu'un caractÃ¨re est disponible dans le registre de rÃ©ception
 */
 SIGNAL (SIG_UART_RECV) 
 {
-    // lecture du caractère reçu
+    // lecture du caractÃ¨re reÃ§u
     char c = UDR ;
 
     // si buffer pas plein, on le stocke
     if (rxdesc.nbchars < rxdesc.size) 
 	{
-        // stockage du caractère
+        // stockage du caractÃ¨re
         rxbuff[rxdesc.head] = c ;
-        // avance du pointeur de tête avec gestion du rebouclage
+        // avance du pointeur de tÃªte avec gestion du rebouclage
         if (++rxdesc.head == rxdesc.size)
 			rxdesc.head = 0 ;
-        // actualisation du nombre de caractères en attente
+        // actualisation du nombre de caractÃ¨res en attente
         rxdesc.nbchars++ ;
     }
 }
@@ -56,23 +56,23 @@ SIGNAL (SIG_UART_RECV)
 /*
     Interrupt handler USART Data Register Empty
 
-    Déclenchée tant que le registre de transmission est vide
+    DÃ©clenchÃ©e tant que le registre de transmission est vide
 */
 SIGNAL (SIG_UART_DATA) 
 {
     char c ;
 
-    // extrait le caractère à envoyer depuis le buffer
+    // extrait le caractÃ¨re Ã  envoyer depuis le buffer
     c = txbuff[txdesc.tail] ;
-    // met à jour le nombre de caractères en attente dans le buffer
+    // met Ã  jour le nombre de caractÃ¨res en attente dans le buffer
     --txdesc.nbchars ;
-    // s'il n'y en a plus d'autre, on désactive l'interruption
+    // s'il n'y en a plus d'autre, on dÃ©sactive l'interruption
     if (txdesc.nbchars == 0) 
 		UCSRB &= ~(1 << UDRIE) ;
-    // met à jour le pointeur d'extraction, en gérant le rebouclage
+    // met Ã  jour le pointeur d'extraction, en gÃ©rant le rebouclage
     if (++txdesc.tail == txdesc.size) 
 		txdesc.tail = 0 ;
-    // et envoie le caractère
+    // et envoie le caractÃ¨re
     UDR = c ;
 }
 
@@ -84,8 +84,8 @@ void usart_init(int ubrr)
     UBRRH = (unsigned char)(ubrr >> 8) ;
     UBRRL = (unsigned char)ubrr ;
 
-    // format de frame : 8bits, pas de parité, 1 stop bit
-    UCSRC = (1 << URSEL)    // sélection de UCSRC (cf DS p 149 & 153)
+    // format de frame : 8bits, pas de paritÃ©, 1 stop bit
+    UCSRC = (1 << URSEL)    // sÃ©lection de UCSRC (cf DS p 149 & 153)
           | (1 << UCSZ1) | (1 << UCSZ0)         // 8-bits
           ;
 
@@ -114,58 +114,58 @@ char is_char_available(void)
 }
 
 /*
-    Lecture d'un caractère sur l'USART
+    Lecture d'un caractÃ¨re sur l'USART
 */
 unsigned char usart_getc(void) 
 {
     unsigned char c ;
 
-    // attente de disponibilité d'un caractère
+    // attente de disponibilitÃ© d'un caractÃ¨re
     while (rxdesc.nbchars == 0) ;
 
-    // masquage des interruptions pour éviter une altération du buffer pendant
+    // masquage des interruptions pour Ã©viter une altÃ©ration du buffer pendant
     // le traitement
     cli() ;
 
-    // extraction du caractère
+    // extraction du caractÃ¨re
     c = rxbuff[rxdesc.tail] ;
-    // mise à jour du pointeur d'extraction, avec rebouclage éventuel
+    // mise Ã  jour du pointeur d'extraction, avec rebouclage Ã©ventuel
     if (++rxdesc.tail == rxdesc.size) 
 		rxdesc.tail = 0 ;
-    // ... et du nombre de caractères en attente
+    // ... et du nombre de caractÃ¨res en attente
     rxdesc.nbchars-- ;
 
-    // rétablissement des interruptions
+    // rÃ©tablissement des interruptions
     sei() ;
 
     return c ;
 }
 
 /*
-    Envoi d'un caractère sur l'USART
+    Envoi d'un caractÃ¨re sur l'USART
 */
 void usart_putc(unsigned char c) 
 {
     // si le buffer de transmission est plein, on attend qu'il y ait de la place
     while (txdesc.nbchars == txdesc.size) ;
 
-    // masquage des interruptions pendant l'accès au buffer, pour être certain
+    // masquage des interruptions pendant l'accÃ¨s au buffer, pour Ãªtre certain
     // que personne d'autre ne va le modifier
     cli() ;
 
-    // ajout du caractère
+    // ajout du caractÃ¨re
     txbuff[txdesc.head] = c ;
-    // mise à jour du pointeur d'injection, avec rebouclage éventuel
+    // mise Ã  jour du pointeur d'injection, avec rebouclage Ã©ventuel
     if (++txdesc.head == txdesc.size) 
 		txdesc.head = 0 ;
 
-    // si c'est le premier caractère dans le buffer, on active l'interruption
-    // Data Register Empty de l'USART pour commencer à "pomper" le buffer via
+    // si c'est le premier caractÃ¨re dans le buffer, on active l'interruption
+    // Data Register Empty de l'USART pour commencer Ã  "pomper" le buffer via
     // le handler de l'interruption
     if (txdesc.nbchars == 0) 
 		UCSRB |= (1 << UDRIE) ;
 
-    // mise à jour du nombre de caractères en attente
+    // mise Ã  jour du nombre de caractÃ¨res en attente
     txdesc.nbchars++ ;
 
     // autorisation des interruptions pour continuer le travail
@@ -173,7 +173,7 @@ void usart_putc(unsigned char c)
 }
 
 /*
-    Envoi d'une chaîne de caractères sur l'USART
+    Envoi d'une chaÃ®ne de caractÃ¨res sur l'USART
 */
 void usart_puts(char *s) 
 {

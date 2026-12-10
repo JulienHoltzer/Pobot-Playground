@@ -37,14 +37,14 @@
 
 #define DELAY_ECHAP	2000		//DELAY_ECHAP correpond au temps necéssaire pour contourner un obstacle
 #define DELAY_POSITION	200		//DELAY_POSITION correspond au delai proposé pour rechercher la présence du capteur ILS et ainsi définir la position originale du gouvernail du bateau
-#define DELAY_LOOP	1000		//DELAY_LOOP correspond �  la fréquence de lancement de la boucle du "main"
+#define DELAY_LOOP	1000		//DELAY_LOOP correspond à la fréquence de lancement de la boucle du "main"
 #define DELAY_ROT	3000		//DELAY_ROT correspond au temps necéssaire pour une rotation du gouvernail de 45° (π/8)
 #define DELAY_ARR	3000		//DELAY_ARR correspond au temps durant lequel le bateau va effectuer une marche arrière
 #define DELAY_STOP	500			//DELAY_STOP correspond au temps nécessaire d'une propulsion inverse pour permettre l'arrêt du bateau (Si le bateau va en avant, toujours plein gaz, DELAY_STOP est le temps qu'il faudra permettre pour une propulsion arrière afin que le bateau se stoppe)
-//TODO: trouver une formule mathématiques qui determine le temps nécéssaire de déclenchement d'une propulsion inverse, afin de stopper le bateau, et ce par rapport �  sa vitesse initiale
+//TODO: trouver une formule mathématiques qui determine le temps nécéssaire de déclenchement d'une propulsion inverse, afin de stopper le bateau, et ce par rapport à sa vitesse initiale
 
-#define LEFT	255		//Inclinaison du gouvernail �  babord (gauche)       faux a revoir
-#define RIGHT	100		//Inclinaison du gouvernail �  tribord (droite)      faux a revoir
+#define LEFT	255		//Inclinaison du gouvernail à babord (gauche)       faux a revoir
+#define RIGHT	100		//Inclinaison du gouvernail à tribord (droite)      faux a revoir
 #define	ORIGIN	180		//Inclinaison du gouvernail par défaut (tout droit) faux a revoir
 //--------------------------------------------------------------------------
 
@@ -75,7 +75,7 @@ void TimerInitialization(int val)
 	OCR1A = val;		//À 180 le variateur est arreté (STOP) / À 255, le variateur va en avant (AV) / À 105, le variateur va en arrière (ARR)
 
 /*
-	{Pas necessaire car déj�  pris en compte dans PortInitialization()!}
+	{Pas necessaire car déjà pris en compte dans PortInitialization()!}
 	DDRB |= 0x02;		//Le port du variateur (PB1) doit être déclaré en sortie
 */
 
@@ -136,7 +136,7 @@ void Rotate(int delay)
 //Fonction TurnOnLeft-------------------------------------------------------------faux
 void TurnOnLeft(int delay)
 {
-	OCR1A = LEFT;		//on change la fréquence de découpage du timer pour que l'interprétation faite par le second ATMEGA fasse que le gouvernail tourne �  gauche
+	OCR1A = LEFT;		//on change la fréquence de découpage du timer pour que l'interprétation faite par le second ATMEGA fasse que le gouvernail tourne à gauche
 	Rotate(delay);
 }
 //--------------------------------------------------------------------------
@@ -145,7 +145,7 @@ void TurnOnLeft(int delay)
 //Fonction TurnOnRight-------------------------------------------------------------faux
 void TurnOnRight(int delay)
 {
-	OCR1A = RIGHT;		//on change la fréquence de découpage du timer pour que l'interprétation faite par lesecond ATMEGA fasse que le gouvernail tourne �  droite
+	OCR1A = RIGHT;		//on change la fréquence de découpage du timer pour que l'interprétation faite par lesecond ATMEGA fasse que le gouvernail tourne à droite
 	Rotate(delay);
 }
 //--------------------------------------------------------------------------
@@ -177,7 +177,7 @@ void ScenarioFor0Sensors()
 //Scenario pour 1 capteur activé---------------------------------------
 void ScenarioFor1Sensor(int tab[])
 {
-	//On cherche �  savoir quel capteur a été activé en parcourant la liste des elements de tab[]
+	//On cherche à savoir quel capteur a été activé en parcourant la liste des elements de tab[]
 	int indice = 0;
 	for (int i=0; i<NBR_CAPT;i++) {
 		if (tab[i]==1) indice=i;
@@ -194,24 +194,24 @@ void ScenarioFor1Sensor(int tab[])
 	 * Indice 7 --> CAPT_H
 	*/
 
-	if (indice>=0 && indice <=3) {		//Si l'indice est compris entre 0 et 3 (inclus), on tournera le gouvernail �  gauche
+	if (indice>=0 && indice <=3) {		//Si l'indice est compris entre 0 et 3 (inclus), on tournera le gouvernail à gauche
 		/*
-		 * Le délai �  appliquer pour la rotation dépend du capteur activé
+		 * Le délai à appliquer pour la rotation dépend du capteur activé
 		 * CAPT_A --> 90° babord (=2*DELAY_ROT)
 		 * CAPT_B,CAPT_C,CAPT_D --> 45° babord (=DELAY_ROT)
 		*/
-		if (indice==0) {TurnOnLeft(2*DELAY_ROT); _delay_ms(DELAY_ECHAP); TurnOnRight(2*DELAY_ROT);}		//On tourne �  gauche de 90° pendant un certain temps, puis on revient en position initiale
-		else {TurnOnLeft(DELAY_ROT); _delay_ms(DELAY_ECHAP); TurnOnRight(DELAY_ROT);}		//On tourne �  gauche de 45° pendant un certain temps, puis on revient en position initiale
+		if (indice==0) {TurnOnLeft(2*DELAY_ROT); _delay_ms(DELAY_ECHAP); TurnOnRight(2*DELAY_ROT);}		//On tourne à gauche de 90° pendant un certain temps, puis on revient en position initiale
+		else {TurnOnLeft(DELAY_ROT); _delay_ms(DELAY_ECHAP); TurnOnRight(DELAY_ROT);}		//On tourne à gauche de 45° pendant un certain temps, puis on revient en position initiale
 	}
 
-	else if (indice>=4 && indice <=7) {		//Sinon si l'indice est compris entre 4 et 7 (inclus), on tournera le gouvernail �  droite
+	else if (indice>=4 && indice <=7) {		//Sinon si l'indice est compris entre 4 et 7 (inclus), on tournera le gouvernail à droite
 		/*
-		 * Le délai �  appliquer dépend du capteur activé
+		 * Le délai à appliquer dépend du capteur activé
 		 * CAPT_E --> 90° tribord (=2*DELAY_ROT)
 		 * CAPT_F,CAPT_G,CAPT_H --> 45° tribord (=DELAY_ROT)
 		*/
-		if (indice==4) {TurnOnRight(2*DELAY_ROT); _delay_ms(DELAY_ECHAP); TurnOnLeft(2*DELAY_ROT);}		//On tourne �  droite de 90° pendant un certain temps, puis on revient en position initiale
-		else {TurnOnRight(DELAY_ROT); _delay_ms(DELAY_ECHAP); TurnOnLeft(DELAY_ROT);}		//On tourne �  droite de 45° pendant un certain temps, puis on revient en position initiale
+		if (indice==4) {TurnOnRight(2*DELAY_ROT); _delay_ms(DELAY_ECHAP); TurnOnLeft(2*DELAY_ROT);}		//On tourne à droite de 90° pendant un certain temps, puis on revient en position initiale
+		else {TurnOnRight(DELAY_ROT); _delay_ms(DELAY_ECHAP); TurnOnLeft(DELAY_ROT);}		//On tourne à droite de 45° pendant un certain temps, puis on revient en position initiale
 	}
 
 }
@@ -221,7 +221,7 @@ void ScenarioFor1Sensor(int tab[])
 //Scenario pour 2 capteurs activés---------------------------------------
 void ScenarioFor2Sensors(int tab[])
 {
-	//On cherche �  savoir quels capteurs ont été activés en parcourant la liste des elements de tab[]
+	//On cherche à savoir quels capteurs ont été activés en parcourant la liste des elements de tab[]
 	int ind1 = -1;
 	int ind2 = -1;
 	for (int i=0; i<NBR_CAPT;i++) {
@@ -244,54 +244,54 @@ void ScenarioFor2Sensors(int tab[])
 
 	if ((ind1==0 && ind2==1) || (ind1==0 && ind2==2) || (ind1==1 && ind2==7)) {
 		Stop();		//On stoppe le bateau
-		TurnOnLeft(3*DELAY_ROT);		//On tourne �  babord de 135°
+		TurnOnLeft(3*DELAY_ROT);		//On tourne à babord de 135°
 		MoveForward(); _delay_ms(DELAY_ECHAP);		//On s'échappe pendant un temps
-		Stop();		//On stoppe �  nouveau le bateau
+		Stop();		//On stoppe à nouveau le bateau
 		TurnOnRight(3*DELAY_ROT);		//On se remet en position initiale
 		MoveForward();		//Et on repart...
 	}
 
 	else if ((ind1==1 && ind2==2) || (ind1==1 && ind2==3)) {
 		Stop();		//On stoppe le bateau
-		TurnOnLeft(2*DELAY_ROT);		//On tourne �  babord de 90°
+		TurnOnLeft(2*DELAY_ROT);		//On tourne à babord de 90°
 		MoveForward(); _delay_ms(DELAY_ECHAP);		//On s'échappe pendant un temps
-		Stop();		//On stoppe �  nouveau le bateau
+		Stop();		//On stoppe à nouveau le bateau
 		TurnOnRight(2*DELAY_ROT);		//On se remet en position initiale
 		MoveForward();		//Et on repart...
 	}
 
 	else if ((ind1==2 && ind2==3) || (ind1==2 && ind2==4)) {
 		Stop();		//On stoppe le bateau
-		TurnOnLeft(1*DELAY_ROT);		//On tourne �  babord de 45°
+		TurnOnLeft(1*DELAY_ROT);		//On tourne à babord de 45°
 		MoveForward(); _delay_ms(DELAY_ECHAP);		//On s'échappe pendant un temps
-		Stop();		//On stoppe �  nouveau le bateau
+		Stop();		//On stoppe à nouveau le bateau
 		TurnOnRight(1*DELAY_ROT);		//On se remet en position initiale
 		MoveForward();		//Et on repart...
 	}
 
 	else if ((ind1==0 && ind2==7) || (ind1==0 && ind2==6)) {
 		Stop();		//On stoppe le bateau
-		TurnOnRight(3*DELAY_ROT);		//On tourne �  tribord de 135°
+		TurnOnRight(3*DELAY_ROT);		//On tourne à tribord de 135°
 		MoveForward(); _delay_ms(DELAY_ECHAP);		//On s'échappe pendant un temps
-		Stop();		//On stoppe �  nouveau le bateau
+		Stop();		//On stoppe à nouveau le bateau
 		TurnOnLeft(3*DELAY_ROT);		//On se remet en position initiale
 		MoveForward();		//Et on repart...
 	}
 
 	else if ((ind1==5 && ind2==7) || (ind1==6 && ind2==7)) {
 		Stop();		//On stoppe le bateau
-		TurnOnRight(2*DELAY_ROT);		//On tourne �  tribord de 90°
+		TurnOnRight(2*DELAY_ROT);		//On tourne à tribord de 90°
 		MoveForward(); _delay_ms(DELAY_ECHAP);		//On s'échappe pendant un temps
-		Stop();		//On stoppe �  nouveau le bateau
+		Stop();		//On stoppe à nouveau le bateau
 		TurnOnLeft(2*DELAY_ROT);		//On se remet en position initiale
 		MoveForward();		//Et on repart...
 	}
 
 	else if ((ind1==5 && ind2==6) || (ind1==4 && ind2==6)) {
 		Stop();		//On stoppe le bateau
-		TurnOnRight(1*DELAY_ROT);		//On tourne �  tribord de 45°
+		TurnOnRight(1*DELAY_ROT);		//On tourne à tribord de 45°
 		MoveForward(); _delay_ms(DELAY_ECHAP);		//On s'échappe pendant un temps
-		Stop();		//On stoppe �  nouveau le bateau
+		Stop();		//On stoppe à nouveau le bateau
 		TurnOnLeft(1*DELAY_ROT);		//On se remet en position initiale
 		MoveForward();		//Et on repart...
 	}
@@ -311,7 +311,7 @@ void ScenarioFor3Sensors()
 //Fontion PositionInitialization---------------------------------------
 void PositionInitialization()
 {
-	//On fait varier la position du gouvernail de gauche �  droite en augmentant le temps de rotation, tant que l'ILS n'est pas activé
+	//On fait varier la position du gouvernail de gauche à droite en augmentant le temps de rotation, tant que l'ILS n'est pas activé
 	int delay = 0;
 	int sens = LEFT;
 	while ((PINC & _BV(CAPT_ILS))!=0) {
@@ -351,7 +351,7 @@ int main(void)
 		int tab[NBR_CAPT];
 		GetSensorValues(tab);
 
-		// On compte alors le nombre capteurs infrarouges activés (--> 1 capteur infrarouge activé possède une valeur �  0)
+		// On compte alors le nombre capteurs infrarouges activés (--> 1 capteur infrarouge activé possède une valeur à 0)
 		int cpt=0;
 		for(int i=0;i<NBR_CAPT;i++) {
 			if (tab[i]==0) cpt++;

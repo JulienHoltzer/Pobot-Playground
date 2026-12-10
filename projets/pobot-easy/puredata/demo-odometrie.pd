@@ -13,12 +13,12 @@
 -204800 -1 -1 8450 1;
 #X floatatom 23 328 5 0 0 0 - - -;
 #X floatatom 177 329 5 0 0 0 - - -;
-#X text 159 149 bang pour activer la mise à jour;
+#X text 159 149 bang pour activer la mise Ã  jour;
 #X obj 23 359 outlet;
 #X obj 177 360 outlet;
 #X obj 67 -103 receive reset;
 #X text 264 -35 angle de consigne;
-#X text 163 -100 remise à zéro des consignes depuis le patch principal
+#X text 163 -100 remise Ã  zÃ©ro des consignes depuis le patch principal
 ;
 #X obj 89 116 sin;
 #X obj 144 118 cos;
@@ -30,8 +30,8 @@
 #X obj 177 233 -;
 #X obj 114 147 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
 -1 -1;
-#X text 182 70 conversion de degrés en radians;
-#X text 176 114 conversion de polaire à cartésien;
+#X text 182 70 conversion de degrÃ©s en radians;
+#X text 176 114 conversion de polaire Ã  cartÃ©sien;
 #X text 211 231 conversion en gauche/droite;
 #X obj 23 298 int;
 #X obj 177 301 int;
@@ -79,8 +79,8 @@
 #X text 304 161 vitesse droite;
 #X floatatom 132 399 5 0 0 0 - - -;
 #X floatatom 293 398 5 0 0 0 - - -;
-#X text 99 450 incrément gauche;
-#X text 269 450 incrément droit;
+#X text 99 450 incrÃ©ment gauche;
+#X text 269 450 incrÃ©ment droit;
 #X obj 132 426 outlet;
 #X obj 293 428 outlet;
 #X obj 132 277 +;
@@ -92,12 +92,12 @@
 #X obj 132 307 +;
 #X floatatom 293 251 5 0 0 0 - - -;
 #X obj 293 278 +;
-#X text 12 8 Simulation de l'odométrie par intégration de la vitesse.
-Le métronome global déclenche l'intégration (ne prends pas en compte
+#X text 12 8 Simulation de l'odomÃ©trie par intÃ©gration de la vitesse.
+Le mÃ©tronome global dÃ©clenche l'intÃ©gration (ne prends pas en compte
 le temps pour l'instant);
-#X text 12 68 Une astuce est nécessaire pour ne déclencher la somme
-que sur métronome. Pour cela \, chaque opérande est considérée en entrée
-"froide" (à droite du +) et pas en "chaude" (qui déclenche le calcul).
+#X text 12 68 Une astuce est nÃ©cessaire pour ne dÃ©clencher la somme
+que sur mÃ©tronome. Pour cela \, chaque opÃ©rande est considÃ©rÃ©e en entrÃ©e
+"froide" (Ã  droite du +) et pas en "chaude" (qui dÃ©clenche le calcul).
 ;
 #X obj 344 247 * 0.01;
 #X obj 11 257 receive reset-odo;
@@ -137,24 +137,24 @@ que sur métronome. Pour cela \, chaque opérande est considérée en entrée
 1;
 #X floatatom 113 187 5 0 0 0 - - -;
 #X obj 62 221 metro 500;
-#X text 17 143 Génération d'une horloge régulière pour la simulation
+#X text 17 143 GÃ©nÃ©ration d'une horloge rÃ©guliÃ¨re pour la simulation
 ;
 #X text 189 167 Sous-patch pour gestion des consignes de vitesse (UI)
 ;
-#X text 25 17 Un projet de démonstration de l'odométrie pour le club
+#X text 25 17 Un projet de dÃ©monstration de l'odomÃ©trie pour le club
 Pobot - (c) Julien Holtzer / mars 2010;
 #X text 316 237 vitesses de commande des moteurs;
 #X floatatom 150 322 4 0 0 0 - - -;
 #X floatatom 249 320 4 0 0 0 - - -;
 #X msg 256 89 reset;
 #X obj 256 119 send reset;
-#X text 254 65 Remise à zéro de la démo;
-#X text 277 296 incréments des odomètres;
+#X text 254 65 Remise Ã  zÃ©ro de la dÃ©mo;
+#X text 277 296 incrÃ©ments des odomÃ¨tres;
 #N canvas 412 369 772 565 calcul-position 0;
 #X obj 202 67 inlet;
 #X obj 339 67 inlet;
-#X text 178 46 odométrie gauche;
-#X text 317 47 odométrie droite;
+#X text 178 46 odomÃ©trie gauche;
+#X text 317 47 odomÃ©trie droite;
 #X obj 164 495 outlet;
 #X obj 249 494 outlet;
 #X obj 383 492 outlet;
@@ -166,7 +166,7 @@ Pobot - (c) Julien Holtzer / mars 2010;
 #X floatatom 164 462 5 0 0 0 - - -;
 #X floatatom 249 462 5 0 0 0 - - -;
 #X floatatom 383 462 5 0 0 0 - - -;
-#X text 564 443 remise à zéro globale de la démo;
+#X text 564 443 remise Ã  zÃ©ro globale de la dÃ©mo;
 #X obj 187 129 +;
 #X obj 46 178 send reset-odo;
 #X obj 92 63 inlet;
@@ -185,7 +185,7 @@ Pobot - (c) Julien Holtzer / mars 2010;
 #X obj 218 211 r mm_par_tick;
 #X obj 325 207 *;
 #X obj 360 190 r deg_par_tick;
-#X text 366 234 variation de degrés depuis le dernier calcul;
+#X text 366 234 variation de degrÃ©s depuis le dernier calcul;
 #X obj 250 332 sin;
 #X obj 325 332 cos;
 #X obj 187 403 +;
@@ -201,7 +201,7 @@ Pobot - (c) Julien Holtzer / mars 2010;
 #X obj 33 18 inlet;
 #X text 81 20 angle en radians;
 #X obj 33 207 outlet;
-#X text 85 204 angle en degrés entre -180 et 180;
+#X text 85 204 angle en degrÃ©s entre -180 et 180;
 #X floatatom 33 182 5 0 0 0 - - -;
 #X floatatom 33 43 5 0 0 0 - - -;
 #X obj 88 81 pi;
@@ -276,8 +276,8 @@ Pobot - (c) Julien Holtzer / mars 2010;
 #X obj 34 325 metro 1500;
 #N canvas 451 105 545 527 parametres 0;
 #X msg 58 22 40;
-#X text 171 44 nombre d'incréments par tour de roue;
-#X text 160 97 diamètre d'une roue en mm;
+#X text 171 44 nombre d'incrÃ©ments par tour de roue;
+#X text 160 97 diamÃ¨tre d'une roue en mm;
 #X msg 58 73 55;
 #X msg 58 127 131;
 #X text 158 150 entraxe du robot en mm;
@@ -288,8 +288,8 @@ Pobot - (c) Julien Holtzer / mars 2010;
 #X obj 58 151 s robot_entraxe;
 #X obj 61 199 r roue_diametre;
 #X obj 58 45 s roue_increments;
-#X text 113 288 périmètre d'une roue;
-#X text 70 -19 Les différents paramètres numériques du robot;
+#X text 113 288 pÃ©rimÃ¨tre d'une roue;
+#X text 70 -19 Les diffÃ©rents paramÃ¨tres numÃ©riques du robot;
 #X text 102 384 mm par pas d'encodeurs;
 #X obj 76 323 r roue_increments;
 #X obj 61 352 /;
@@ -300,7 +300,7 @@ Pobot - (c) Julien Holtzer / mars 2010;
 #X obj 310 279 *;
 #X floatatom 310 312 5 0 0 0 - - -;
 #X text 354 299 tour du robot (aux roues);
-#X text 341 403 degrés par pas d'encodeurs;
+#X text 341 403 degrÃ©s par pas d'encodeurs;
 #X floatatom 295 402 5 0 0 0 - - -;
 #X obj 61 420 s mm_par_tick;
 #X obj 295 436 s deg_par_tick;

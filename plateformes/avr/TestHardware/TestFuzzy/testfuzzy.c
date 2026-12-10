@@ -35,11 +35,11 @@ double cx,cy,ctheta;
 // vitesses moteurs
 double vg,vd;
 
-// entrée du générateur flou
+// entrÃ©e du gÃ©nÃ©rateur flou
 float inputs[2] = {0, 0};
-// sortie du générateur flou
+// sortie du gÃ©nÃ©rateur flou
 float outputs[2] = { 0, 0};
-// la distance à parcourir jusqu'au prochain point
+// la distance Ã  parcourir jusqu'au prochain point
 float d = 0;
 // l'angle entre la direction du robot et le prochain point
 float a = 0;
@@ -149,17 +149,17 @@ void interruptionTimer1(void)
 	// 50 ms
 	over_count++;
 	
-	// réarmement
+	// rÃ©armement
 	TCNT1H = 0xCF;
 	TCNT1L = 0xDB;
 	sbi(TIMSK, TOIE1);	
 	
-	// lecture/écriture I2C
+	// lecture/Ã©criture I2C
 	lcd03Display("Je suis content",1,2);
 	
 	// lecture I/O
 	
-	// stratégie
+	// stratÃ©gie
 	
 	
 	

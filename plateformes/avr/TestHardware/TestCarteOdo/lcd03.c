@@ -5,7 +5,7 @@
 
 #include "lcd03.h"
 
-#define LCD_ADDR	0xC6	// adresse I2C de l'Ècran LCD
+#define LCD_ADDR	0xC6	// adresse I2C de l'√©cran LCD
 
 // local data buffer
 unsigned char localBuffer[] = "12345678901234567890";
@@ -19,8 +19,8 @@ void lcd03Init(void)
 	localBufferLength = 0;
 	//
 	localBuffer[localBufferLength++] = 0;		// Registre du LCD
-	localBuffer[localBufferLength++] = 19;		// Allume le rÈtroÈclairage LCD	
-	localBuffer[localBufferLength++] = 12;		// Nettoie l'Ècran	
+	localBuffer[localBufferLength++] = 19;		// Allume le r√©tro√©clairage LCD	
+	localBuffer[localBufferLength++] = 12;		// Nettoie l'√©cran	
 	localBuffer[localBufferLength++] = 1;		// Cursor home
 	localBuffer[localBufferLength++] = 6;		// Blinking cursor
 	//
@@ -49,7 +49,7 @@ void lcd03Display(char* msg,u08 ligne,u08 colonne)
 	localBufferLength = 0;
 	//
 	localBuffer[localBufferLength++] = 0;			// Registre du LCD	
-	localBuffer[localBufferLength++] = 3;			// DÈplace le curseur
+	localBuffer[localBufferLength++] = 3;			// D√©place le curseur
 	localBuffer[localBufferLength++] = ligne;		// --> ligne
 	localBuffer[localBufferLength++] = colonne;	// --> colonne
 	//
@@ -68,9 +68,9 @@ void lcd03Reset(void)
 	localBufferLength = 0;
 	//
 	localBuffer[localBufferLength++] = 0;		// Registre du LCD
-	localBuffer[localBufferLength++] = 12;		// Nettoie l'Ècran	
-	localBuffer[localBufferLength++] = 2;		// DÈplace le curseur
-	localBuffer[localBufferLength++] = 1;		// --> caractËre
+	localBuffer[localBufferLength++] = 12;		// Nettoie l'√©cran	
+	localBuffer[localBufferLength++] = 2;		// D√©place le curseur
+	localBuffer[localBufferLength++] = 1;		// --> caract√®re
 	//
 	i2cMasterSend(LCD_ADDR, localBufferLength, localBuffer);
 

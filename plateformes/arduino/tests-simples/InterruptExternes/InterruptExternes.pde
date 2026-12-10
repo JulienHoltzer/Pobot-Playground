@@ -20,7 +20,7 @@ void setup()
   
   // initialisation : on avance !
   sGauche.write(110);
-  sDroite.write(70); // les moteurs sont inversés
+  sDroite.write(70); // les moteurs sont inversÃ©s
 }
 
 void loop()
@@ -35,7 +35,7 @@ void gauche()
   {
      compteurGauche--;    
   } else {
-     sGauche.write(90); // arrêt du moteur  
+     sGauche.write(90); // arrÃªt du moteur  
   }
 }
 
@@ -45,6 +45,6 @@ void droite()
   {
      compteurDroite--;  
   } else {
-     sDroite.write(90); // arrêt du moteur
+     sDroite.write(90); // arrÃªt du moteur
   }
 }

@@ -36,7 +36,7 @@ void loop()
         count3++;
         break;
       default:
-        Serial.print("Bien reçu ");
+        Serial.print("Bien reÃ§u ");
         Serial.println(reception);
         break;
     }

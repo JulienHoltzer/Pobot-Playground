@@ -111,7 +111,7 @@ Holzmann;
 #X obj 847 352 s \$0-arduino;
 #X floatatom 802 336 5 0 0 0 - - -;
 #X text 560 233 Hanches;
-#X text 715 -18 Les deux en même temps;
+#X text 715 -18 Les deux en mÃªme temps;
 #X msg 690 322 analog 8 \$1;
 #X msg 847 324 analog 10 \$1;
 #X connect 0 0 19 0;

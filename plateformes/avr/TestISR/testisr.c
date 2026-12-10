@@ -1,42 +1,42 @@
 /**
- * Programme de démonstration d'utilisation d'interruptions avec AVR-GCC
+ * Programme de dÃ©monstration d'utilisation d'interruptions avec AVR-GCC
  *
  * - utilisation d'un ATtiny13
  * - utilisation d'une interruption externe
  *
- * Ce programme fait clignoter en permanence la LED reliée à la pin PB0 du MCU
- * et change l'état de celle qui est reliée à la pin PB2 lorsqu'on appuie sur
- * le poussoir connecté sur la pin PB1 (qui correspond au signal INT0).
+ * Ce programme fait clignoter en permanence la LED reliÃ©e Ã  la pin PB0 du MCU
+ * et change l'Ã©tat de celle qui est reliÃ©e Ã  la pin PB2 lorsqu'on appuie sur
+ * le poussoir connectÃ© sur la pin PB1 (qui correspond au signal INT0).
  */
 
 #include "avr/io.h"
 #include "avr/interrupt.h"
 #include "util/delay.h"
 
-/** Déclaration des fonctions **/
+/** DÃ©claration des fonctions **/
 
 static void avr_init(void);
 
 /** Gestion de l'interruption **/
 
 /*
- * Cette interruption est déclenchée dès que l'état de la pin PB1 passe
- * de 1 à 0, ce qui se produit lorsque le poussoir est appuyé.
- * Ce comportement est défini par les initialisations effectuées en début de
+ * Cette interruption est dÃ©clenchÃ©e dÃ¨s que l'Ã©tat de la pin PB1 passe
+ * de 1 Ã  0, ce qui se produit lorsque le poussoir est appuyÃ©.
+ * Ce comportement est dÃ©fini par les initialisations effectuÃ©es en dÃ©but de
  * programme (voir les commentaires plus loin)
  */
 
 ISR(INT0_vect)
 {
- // on change l'état de la LED en testant son état actuel et en
- // le modifiant en conséquence
+ // on change l'Ã©tat de la LED en testant son Ã©tat actuel et en
+ // le modifiant en consÃ©quence
        if (bit_is_set(PORTB,2)) {
                PORTB &= ~(_BV(2));     
        } else {
                PORTB |= _BV(2);                
        }
 
-/* à noter que sauf erreur ça peut se faire plus simplement
+/* Ã  noter que sauf erreur Ã§a peut se faire plus simplement
   avec un XOR comme ceci :
  PORTB ^= _BV(2) ;
 */
@@ -69,31 +69,31 @@ int main(void)
 static void avr_init(void)
 {
        // on inhibe les interruptions le temps de mettre en place la
-       // configuration (pas obligatoire, mais sage précaution pour
-       // éviter les départs en vrille lorsque la mise en place d'une
-       // configuration est susceptible de déclencher une interruption
-       // alors qu'on n'y est pas encore préparé)
+       // configuration (pas obligatoire, mais sage prÃ©caution pour
+       // Ã©viter les dÃ©parts en vrille lorsque la mise en place d'une
+       // configuration est susceptible de dÃ©clencher une interruption
+       // alors qu'on n'y est pas encore prÃ©parÃ©)
        cli();  
 
-   // configuration des entrées-sorties
+   // configuration des entrÃ©es-sorties
        
        DDRB |= _BV(0); // pin PB0 en sortie
        DDRB |= _BV(2); // pin PB2 en sortie
        
-       DDRB &= ~(_BV(1)); // pin PB1 en entrée
+       DDRB &= ~(_BV(1)); // pin PB1 en entrÃ©e
        
-       // configuration de l'interruption utilisée
+       // configuration de l'interruption utilisÃ©e
 
        // Activer l'interruption externe "INT0"
        GIMSK |= _BV(INT0);
 
-       // Définir un déclenchement sur front descendant
+       // DÃ©finir un dÃ©clenchement sur front descendant
        // - lire la datasheet
        // - trouver le tableau qui dit que ISC00 = 0 et ISC01 = 1 pour le      trigger falling-edge
        
        MCUCR |= _BV(ISC01);
 
-       // on autorise les interruptions à partir de maintanant
+       // on autorise les interruptions Ã  partir de maintanant
        sei();  
 
    return;

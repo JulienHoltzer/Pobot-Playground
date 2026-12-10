@@ -6,9 +6,9 @@
 #include <util/delay.h>
 
 
-// les différentes positions du servomoteur
-// on utilise des macros pour pouvoir grouper ici les déclarations
-// plutôt que de définir 90 ou 0 on définit aussi le test
+// les diffÃ©rentes positions du servomoteur
+// on utilise des macros pour pouvoir grouper ici les dÃ©clarations
+// plutÃ´t que de dÃ©finir 90 ou 0 on dÃ©finit aussi le test
 
 #define POSITION_START	0
 #define SERVO_IS_OPEN(pos) (pos >= 120)
@@ -16,8 +16,8 @@
 #define SERVO_OPEN(pos) (pos++)
 #define SERVO_CLOSE(pos) (pos--)
 
-// astuce pour gérer différents états du programme
-// chaque valeur est un entier automatiquement incrémenté
+// astuce pour gÃ©rer diffÃ©rents Ã©tats du programme
+// chaque valeur est un entier automatiquement incrÃ©mentÃ©
 // pas besoin de donner des valeurs, il suffit d'ajouter des noms
 enum {
    phase_sleep,
@@ -27,38 +27,38 @@ enum {
    phase_close
 };
 
-// valeur de l'état en cours
+// valeur de l'Ã©tat en cours
 int phase = phase_sleep;
 
 // position du servo
 int position = POSITION_START;
 
-// nombre d'interruptions détectées
+// nombre d'interruptions dÃ©tectÃ©es
 volatile int count;
 
 
-/** Déclaration des fonctions **/
+/** DÃ©claration des fonctions **/
 
-// les initialisations du début de programme
+// les initialisations du dÃ©but de programme
 static void avr_init(void);
 
 
 /** Gestion de l'interruption **/
 
 /*
- * Cette interruption est déclenchée dès que l'état de la pin PB1 change,
- * que ce soit un niveau haut ou bas. On ne peut pas utiliser de détection de fronts
- * sur l'interruption externe INT0, car c'est incompatible avec le mode économie d'énergie souhaité
+ * Cette interruption est dÃ©clenchÃ©e dÃ¨s que l'Ã©tat de la pin PB1 change,
+ * que ce soit un niveau haut ou bas. On ne peut pas utiliser de dÃ©tection de fronts
+ * sur l'interruption externe INT0, car c'est incompatible avec le mode Ã©conomie d'Ã©nergie souhaitÃ©
  *
- * Ce comportement est défini par les initialisations effectuées en début de
+ * Ce comportement est dÃ©fini par les initialisations effectuÃ©es en dÃ©but de
  * programme (voir les commentaires plus loin)
  */
 
 ISR(PCINT0_vect)
 {
-	// on incrémente notre compteur
-	// l'interruption fonctionne à chaque changement de valeur
-	// donc un appui sur un bouton déclenche un incrément de 2
+	// on incrÃ©mente notre compteur
+	// l'interruption fonctionne Ã  chaque changement de valeur
+	// donc un appui sur un bouton dÃ©clenche un incrÃ©ment de 2
 	count++;	
 }
 
@@ -72,7 +72,7 @@ int main(void)
     avr_init();
 	
 	// boucle infinie
-	// qui contient la gestion des états du programme ("phases")
+	// qui contient la gestion des Ã©tats du programme ("phases")
     for(;;)
     {        
 		switch (phase)
@@ -81,19 +81,19 @@ int main(void)
 				
 				count = 0;
 				
-				// activation du mode économie d'énergie
-				// cela ne démarre pas l'économie d'énergie
-				// mais ça active seulement la possibilité de le faire
+				// activation du mode Ã©conomie d'Ã©nergie
+				// cela ne dÃ©marre pas l'Ã©conomie d'Ã©nergie
+				// mais Ã§a active seulement la possibilitÃ© de le faire
 				sleep_enable();   
 				
 				
-				// passage en mode économie d'énergie
-				// cette fois c'est le réel endormissement du microcontrôleur
-				// selon le mode définit plus bas
+				// passage en mode Ã©conomie d'Ã©nergie
+				// cette fois c'est le rÃ©el endormissement du microcontrÃ´leur
+				// selon le mode dÃ©finit plus bas
 				sleep_cpu();
 				
 				// lorsque l'interruption arrive, le code reprend ici
-				// on peut alors désactiver (pas obligatoire du tout)
+				// on peut alors dÃ©sactiver (pas obligatoire du tout)
 				sleep_disable();				
 				
 				phase = phase_detect;
@@ -102,7 +102,7 @@ int main(void)
 			
 			case phase_detect:
 				
-				// il faut détecter le signal du réveil
+				// il faut dÃ©tecter le signal du rÃ©veil
 				
 				for (int i=0; i< 10; i++)
 				{				
@@ -113,10 +113,10 @@ int main(void)
 					
 				}
 				
-				// éteindre la led de test
+				// Ã©teindre la led de test
 				PORTB &=~ _BV(0);
 				
-				// montrer le nombre de count pendant la phase précédente
+				// montrer le nombre de count pendant la phase prÃ©cÃ©dente
 				for (int i=0; i< count+1; i++) 
 				{
 					PORTB ^= _BV(3) ;
@@ -127,7 +127,7 @@ int main(void)
 				}			
 				
 				
-				// passer à la phase suivante si on détecte qu'il s'agit bien du réveil
+				// passer Ã  la phase suivante si on dÃ©tecte qu'il s'agit bien du rÃ©veil
 				// et pas du bip des heures
 				
 				if (count > 6) {
@@ -148,10 +148,10 @@ int main(void)
 				
 				// gestion du servomoteur 
 				
-				// mettre à jour la position commandée				
+				// mettre Ã  jour la position commandÃ©e				
 				SERVO_OPEN(position);
 				
-				// passer à haut le signal servo
+				// passer Ã  haut le signal servo
 				PORTB |= _BV(2);
 				
 				// attendre la largeur du signal
@@ -166,10 +166,10 @@ int main(void)
 				// _delay_us( 1000 + position / 180 );
 			
 				
-				// passer à bas le signal servo
+				// passer Ã  bas le signal servo
 				PORTB &=~ _BV(2);
 				
-				// attendre les 20 ms nécessaires
+				// attendre les 20 ms nÃ©cessaires
 				
 				_delay_ms(20);
 				
@@ -195,10 +195,10 @@ int main(void)
 				
 				// gestion du servomoteur 
 				
-				// mettre à jour la position commandée				
+				// mettre Ã  jour la position commandÃ©e				
 				SERVO_CLOSE(position);
 				
-				// passer à haut le signal servo
+				// passer Ã  haut le signal servo
 				PORTB |= _BV(2);
 				
 				// attendre la largeur du signal
@@ -210,10 +210,10 @@ int main(void)
 				//_delay_us( 1000 + position / 180 );
 
 				
-				// passer à bas le signal servo
+				// passer Ã  bas le signal servo
 				PORTB &=~ _BV(2);
 				
-				// attendre les 20 ms nécessaires				
+				// attendre les 20 ms nÃ©cessaires				
 				//_delay_us(20000);	
 
 				_delay_ms(20);			
@@ -240,29 +240,29 @@ static void avr_init(void)
     // Les sorties
 	
 	DDRB |= _BV(0); // la led de test
-	DDRB |= _BV(2); // le servo à activer
+	DDRB |= _BV(2); // le servo Ã  activer
 	
 	DDRB |= _BV(3); // autre led de test
 	PORTB &=~ _BV(3);
 	
-	// Les entrées
+	// Les entrÃ©es
 	
-	DDRB &=~ _BV(1); // la patte de déclenchement
+	DDRB &=~ _BV(1); // la patte de dÃ©clenchement
 	
 	
 	// L'interruption
 	
 	// Pour ATtiny : 
 	GIMSK |= 1<<PCIE;  // interruption de changement sur une patte (PC = pin change)
-	PCMSK |= _BV(1);   // sélection de la patte 1 (remplaçable par 2,3,4,5..)
+	PCMSK |= _BV(1);   // sÃ©lection de la patte 1 (remplaÃ§able par 2,3,4,5..)
 	
 		
 	// Pour AT90s2313 : 
 	// GIMSK |= _BV(6); // int 0
 	
 	
-	// Choix du mode sleep (ici, le plus "profond" qui économise le plus le courant)
-	// seul le reset ou une interruption pin change peuvent sortir le µC de ce mode
+	// Choix du mode sleep (ici, le plus "profond" qui Ã©conomise le plus le courant)
+	// seul le reset ou une interruption pin change peuvent sortir le ÂµC de ce mode
 	
 	set_sleep_mode(SLEEP_MODE_PWR_DOWN);
 

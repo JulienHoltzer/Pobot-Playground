@@ -70,7 +70,7 @@ bool GetMicVal(u08 nLevel)
     
     if(fMicSample){
        
-        ADC_CHANNEL(MIC_IN);				// Mic╦╕ ad да╧Жем╥н ©╛╟А 
+        ADC_CHANNEL(MIC_IN);				// Micб╦б╕ ad ц└ц│б╧ц╤ц┘ц█б╥ц▌ б©б╛б╟ц║ 
         tempMic = GetADC();				// AD start	
         fMicSample = 0;	 	          
     }

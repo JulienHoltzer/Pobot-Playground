@@ -29,8 +29,8 @@ int main(void)
 	// pin D3 en sortie (led)
 	sbi(DDRD,2);
 	sbi(DDRD,3);
-	// mettre à 0 la ligne (led allumée)
-	// ou mettre à 1 la ligne (led éteinte)
+	// mettre Ã  0 la ligne (led allumÃ©e)
+	// ou mettre Ã  1 la ligne (led Ã©teinte)
 	sbi(PORTD,3);	
 	
 	while (1) {

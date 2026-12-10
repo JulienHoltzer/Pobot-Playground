@@ -10,25 +10,25 @@
 #define PI	3.141595358
 
 
-// définition des points
-// départ : -85, -120
+// dÃ©finition des points
+// dÃ©part : -85, -120
 // poteau bleu : 0, -120
 // poteau rouge : 0, 120
 // poteau blanc B : -85, -70
 // poteau blanc R : -85, 70
 // zone de marquage : 85, 120
 
-// stratégie 1 :
-// départ / poteau bleu / poteau blanc B / zone de marquage
+// stratÃ©gie 1 :
+// dÃ©part / poteau bleu / poteau blanc B / zone de marquage
 //float X[NB_TARGET] = { 0, 0, -65,-85, 85, 0.0 };
 //float Y[NB_TARGET] = { -100, -120, -70, -70, 120, 0.0 };
 
-// stratégie 2 :
-// départ / poteau blanc / poteau bleu / poteau blanc / zone de marquage / idem
+// stratÃ©gie 2 :
+// dÃ©part / poteau blanc / poteau bleu / poteau blanc / zone de marquage / idem
 //float X[NB_TARGET] = { -65,-85, 0, 0, -65,-85, 85};
 //float Y[NB_TARGET] = { -70, -70, -100, -120, -70, -70, 120};
 
-// stratégie 3 :
+// stratÃ©gie 3 :
 
 float X[NB_TARGET] = { 0, 80, -80, 40, -65,-85, 0, 0, -65,-85, 85, 50, 0};
 float Y[NB_TARGET] = { 0, 130, -130, -60, -70, -70, -100, -120, -70, -70, 120, 50, 0};
@@ -40,30 +40,30 @@ float T[NB_TARGET] = { 0, 90, 90, 0};
 
 
 
-// entrée du générateur flou
+// entrÃ©e du gÃ©nÃ©rateur flou
 float inputs[2] = {0, 0};
 
-// sortie du générateur flou
+// sortie du gÃ©nÃ©rateur flou
 float	crisp_outputs[2] = { 0, 0};
 
 int cible_index = 0;
 
-// la distance à parcourir jusqu'au prochain point
+// la distance Ã  parcourir jusqu'au prochain point
 float d = 0;
 
 // l'angle entre la position du robot et le prochain point
 float a = 0;
 
-// distance en entrée du moteur flou
+// distance en entrÃ©e du moteur flou
 float distance = 0;
 
-// angle en entrée du moteur flou
+// angle en entrÃ©e du moteur flou
 float angle;
 
-// distance au mur en entrée du moteur flou
+// distance au mur en entrÃ©e du moteur flou
 float dist_mur = 500;
 
-// angle d'attaque du mur en entrée du moteur flou
+// angle d'attaque du mur en entrÃ©e du moteur flou
 float angle_menace = 0;
 
 // tick pour limiter le nombre de traces
@@ -83,9 +83,9 @@ void trace(char* label, float distance, float angle)
 }
 
 void _export StartMatch (
-	int run_num,					// numéro du run dans le batch (>= 1)
-	int match_num,				// numéro du match dans le run (>= 1)
-  char *params)					// paramètres éventuels
+	int run_num,					// numÃ©ro du run dans le batch (>= 1)
+	int match_num,				// numÃ©ro du match dans le run (>= 1)
+  char *params)					// paramÃ¨tres Ã©ventuels
 {
  	printf("\n");
  	printf("\n");
@@ -102,10 +102,10 @@ void _export cdecl Progress (
   SENSOR_VALUES_ARRAY sensor_values,  // vecteur des valeurs de capteurs
   ROBOT_POSITION_PTR position,				// pointeur sur la position (X,Y) du robot
   ROBOT_HEADING heading,							// cap du robot
-  MOTOR_SPEEDS_PTR motor_speeds				// pointeur sur les vitesses moteur à retourner
+  MOTOR_SPEEDS_PTR motor_speeds				// pointeur sur les vitesses moteur Ã  retourner
   )
 {
-	// calcul de la distance séparant le robot de sa cible
+	// calcul de la distance sÃ©parant le robot de sa cible
    float distX = position->X - X[cible_index];
    float distY = position->Y - Y[cible_index];
    int dist_mur3;
@@ -121,10 +121,10 @@ void _export cdecl Progress (
    }
    d = sqrt(distX*distX+distY*distY);
 
-	// article de Frédéric :
-   // IF (x-x1)=0 THEN µgoal =90
-   //	ELSE IF ((x-x1)>0 THEN µgoal = arctan((y1-y)/(x1-x)
-   // ELSE µgoal = 180 + arctan((y1-y)/(x1-x)
+	// article de FrÃ©dÃ©ric :
+   // IF (x-x1)=0 THEN Âµgoal =90
+   //	ELSE IF ((x-x1)>0 THEN Âµgoal = arctan((y1-y)/(x1-x)
+   // ELSE Âµgoal = 180 + arctan((y1-y)/(x1-x)
 
 	if (distX == 0) {
    	a = 90;
@@ -236,5 +236,5 @@ void _export cdecl Progress (
 
 char* _export cdecl About (void)
 {
- 	return "Contrôleur Coupe - Robot 2008";
+ 	return "ContrÃ´leur Coupe - Robot 2008";
 }

@@ -11,24 +11,24 @@ import robocode.util.Utils;
  */
 public class AlphaBot extends AdvancedRobot {
 
-	// Gestion du sens de déplacement (avancer ou reculer)
+	// Gestion du sens de dÃ©placement (avancer ou reculer)
 	public double FORWARD = 1.0;
 
 	@Override
 	public void run() {
 
-		// Le robot, le canon et le radar peuvent tourner indépendemment les uns
+		// Le robot, le canon et le radar peuvent tourner indÃ©pendemment les uns
 		// des autres
 		setAdjustRadarForRobotTurn(true);
 		setAdjustRadarForGunTurn(true);
 		setAdjustGunForRobotTurn(true);
 
 		// Utilisation d'un radar de type "narrow lock" en combat 1-1
-		// décrit sur le wiki : http://robowiki.net/wiki/Radar
+		// dÃ©crit sur le wiki : http://robowiki.net/wiki/Radar
 		turnRadarRightRadians(Double.POSITIVE_INFINITY);
 		do {
 			// si on a perdu le robot ennemi, on tourne le radar
-			// mais ça ne doit pas arriver.
+			// mais Ã§a ne doit pas arriver.
 			turnRadarRight(45);
 		} while (true);
 	}
@@ -38,29 +38,29 @@ public class AlphaBot extends AdvancedRobot {
 
 		// Alignement du radar avec l'adversaire
 		// selon le principe "narrow lock"
-		// décrit sur le wiki : http://robowiki.net/wiki/Radar
+		// dÃ©crit sur le wiki : http://robowiki.net/wiki/Radar
 
 		double radarTurn =
 		// angle entre notre robot (heading) et l'angle duquel l'adversaire est
 		// vu (bearing)
 		getHeadingRadians() + e.getBearingRadians()
-		// moins l'angle déjà en cours du radar
+		// moins l'angle dÃ©jÃ  en cours du radar
 				- getRadarHeadingRadians();
 
-		// demander à tourner du bon angle
+		// demander Ã  tourner du bon angle
 		// en incluant un facteur (1.0, 1.9 ou 2.0)
-		// tel que décrit sur le wiki : http://robowiki.net/wiki/Radar
+		// tel que dÃ©crit sur le wiki : http://robowiki.net/wiki/Radar
 		setTurnRadarRightRadians(1.9 * Utils.normalRelativeAngle(radarTurn));
 
 		// gestion du canon et du tir
-		// selon le modèle "linéaire non itératif"
-		// décrit sur le wiki : http://robowiki.net/wiki/Linear_Targeting
+		// selon le modÃ¨le "linÃ©aire non itÃ©ratif"
+		// dÃ©crit sur le wiki : http://robowiki.net/wiki/Linear_Targeting
 
 		// l'angle entre notre robot et l'adversaire
 		double absoluteBearing = getHeadingRadians() + e.getBearingRadians();
 
 		// calcul de l'angle de rotation
-		double gunTurn = absoluteBearing // enlever l'angle déjà atteint par le
+		double gunTurn = absoluteBearing // enlever l'angle dÃ©jÃ  atteint par le
 				// canon
 				- getGunHeadingRadians()
 				// et prendre en compte la vitesse et la direction de la cible
@@ -74,12 +74,12 @@ public class AlphaBot extends AdvancedRobot {
 		// tirer (au maximum)
 		setFire(3.0);
 
-		// gérer le déplacement du robot
+		// gÃ©rer le dÃ©placement du robot
 		// en appliquant le principe du mouvement oscillant direct
-		// décrit sur le wiki : http://robowiki.net/wiki/Oscillator_Movement
-		// et modifié pour être aléatoire
+		// dÃ©crit sur le wiki : http://robowiki.net/wiki/Oscillator_Movement
+		// et modifiÃ© pour Ãªtre alÃ©atoire
 
-		// demander le déplacement du robot
+		// demander le dÃ©placement du robot
 		if (getDistanceRemaining() == 0) {
 			FORWARD = -FORWARD;
 			setAhead(185 * Utils.getRandom().nextInt() * FORWARD);

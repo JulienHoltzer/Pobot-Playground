@@ -55,7 +55,7 @@ void updateSerial() {
     }
     
     
-    // gérer les X
+    // gÃ©rer les X
 
     val = (xyz[0] - 3300)*2;    // ajuster la valeur
         
@@ -69,7 +69,7 @@ void updateSerial() {
       width-1-x, height-1-getY(valuesX[x]));
     }
 
-    // gérer les Y
+    // gÃ©rer les Y
 
     val = (xyz[1] - 3800)*2;
     for (int i=0; i<width-1; i++)
@@ -81,7 +81,7 @@ void updateSerial() {
       width-1-x, height-1-getY(valuesY[x]));
     }
 
-    // gérer les Z
+    // gÃ©rer les Z
 
     val = (xyz[2] - 3400)*2;
     for (int i=0; i<width-1; i++)

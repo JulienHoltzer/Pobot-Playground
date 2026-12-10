@@ -19,7 +19,7 @@ int cmdChar;
 
 void setup()
 {
-  // démarrer les leds
+  // dÃ©marrer les leds
   BlinkM_begin();
   
   // initialiser le rack (adresses I2C)
@@ -55,7 +55,7 @@ void setup()
   rack[5].grn = 0xFF;  
   rack[5].blu = 0x00;  
   
-  // gérer les scripts
+  // gÃ©rer les scripts
   rack[0].script = 5;
   rack[1].script = 3;
   rack[2].script = 5;
@@ -71,7 +71,7 @@ void setup()
   rack[5].reps = 3;
   
   
-  // éteindre le rack
+  // Ã©teindre le rack
   rack[0].mode = 'E';
   rack[1].mode = 'E';
   rack[2].mode = 'E';
@@ -84,15 +84,15 @@ void setup()
 void loop()
 {
   int i;
-  // gérer les leds
+  // gÃ©rer les leds
   for (i=0; i<6; i++)
   {
     switch (rack[i].mode)
     {
-      case 'E':  // éteint
+      case 'E':  // Ã©teint
         BlinkM_fadeToRGB(rack[i].addr,0,0,0);
         break;
-      case 'A':  // allumé
+      case 'A':  // allumÃ©
         BlinkM_fadeToRGB(rack[i].addr,rack[i].red,rack[i].grn,rack[i].blu);
         break;
       case 'S':  // script
@@ -110,13 +110,13 @@ void loop()
     printByte (cmdChar);        
     switch (cmdChar)
     {
-      case '0':  // tout éteint
+      case '0':  // tout Ã©teint
         for (i=0; i<6; i++)
         {
           rack[i].mode = 'E';
         }
         break;
-      case '1':  // tout allumé
+      case '1':  // tout allumÃ©
         for (i=0; i<6; i++)
         {
           rack[i].mode = 'A';

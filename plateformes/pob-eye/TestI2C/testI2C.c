@@ -18,7 +18,7 @@ int main(void)
 
   SendString("Test I2C !");
 
-  // arrêt de la playlist interne
+  // arrÃªt de la playlist interne
   SendSlaveAddress( blinkm_addr );         
   buffer = 'o';
   WriteOnI2C(buffer);

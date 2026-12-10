@@ -3,48 +3,48 @@
 
 #include "servo_ctl.h"
 
-// nombre de servos dans une trame d'impulsions (10 <=> 20ms de récurrence)
+// nombre de servos dans une trame d'impulsions (10 <=> 20ms de rÃ©currence)
 #define SERVO_COUNT		10
 
-// durées typiques (en µs)
+// durÃ©es typiques (en Âµs)
 #define PULSE_WIDTH_EXTENT	1024
 #define PULSE_MED_WIDTH 	1500
 
 #define PULSE_MIN_WIDTH		(PULSE_MED_WIDTH - PULSE_WIDTH_EXTENT / 2)
 #define PULSE_MAX_WIDTH		(PULSE_MED_WIDTH + PULSE_WIDTH_EXTENT / 2)
 
-// Cette macro traduit en nombre de clocks une durée exprimée en µs 
-// Compte tenu de la configuration de l'horloge et du timer 1, 1µs correspond à 2 clocks
+// Cette macro traduit en nombre de clocks une durÃ©e exprimÃ©e en Âµs 
+// Compte tenu de la configuration de l'horloge et du timer 1, 1Âµs correspond Ã  2 clocks
 #define _TMR1_US(x)	((x) * 2)
 
-// largeurs des pulses des servos, en fonction de la position demandée
+// largeurs des pulses des servos, en fonction de la position demandÃ©e
 u16 pulse_widths[SERVO_COUNT];
 
-// masque d'état des servos (enable/disable) -> disable par défaut
+// masque d'Ã©tat des servos (enable/disable) -> disable par dÃ©faut
 u08 servo_enable_mask = 0;
 
-// id du servo courant (dont on génère le créneau)
+// id du servo courant (dont on gÃ©nÃ¨re le crÃ©neau)
 u08 cur_servo = 0;
 
 /*
  Interrupt handler pour l'Ouput Compare A du timer 1
  
- Le passage à cette valeur déclenche le rebouclage du compteur, et
- correspond au début du créneau.
+ Le passage Ã  cette valeur dÃ©clenche le rebouclage du compteur, et
+ correspond au dÃ©but du crÃ©neau.
  */
 SIGNAL(SIG_OUTPUT_COMPARE1A) {
-	// On monte la sortie du servo en cours de traitement (s'il est utilisé et activé)
+	// On monte la sortie du servo en cours de traitement (s'il est utilisÃ© et activÃ©)
 	if (_BV(cur_servo) & SERVOS_IN_USE & servo_enable_mask) {
 		PORT_SERVOS |= _BV(cur_servo);
 
-		// On définit le comparateur B en fonction de la durée de l'impulsion à générer.
+		// On dÃ©finit le comparateur B en fonction de la durÃ©e de l'impulsion Ã  gÃ©nÃ©rer.
 		OCR1B = pulse_widths[cur_servo];
 
 	} else {
 
 		/* 
-		 * Pour les impulsions correspondant aux slots inutilisés ou servos désactivés, on prend la valeur du neutre 
-		 * (en fait n'importe quelle valeur convient, puisqu'on ne génère pas d'impulsion dans ce cas)
+		 * Pour les impulsions correspondant aux slots inutilisÃ©s ou servos dÃ©sactivÃ©s, on prend la valeur du neutre 
+		 * (en fait n'importe quelle valeur convient, puisqu'on ne gÃ©nÃ¨re pas d'impulsion dans ce cas)
 		 */
 		OCR1B = _TMR1_US(PULSE_MED_WIDTH);
 	}
@@ -53,23 +53,23 @@ SIGNAL(SIG_OUTPUT_COMPARE1A) {
 /*
  Interrupt handler pour l'Ouput Compare B du timer 1
  
- Le passage à cette valeur correspond à la fin du créneau pour
+ Le passage Ã  cette valeur correspond Ã  la fin du crÃ©neau pour
  le servo en cours.
  */
 SIGNAL(SIG_OUTPUT_COMPARE1B) {
 	// on descend la sortie du servo en cours de traitement (sans effet sur un servo disabled, puisque le
-	// front montant n'a pas été généré)
+	// front montant n'a pas Ã©tÃ© gÃ©nÃ©rÃ©)
 	PORT_SERVOS &= ~_BV(cur_servo);
 
-	// on passe au servo suivant, en rebouclant en fin de série
+	// on passe au servo suivant, en rebouclant en fin de sÃ©rie
 	if (++cur_servo == SERVO_COUNT) {
 		cur_servo = 0;
 	}
 }
 
 void servo_port_init(void) {
-	// configuration en output des pins du port de contrôle 
-	// pour les canaux utilisés  
+	// configuration en output des pins du port de contrÃ´le 
+	// pour les canaux utilisÃ©s  
 	DDR_SERVOS |= SERVOS_IN_USE;
 	// - toutes les sorties inactives
 	PORT_SERVOS &= ~SERVOS_IN_USE;
@@ -78,39 +78,39 @@ void servo_port_init(void) {
 void servo_init_devices(void) {
 	// Initialisation du Timer/Counter 1
 	/*
-	 On utilise un prescale de 8, ce qui pour un quartz à 16 MHz donne donc 2000 clocks
-	 par ms. Les valeurs des compteurs expriment donc les timings par pas de 0.5 µs.
+	 On utilise un prescale de 8, ce qui pour un quartz Ã  16 MHz donne donc 2000 clocks
+	 par ms. Les valeurs des compteurs expriment donc les timings par pas de 0.5 Âµs.
 	 
-	 Le créneau maximal de la commande du servo étant de 2ms, on va configurer le timer 
-	 pour qu'il déclenche une interruption et reboucle automatiquement en atteignant
-	 cette valeur (mode CTC), grâce au premier comparateur (OCR1A). Cette interruption nous 
-	 servira à déclencher le font montant du créneau de commande. 
+	 Le crÃ©neau maximal de la commande du servo Ã©tant de 2ms, on va configurer le timer 
+	 pour qu'il dÃ©clenche une interruption et reboucle automatiquement en atteignant
+	 cette valeur (mode CTC), grÃ¢ce au premier comparateur (OCR1A). Cette interruption nous 
+	 servira Ã  dÃ©clencher le font montant du crÃ©neau de commande. 
 	 
-	 L'instant du front descendant sera signalé par l'interruption du deuxième comparateur 
+	 L'instant du front descendant sera signalÃ© par l'interruption du deuxiÃ¨me comparateur 
 	 (OCR1B) dont la valeur sera variable et traduira la position qu'on veut donner au servo.
 	 */
 
 	// Configuration du timer 1
-	// - mode CTC avec TOP indiqué par registre OCR1A
-	// => seul TCCR1B est à définir, le reste de la config donnant 0 pour TCCR1A
+	// - mode CTC avec TOP indiquÃ© par registre OCR1A
+	// => seul TCCR1B est Ã  dÃ©finir, le reste de la config donnant 0 pour TCCR1A
 	// (voir pages 135 et suivantes du datasheet)
 	TCCR1B |= _BV(WGM12) // Waveform Generation Mode = CTC (TOP = OCR1A)
-			| _BV(CS11) // prescale à 8
+			| _BV(CS11) // prescale Ã  8
 	;
 
-	// Définition du TOP à la largeur d'impulsion max + epsilon 
+	// DÃ©finition du TOP Ã  la largeur d'impulsion max + epsilon 
 	/*
-	 (pour éviter d'éventuels pbs aux limites pour la génération d'un créneau de 2ms,
-	 situation dans laquelle OCR1A et OCR1B auraient les mêmes valeurs, et donc les 
-	 interruptions correspondantes pourraient arriver dans la mauvaise séquence)
+	 (pour Ã©viter d'Ã©ventuels pbs aux limites pour la gÃ©nÃ©ration d'un crÃ©neau de 2ms,
+	 situation dans laquelle OCR1A et OCR1B auraient les mÃªmes valeurs, et donc les 
+	 interruptions correspondantes pourraient arriver dans la mauvaise sÃ©quence)
 	 */
 	OCR1A = _TMR1_US(PULSE_MAX_WIDTH + 10);
 
-	// initialisation de OCR1B à la valeur de mi-course des servo
+	// initialisation de OCR1B Ã  la valeur de mi-course des servo
 	OCR1B = _TMR1_US(PULSE_MED_WIDTH);
 
-	// initialisation du point de départ du compteur juste après cette valeur,
-	// pour démarrer le processus dans la bonne phase
+	// initialisation du point de dÃ©part du compteur juste aprÃ¨s cette valeur,
+	// pour dÃ©marrer le processus dans la bonne phase
 	TCNT1 = OCR1B + 10;
 
 	// Activation des interuptions des comparateurs A et B du timer 1

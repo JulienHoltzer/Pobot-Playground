@@ -18,7 +18,7 @@ int detectPonts(int x1, int x2, int y1, int y2, int surface) {
 	if ( ( xLength > FOSSE_WIDTH_MIN + DELTA_PONT - DELTA_ESPACE ) && ( xLength < FOSSE_WIDTH_MIN + DELTA_PONT + DELTA_ESPACE ) ) return PONT_3; 
 	if ( ( xLength > FOSSE_WIDTH_MIN + (2 * DELTA_PONT) - DELTA_ESPACE ) && ( xLength < FOSSE_WIDTH_MIN + (2 * DELTA_PONT) + DELTA_ESPACE ) ) return PONT_4; 
 	
-	/* cas particulier du pont 1 (pas de fossé à gauche !!!) */
+	/* cas particulier du pont 1 (pas de fossÃ© Ã  gauche !!!) */
 	if ( ( xLength > FOSSE_WIDTH_POS_1_MIN - DELTA_ESPACE ) && ( xLength < FOSSE_WIDTH_POS_1_MIN + DELTA_ESPACE ) ) return PONT_1; 
 		
 	return NOT_PONT;

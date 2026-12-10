@@ -3,7 +3,7 @@
  Copyright (c) 2008 Martijn The.  All right reserved.
  http://www.martijnthe.nl/
  
- Based on sketches by Benoît Rousseau.
+ Based on sketches by BenoÃ®t Rousseau.
  
  This library is free software; you can redistribute it and/or
  modify it under the terms of the GNU Lesser General Public
@@ -54,7 +54,7 @@ void OptiMouseInit(void)
 
 void begin(void)
 {
-  // Re-sync (see datasheet §5.4):
+  // Re-sync (see datasheet Â§5.4):
   // Toggle the SLCK line from high to low to high....
   SET_BIT(PORTC, 0); // SCK HIGH
   _delay_us(5);

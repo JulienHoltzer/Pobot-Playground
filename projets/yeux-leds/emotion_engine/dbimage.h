@@ -12,10 +12,10 @@
 #include <avr/pgmspace.h>
 
 /**
- * base de données d'images
+ * base de donnÃ©es d'images
  * - chaque ligne est une image
- * - chaque caractère est la ?? colonne ou ligne (à vérifier)
- * - on accède avec un index
+ * - chaque caractÃ¨re est la ?? colonne ou ligne (Ã  vÃ©rifier)
+ * - on accÃ¨de avec un index
  */
 const uint8_t dbimage[][8] PROGMEM = 
   { {0xff,0xff,0xff,0xff, 0xff,0xff,0xff,0xff},
@@ -28,9 +28,9 @@ const uint8_t dbimage[][8] PROGMEM =
   };
   
 /** 
- * base de données représentant une vidéo
- * - chaque élément est composé d'un doublet
- * - le doublet désigne les deux images (1 image par oeil)
+ * base de donnÃ©es reprÃ©sentant une vidÃ©o
+ * - chaque Ã©lÃ©ment est composÃ© d'un doublet
+ * - le doublet dÃ©signe les deux images (1 image par oeil)
  */
 const uint16_t dbvideo[][2] PROGMEM = 
   {{0,0},{1,1},{2,2},{3,3},{4,4},{5,5}};

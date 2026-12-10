@@ -140,7 +140,7 @@ void nunchuck_print_data()
   Serial.print("\r\n");  // newline
 
 /*
-  // choisir la valeur affichée
+  // choisir la valeur affichÃ©e
   val = accel_x_axis;
   // la transformer
   val *= 4; // 0;255  --> 0;1000

@@ -23,10 +23,10 @@
 
 //. eric #define HALF_ROTATION_STEPS 2740
 //. moi :
-//. #define HALF_ROTATION_STEPS 274 //. 45°
-//. #define HALF_ROTATION_STEPS 1096 //. 180 + 30 °
+//. #define HALF_ROTATION_STEPS 274 //. 45Â°
+//. #define HALF_ROTATION_STEPS 1096 //. 180 + 30 Â°
 //. #define HALF_ROTATION_STEPS 900 //. 180 - 30
-//. #define HALF_ROTATION_STEPS 1000 //. 30°
+//. #define HALF_ROTATION_STEPS 1000 //. 30Â°
 //. #define HALF_ROTATION_STEPS 3000 //. 360 + 180
 
 #define HALF_ROTATION_STEPS 1000 
@@ -43,27 +43,27 @@
 unsigned char StepPhase_L [STEPS_COUNT] = {0x0A,0x02,0X06,0x04,0x05,0x01,0x09,0x08};
 unsigned char StepPhase_R [STEPS_COUNT] = {0xA0,0x20,0X60,0x40,0x50,0x10,0x90,0x80};
 
-// sélecteurs de phases
+// sÃ©lecteurs de phases
 signed char Step_L, Step_R ;
 
-/* Compteurs odométriques
+/* Compteurs odomÃ©triques
 
 	Remarque :
-	1/ l'unité utilisée est le *demi-pas*, afin de pouvoir travailler en entiers 
-		 au niveau de l'odométrie du centre,
-	2/ ces compteurs sont déclarés en volatile car modifiés par les routines
+	1/ l'unitÃ© utilisÃ©e est le *demi-pas*, afin de pouvoir travailler en entiers 
+		 au niveau de l'odomÃ©trie du centre,
+	2/ ces compteurs sont dÃ©clarÃ©s en volatile car modifiÃ©s par les routines
 		 d'interruption
 */
-volatile long Odo_L, Odo_R ;		// odométrie des moteurs
-volatile long Odo_Robot ;			// odométrie du centre géométrique du robot
+volatile long Odo_L, Odo_R ;		// odomÃ©trie des moteurs
+volatile long Odo_Robot ;			// odomÃ©trie du centre gÃ©omÃ©trique du robot
 
-// vitesse actuelle (<=> fréquence des impulsions) de chaque moteur
+// vitesse actuelle (<=> frÃ©quence des impulsions) de chaque moteur
 volatile signed char Speed_L, Speed_R ;
 
 // consignes de vitesse des moteurs
 signed char RefSpeed_L, RefSpeed_R ;
 
-// delta-v (<=> accélération) de chaque moteur
+// delta-v (<=> accÃ©lÃ©ration) de chaque moteur
 signed char dSpeed_L, dSpeed_R ;
 
 //. infinite loop 
@@ -82,7 +82,7 @@ volatile int obstacleRight = 0 ;
 /*
 	Gestionnaire de l'interruption d'overflow du timer du moteur droit
 
-	L'interruption est reçue lorsque le timer passe en overflow (ici, à 256
+	L'interruption est reÃ§ue lorsque le timer passe en overflow (ici, Ã  256
 	puisqu'il s'agit d'un compteur 8 bits).	
 */
 
@@ -103,7 +103,7 @@ void overflow0_interrupt (void) {
 //.
  */
 
-  // ajustement de vitesse par rapport à la consigne, si nécessaire
+  // ajustement de vitesse par rapport Ã  la consigne, si nÃ©cessaire
 	if (Speed_R != RefSpeed_R) {
   	if (cnt_R == 0) {
       if (Speed_R < RefSpeed_R) {
@@ -117,27 +117,27 @@ void overflow0_interrupt (void) {
 	}
 	
   if (Speed_R != 0){
-	  // détermination du sens d'évolution des phases
+	  // dÃ©termination du sens d'Ã©volution des phases
 	  signed char inc = (Speed_R > 0) ? 1 : -1 ;
-		// sélection du prochain pattern de phases
+		// sÃ©lection du prochain pattern de phases
 		/*
-			modulo semble ne pas marcher correctement => remplacé par un masque
+			modulo semble ne pas marcher correctement => remplacÃ© par un masque
 		*/
   	Step_R = (Step_R + inc) & (STEPS_COUNT - 1) ;
 
-		// mise à jour du compteur odométrique du moteur
+		// mise Ã  jour du compteur odomÃ©trique du moteur
   	Odo_R += (inc * 2) ;
 
 		// idem pour le centre (delta_L + delta_R) / 2)		
 		Odo_Robot += inc ;
 		
-		// envoi du nouveau pattern de phases au contrôle du moteur 
+		// envoi du nouveau pattern de phases au contrÃ´le du moteur 
   	//outp((inp(PORTC) & 0x0f) | StepPhase_R [Step_R], PORTC);
 		PORTC = (PORTC & 0x0f) | StepPhase_R [Step_R] ;
   }
 
-	// réarmement du timer avec la consigne de vitesse du moteur
-	// => va repartir en incrémentant à partir de cette valeur
+	// rÃ©armement du timer avec la consigne de vitesse du moteur
+	// => va repartir en incrÃ©mentant Ã  partir de cette valeur
   //outp(2 * abs(Speed_R), TCNT0);
   TCNT0 = 2 * abs(Speed_R) ;
 }
@@ -162,7 +162,7 @@ void overflow2_interrupt (void) {
 //.
  */
 
-  // ajustement de vitesse par rapport à la consigne, si nécessaire
+  // ajustement de vitesse par rapport Ã  la consigne, si nÃ©cessaire
   if (Speed_L != RefSpeed_L) {
   	if (cnt_L == 0) {
       if (Speed_L < RefSpeed_L) {
@@ -176,29 +176,29 @@ void overflow2_interrupt (void) {
 	} 
 	
   if (Speed_L != 0){
-	  // détermination du sens d'évolution des phases
+	  // dÃ©termination du sens d'Ã©volution des phases
 	  signed char inc = (Speed_L > 0) ? 1 : -1 ;
-		// sélection du prochain pattern de phases
+		// sÃ©lection du prochain pattern de phases
   	Step_L = (Step_L + inc) & (STEPS_COUNT - 1) ;
 
-		// mise à jour du compteur odométrique du moteur
+		// mise Ã  jour du compteur odomÃ©trique du moteur
   	Odo_L += (inc * 2) ;
 
 		// idem pour le centre (delta_L + delta_R) / 2)		
 		Odo_Robot += inc ;
 		
-		// envoi du nouveau pattern de phases au contrôle du moteur 
+		// envoi du nouveau pattern de phases au contrÃ´le du moteur 
   	//outp((inp(PORTC) & 0xf0) | StepPhase_L [Step_L], PORTC);
 		PORTC = (PORTC & 0xf0) | StepPhase_L [Step_L] ;
   }
 
-	// réarmement du timer avec la consigne de vitesse du moteur
-	// => va repartir en incrémentant à partir de cette valeur
+	// rÃ©armement du timer avec la consigne de vitesse du moteur
+	// => va repartir en incrÃ©mentant Ã  partir de cette valeur
   //outp(2 * abs(Speed_L), TCNT2);
   TCNT2 = 2 * abs(Speed_L) ; 
 }
 
-// initialisation des ports I/O utilisés
+// initialisation des ports I/O utilisÃ©s
 
 void init_port(void){
 	//outp( 0x06, DDRA ); 	// PA1, PA2 : out (enable moteurs)
@@ -214,26 +214,26 @@ void init_port(void){
 // initialisation timer 0 (pulse moteur droit)
 
 void init_timer0(void){
-	//outp(0x03,TCCR0); // pré diviseur de 64 pour le timer 0 (pour une résolution de 0,8 E -5 sec)
+	//outp(0x03,TCCR0); // prÃ© diviseur de 64 pour le timer 0 (pour une rÃ©solution de 0,8 E -5 sec)
 	//. eric : TCCR0 = 0x03 ;
 	//. moi :
 	TCCR0 = 0x04 ;
 	//sbi(TIMSK, 0);	  // autorise l'interrupt d'overflow du timer 0
 	TIMSK |= 1 ;
-	//outp(0x00,TCNT0); // mise à 0 du timer 0
+	//outp(0x00,TCNT0); // mise Ã  0 du timer 0
 	TCNT0 = 0 ;
 }
 
 // initialisation timer 2 (pulse moteur gauche)
 
 void init_timer2(void){
-	//outp(0x04,TCCR2); // pré diviseur de 64 pour le timer 2 (pour une résolution de 0,8 E -5 sec)
+	//outp(0x04,TCCR2); // prÃ© diviseur de 64 pour le timer 2 (pour une rÃ©solution de 0,8 E -5 sec)
 	//. eric : TCCR2 = 0x04 ;
 	//. moi :
 	TCCR2 = 0x06 ;
 	//sbi(TIMSK, 6);	 	// autorise l'interrupt d'overflow du timer 2
 	TIMSK |= (1 << 6) ;
-	//outp(0x00,TCNT2); // mise à 0 du timer 2
+	//outp(0x00,TCNT2); // mise Ã  0 du timer 2
 	TCNT2 = 0 ;
 }
 
@@ -266,20 +266,20 @@ void enable_motors(void){
  PORTA = 0x06 ;
 }
 
-// désactivation des moteurs
+// dÃ©sactivation des moteurs
 void disable_motors(void){
 	// outp(0x00,PORTA);
 	PORTA = 0 ;
 }
 
-// arrêt moteurs
+// arrÃªt moteurs
 void stop_motors( void ) {
   RefSpeed_L = 0 ;
   RefSpeed_R = 0 ;
   while( ( Speed_L != 0 ) || ( Speed_R != 0 ) );
 }
 
-// arrêt complet
+// arrÃªt complet
 void full_stop () {
   stop_motors() ;
   disable_motors() ;
@@ -303,7 +303,7 @@ void hard_turn_left( unsigned short steps ) {
   RefSpeed_L = -SPEED_BASE ;
   //. enable_motors() ;
 	
-  // maintien de la commande pendant le temps demandé
+  // maintien de la commande pendant le temps demandÃ©
   Odo_R = 0 ;
   while( Odo_R < steps );
   //. while( ( Odo_R != -1 ) && ( Odo_R < steps ) );
@@ -318,7 +318,7 @@ void hard_turn_right (unsigned short steps) {
   RefSpeed_L = SPEED_BASE ;
   enable_motors() ;
 	
-  // maintien de la commande pendant le temps demandé
+  // maintien de la commande pendant le temps demandÃ©
   Odo_L = 0 ;
   while( Odo_L < steps );
   //. while( ( Odo_L!= -1 ) && ( Odo_L < steps ) );
@@ -357,7 +357,7 @@ void int1_isr(void) {
 	 obstacleLeft = 1 ;
 }
 
-// avance rectiligne d'un nombre de pas donné, avec démarrage et arrêts 
+// avance rectiligne d'un nombre de pas donnÃ©, avec dÃ©marrage et arrÃªts 
 // progressifs
 void straight_line( int steps ) {
 /*
@@ -393,19 +393,19 @@ void main( void ) {
 	init_timer2();
 	SEI();
 	
-	// temporisation de départ (pour avoir le temps d'enlever les mains !)
+	// temporisation de dÃ©part (pour avoir le temps d'enlever les mains !)
 	delay_1ms( 1000 );		
 
 /* 11/10/2005 : il me semble que le param
-  de avance ou tourne ne sert à rien
+  de avance ou tourne ne sert Ã  rien
 	mais que la fonction s'exec during le temps
-	donné en param à delay !!!
+	donnÃ© en param Ã  delay !!!
 	
 	Si je remplace delay_1ms par stop_motors(),
 	il ne fait pas les fonctions
 	
-	Si je mets stop_motors() après le delay,
-	il ne sert à rien
+	Si je mets stop_motors() aprÃ¨s le delay,
+	il ne sert Ã  rien
 	*/
 
     straight_line( 10 );

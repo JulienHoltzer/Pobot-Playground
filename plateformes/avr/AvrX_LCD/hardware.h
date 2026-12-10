@@ -28,7 +28,7 @@
 // main timer used for AvrX timer management
 #define PRESCALE 64
 #define TMR0_SUBSTEPS	1
-#define TCNT0_INIT (0xFF-F_CPU/PRESCALE/TICKRATE/TMR0_SUBSTEPS + 11)		// +11 pour ajustement de la période
+#define TCNT0_INIT (0xFF-F_CPU/PRESCALE/TICKRATE/TMR0_SUBSTEPS + 11)		// +11 pour ajustement de la pÃ©riode
 
 // NB: Clock divisor bits are different between classic and mega103 chips!
 // NB: IAR chooses to use different CPU identifiers for their C compiler

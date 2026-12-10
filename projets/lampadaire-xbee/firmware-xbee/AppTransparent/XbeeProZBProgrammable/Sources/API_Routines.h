@@ -159,7 +159,7 @@ typedef struct {
 // ZigBee Register Joining Device (0x16)
 //
 // Registers a new device into the trust center's key table.  
-// An “ATKY” command can be used to set the new device’s initial link key.
+// An â€œATKYâ€ command can be used to set the new deviceâ€™s initial link key.
 //
 // Transmitted by external processor
 typedef struct {

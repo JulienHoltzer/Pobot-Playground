@@ -1,8 +1,8 @@
 //
-// fréquence = pas / s
+// frÃ©quence = pas / s
 // 1 tour = 200 pas
 // 1 tour = ratio * Pi * diametre_roue
-// vitesse = cm/s = 1 tour / 1600 pas * fréquence
+// vitesse = cm/s = 1 tour / 1600 pas * frÃ©quence
 
 //
 // diametre_roue = 10 cm

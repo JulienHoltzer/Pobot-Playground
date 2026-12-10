@@ -484,7 +484,7 @@ digital it is controller per 8-pin "port".;
 #X text 21 19 Tests de l'interface Arduino pour Pure Data;
 #X text 311 69 import de l'objet Arduino:;
 #X text 321 132 Premier test simple : la led sur la carte;
-#X text 74 77 select the serial port (à changer selon l'ordinateur)
+#X text 74 77 select the serial port (Ã  changer selon l'ordinateur)
 ;
 #X text 15 268 Avec l'instruction "pd" \, on ouvre une autre page:
 ;

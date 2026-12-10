@@ -81,7 +81,7 @@ static void out_init(void)
 
 /**
  * Creation d'une trame
- * - remplir la trame qui sera envoyée à la carte "yeux"
+ * - remplir la trame qui sera envoyÃ©e Ã  la carte "yeux"
  */
 static void out_trame_create(uint8_t screen_id, uint16_t image_id)
 {

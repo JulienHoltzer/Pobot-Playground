@@ -5,8 +5,8 @@ void WiiChuck::begin()
 {
   // alimentation du nunchuck
   DDRC |= _BV(PC3) | _BV(PC2);  // pattes Analog 2 et 3 en sortie
-  PORTC &=~ _BV(PC2);           // patte Analog 2 à 0v
-  PORTC |=  _BV(PC3);           // patte Analog 3 à 5v
+  PORTC &=~ _BV(PC2);           // patte Analog 2 Ã  0v
+  PORTC |=  _BV(PC3);           // patte Analog 3 Ã  5v
   delay(100);  // une petite attente
   Wire.begin();
   cnt = 0;

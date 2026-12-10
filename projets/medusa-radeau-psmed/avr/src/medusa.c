@@ -3,7 +3,7 @@
 // Author      : Eric PASCUAL
 // Version     :
 // Copyright   : POBOT
-// Description : Programme principal pour le contrôleur du radeau PSMed
+// Description : Programme principal pour le contrÃ´leur du radeau PSMed
 // Target      : ATMega128
 // Clock       : 16MHz
 // Compiler    :avr-gcc (WinAVR)
@@ -34,8 +34,8 @@
 #define	TTL_OUT_PORT	PORTC
 #define	TTL_OUT_DDR		DDRC
 
-// Désactivation de tous les relais
-// Note : la carte relais est en logique négative, mais l'interface optique inverse les états
+// DÃ©sactivation de tous les relais
+// Note : la carte relais est en logique nÃ©gative, mais l'interface optique inverse les Ã©tats
 #define all_relays_off()	TTL_OUT_PORT = 0
 
 #define ESC_PORT			PORTA
@@ -58,11 +58,11 @@
 #define RF_POWER_SEL_DDR	DDRB
 #define RF_POWER_SEL_BIT	4
 
-// ADC utilisés pour le contrôle des batteries
+// ADC utilisÃ©s pour le contrÃ´le des batteries
 #define ADC_BATT_LEVEL_LOGIC	ADC_CH_ADC6
 #define ADC_BATT_LEVEL_POWER	ADC_CH_ADC7
 
-// configuration des bus 1wire pour les sondes de température moteurs
+// configuration des bus 1wire pour les sondes de tempÃ©rature moteurs
 #define MTEMP_IN		PINB
 #define MTEMP_OUT		PORTB
 #define MTEMP_DDR		DDRB
@@ -75,8 +75,8 @@
 static char hex_digits[] = "0123456789ABCDEF";
 
 /*
- * Conversion d'un digit hexa sous forme ASCII en sa valeur numérique.
- * Si le caractère est invalide, retourne 0xFF
+ * Conversion d'un digit hexa sous forme ASCII en sa valeur numÃ©rique.
+ * Si le caractÃ¨re est invalide, retourne 0xFF
  */
 static u08 hex2u08(char c) {
 	register char* p = strchr(hex_digits, c) ;
@@ -90,10 +90,10 @@ static void delay_10ms(u08 cnt) {
 	}
 }
 
-// flag de déclenchement de la collecte des données
+// flag de dÃ©clenchement de la collecte des donnÃ©es
 volatile u08 collect_data_request = TRUE ;
 
-// indicateur d'état du processus de lecture des températures sur les DS18x20
+// indicateur d'Ã©tat du processus de lecture des tempÃ©ratures sur les DS18x20
 enum DS1820_STATE {
 	DSSTAT_IDLE,
 	DSSTAT_START_CONV,
@@ -103,7 +103,7 @@ enum DS1820_STATE {
 };
 volatile u08 ds18x20_state = DSSTAT_IDLE ;
 
-// delai entre la lecture de la température et la prochaine demande de conversion
+// delai entre la lecture de la tempÃ©rature et la prochaine demande de conversion
 #define DS1820_READ_TO_CONV_DELAY_SECS	9
 
 u08 ds18x20_elapsed_secs = 0 ;
@@ -111,23 +111,23 @@ u08 ds18x20_elapsed_secs = 0 ;
 /* *************************************************************************************************
  * Timer 1 seconde
  *
- * Utilisé pour :
+ * UtilisÃ© pour :
  *
- * 1/ la détection de perte de communication
- * Surveille qu'on reçoit régulièrement des trames depuis le poste de contrôle. Normalement,
- * celles-ci sont envoyées toutes les 100ms. Si 1 seconde s'est écoulée sans avoir reçu aucune trame,
+ * 1/ la dÃ©tection de perte de communication
+ * Surveille qu'on reÃ§oit rÃ©guliÃ¨rement des trames depuis le poste de contrÃ´le. Normalement,
+ * celles-ci sont envoyÃ©es toutes les 100ms. Si 1 seconde s'est Ã©coulÃ©e sans avoir reÃ§u aucune trame,
  * on signale une anomalie.
  *
- * 2/ le séquencement des étapes de lecture des températures moteur via les DS18x20. La conversion
+ * 2/ le sÃ©quencement des Ã©tapes de lecture des tempÃ©ratures moteur via les DS18x20. La conversion
  * prend 750ms environ, donc on attend 1 seconde entre la commande de lancement de la conversion et
  * la lecture. On attend ensuite DS1820_READ_TO_CONV_DELAY_SECS secondes pour renvoyer la prochaine
- * commande de conversion, car la température évolue avec des constantes de temps assez longues,
+ * commande de conversion, car la tempÃ©rature Ã©volue avec des constantes de temps assez longues,
  * donc pas la peine de se stresser
  *
- * Du fait du prescaler et du reset compteur utilisés, l'interrupt est déclenchée toutes les 8ms.
+ * Du fait du prescaler et du reset compteur utilisÃ©s, l'interrupt est dÃ©clenchÃ©e toutes les 8ms.
  * ************************************************************************************************* */
 
-#define TCNT0_RESTART		(256 - 125)		// <=> OVF à 8ms
+#define TCNT0_RESTART		(256 - 125)		// <=> OVF Ã  8ms
 #define OVFCNT_1SEC			125				// <=> 1s
 
 volatile u08 ovf8ms_cnt = 0 ;
@@ -172,21 +172,21 @@ static void timer1sec_init(void) {
  Initialisation des ports
  */
 static void port_init(void) {
-	// outputs TTL est configuré en sortie et relais désactivés
+	// outputs TTL est configurÃ© en sortie et relais dÃ©sactivÃ©s
 	TTL_OUT_DDR = 0xff;
 	all_relays_off() ;
 
-	// flags configurés en entrée
+	// flags configurÃ©s en entrÃ©e
 	SYSTEM_FLAGS_DDR &= ~SYSTEM_FLAGS_BITS;
 
-	// sélecteur de puissance RF configuré en entrée
+	// sÃ©lecteur de puissance RF configurÃ© en entrÃ©e
 	RF_POWER_SEL_DDR &= ~_BV(RF_POWER_SEL_BIT);
 
 	servo_port_init() ;
 }
 
 /*
- Initialisation des périphériques
+ Initialisation des pÃ©riphÃ©riques
  */
 static void init_devices(void) {
 	// inhibition des interruptions (pour avoir la paix)
@@ -233,13 +233,13 @@ typedef struct _FRAME_HEADER {
 #define HW_MOT1_TEMP_BIT	3
 #define HW_MOT2_TEMP_BIT	4
 
-// ADC en entrée directe sur le MCU
+// ADC en entrÃ©e directe sur le MCU
 #define LOCAL_SENSORS_CNT 	6
 // ADC sur PCF8591
 #define REMOTE_SENSORS_CNT 	4
 
 
-// Allocation des différentes trames du back-channel
+// Allocation des diffÃ©rentes trames du back-channel
 
 // --------------------------------- position (GPS + cap)
 
@@ -249,7 +249,7 @@ struct _RF_POSITION_FRAME {
 	u16	heading ;
 } rf_position_frame ;
 
-// --------------------------------- infos système
+// --------------------------------- infos systÃ¨me
 
 struct _RF_SYSTEM_FRAME {
 	FRAME_HEADER header ;
@@ -258,7 +258,7 @@ struct _RF_SYSTEM_FRAME {
 	u08 temp_motor[TEMP_MOTOR_CNT];
 	u08 system_IOs;
 	u08 hw_flags ;
-	u16 winch_ticks ;	// impulsions de l'indicateur de déroulement du câble
+	u16 winch_ticks ;	// impulsions de l'indicateur de dÃ©roulement du cÃ¢ble
 } rf_system_frame ;
 
 #define compass_present (rf_system_frame.hw_flags & _BV(HW_COMPASS_BIT))
@@ -268,7 +268,7 @@ struct _RF_SYSTEM_FRAME {
 #define motor2_temp_present (rf_system_frame.hw_flags & _BV(HW_MOT2_TEMP_BIT))
 #define motor_temp_present (motor1_temp_present || motor2_temp_present)
 
-// --------------------------------- données utilisateur
+// --------------------------------- donnÃ©es utilisateur
 
 struct _RF_USER_FRAME {
 	FRAME_HEADER header ;
@@ -276,7 +276,7 @@ struct _RF_USER_FRAME {
 	u08 adc_remote[REMOTE_SENSORS_CNT];
 } rf_user_frame ;
 
-// --------------------------------- étendue (position + système + utilistaeur)
+// --------------------------------- Ã©tendue (position + systÃ¨me + utilistaeur)
 
 struct _RF_EXTENDED_FRAME {
 	FRAME_HEADER header ;
@@ -302,12 +302,12 @@ struct _RF_EXTENDED_FRAME {
 
 struct _RF_FILLER_FRAME {
 	FRAME_HEADER header ;
-	u08 frame_cnt; // compteur séquentiel à rebouclage
+	u08 frame_cnt; // compteur sÃ©quentiel Ã  rebouclage
 } rf_filler_frame;
 
 // --------------------------------- message
 
-#define MSG_LEN_MAX (UART0_TX_BUFFER_SIZE - sizeof(FRAME_HEADER) - 8)	// 8 = marge de sécurité
+#define MSG_LEN_MAX (UART0_TX_BUFFER_SIZE - sizeof(FRAME_HEADER) - 8)	// 8 = marge de sÃ©curitÃ©
 
 struct _RF_MSG_FRAME {
 	FRAME_HEADER frame_header;
@@ -340,15 +340,15 @@ typedef  enum _CMD_PROCESS_STATE {
 volatile CMD_PROCESS_STATE cmd_state = CMD_IDLE ;
 
 /*
- * Bloc de commande envoyé par le poste de contrôle
+ * Bloc de commande envoyÃ© par le poste de contrÃ´le
  *
- * Le bloc de commande est de taille fixe et comprend systématiquement les consignes pour
- * les 3 ESC (moteurs de propulsion et moteur du treuil), ainsi que l'état des 8 IOs.
- * Ce bloc est encadré par STX et ETX afin de constituer une trame complète. L'encodage
- * des données contenues dans le bloc est défini de manière à ce qu'aucun des bytes de donnée
- * ne puisse être confondu avec les caractères de délimitation de la trame.
+ * Le bloc de commande est de taille fixe et comprend systÃ©matiquement les consignes pour
+ * les 3 ESC (moteurs de propulsion et moteur du treuil), ainsi que l'Ã©tat des 8 IOs.
+ * Ce bloc est encadrÃ© par STX et ETX afin de constituer une trame complÃ¨te. L'encodage
+ * des donnÃ©es contenues dans le bloc est dÃ©fini de maniÃ¨re Ã  ce qu'aucun des bytes de donnÃ©e
+ * ne puisse Ãªtre confondu avec les caractÃ¨res de dÃ©limitation de la trame.
  *
- * Une trame complète est définie sur 11 bytes, dont 3 pour le protocole. Elle est structurée
+ * Une trame complÃ¨te est dÃ©finie sur 11 bytes, dont 3 pour le protocole. Elle est structurÃ©e
  * comme suit :
  * <STX>
  * expected_reply
@@ -359,25 +359,25 @@ volatile CMD_PROCESS_STATE cmd_state = CMD_IDLE ;
  * <ETX>
  *
  * avec :
- * expected_reply = le code de la trame retour attendue, ou un espace si aucune réponse
- * ESCx_dir = direction moteur x ('+'=avant, '-'=arrière, '0'=stop, '*'=disable)
- * ESCx_speed = vitesse moteur x ('0'..'9','A'..'F'), ignorée si dir = '0'
- * IO7..4 = représentation en hexa ASCII du nibble de poids fort de l'état des sorties ('0'..'F')
+ * expected_reply = le code de la trame retour attendue, ou un espace si aucune rÃ©ponse
+ * ESCx_dir = direction moteur x ('+'=avant, '-'=arriÃ¨re, '0'=stop, '*'=disable)
+ * ESCx_speed = vitesse moteur x ('0'..'9','A'..'F'), ignorÃ©e si dir = '0'
+ * IO7..4 = reprÃ©sentation en hexa ASCII du nibble de poids fort de l'Ã©tat des sorties ('0'..'F')
  * IO3..0 = idem pour le nibble de poids faible
  *
  * Hormis les bytes de protocole, la trame est donc visualisable directement.
  */
 
-// bloc de contrôle d'un ESC (Electronic Speed Control)
+// bloc de contrÃ´le d'un ESC (Electronic Speed Control)
 typedef struct _ESC_CONTROL {
 	char dir;
 	char speed;
 } ESC_CONTROL;
 
-// nombre de pas pour le contrôle des ESC
+// nombre de pas pour le contrÃ´le des ESC
 #define ESC_RESOLUTION	0x04
 
-// définition des ESC contrôlés
+// dÃ©finition des ESC contrÃ´lÃ©s
 enum _ESC {
 	ESC_MIN,
 	ESC_PROP_LEFT = ESC_MIN,
@@ -388,8 +388,8 @@ enum _ESC {
 
 struct _RC_CMDBLOCK {
 	u08 expected_reply ;
-	ESC_CONTROL esc[ESC_MAX - ESC_MIN + 1]; // contrôle des moteurs de propulsion et du treuil
-	u08 ttl_out[2]; // état des sorties TTL
+	ESC_CONTROL esc[ESC_MAX - ESC_MIN + 1]; // contrÃ´le des moteurs de propulsion et du treuil
+	u08 ttl_out[2]; // Ã©tat des sorties TTL
 } rc_cmdblock;
 
 u08 expected_reply = TAG_NONE ;
@@ -411,9 +411,9 @@ u08 winch_command = WINCH_CMD_DISABLE ;
 u08 winch_speed = 0;
 
 /*
- * Mesure de la longueur du câble
+ * Mesure de la longueur du cÃ¢ble
  *
- * ATTENTION : si la pin du signal du capteur est changée, modifier l'interrupt en conséquence
+ * ATTENTION : si la pin du signal du capteur est changÃ©e, modifier l'interrupt en consÃ©quence
  */
 
 SIGNAL(SIG_INTERRUPT6) {
@@ -421,7 +421,7 @@ SIGNAL(SIG_INTERRUPT6) {
 #ifdef DEBOUNCE_LG
 	static u08 last_ovf8ms_cnt = 0 ;
 
-	// filtre anti-rebond implémenté par la prise en compte du front uniquement si 8ms au moins après le précédent
+	// filtre anti-rebond implÃ©mentÃ© par la prise en compte du front uniquement si 8ms au moins aprÃ¨s le prÃ©cÃ©dent
 	if (ovf8ms_cnt != last_ovf8ms_cnt) {
 #endif
 		switch(winch_command) {
@@ -447,7 +447,7 @@ inline static void set_winch_command(u08 command, u08 speed) {
 }
 
 /*
- * Contrôle du treuil avec gestion des sécurités de fin de course
+ * ContrÃ´le du treuil avec gestion des sÃ©curitÃ©s de fin de course
  */
 
 static void winch_control(void) {
@@ -459,7 +459,7 @@ static void winch_control(void) {
 
 		} else {
 			set_winch_command(WINCH_CMD_STOP, 0) ;
-			// remise à 0 du compteur de déroulement de câble
+			// remise Ã  0 du compteur de dÃ©roulement de cÃ¢ble
 			rf_system_frame.winch_ticks = 0 ;
 		}
 		break;
@@ -515,7 +515,7 @@ inline static void motor_enable_all(void) {
 }
 
 /* *************************************************************************************************
- * Traitement d'un bloc de commande en provenance du poste de contrôle
+ * Traitement d'un bloc de commande en provenance du poste de contrÃ´le
  * ************************************************************************************************* */
 
 static void process_rcblock(void) {
@@ -571,8 +571,8 @@ static void process_rcblock(void) {
  * GESTION DU GPS
  * ************************************************************************************************* */
 
-// buffer de réception des messages du GPS
-// (la taille correspond à la partie qui nous intéresse, l'excédent étant ignoré à la réception)
+// buffer de rÃ©ception des messages du GPS
+// (la taille correspond Ã  la partie qui nous intÃ©resse, l'excÃ©dent Ã©tant ignorÃ© Ã  la rÃ©ception)
 #define GPS_RX_BUFFER_SIZE 	75
 char gps_buffer[GPS_RX_BUFFER_SIZE] = "GPRMC,hhmmss,A,0000.0000,N,00000.0000,E,.";
 
@@ -581,7 +581,7 @@ u08 gps_data_len = 0;
 volatile u08 gps_data_available = FALSE;
 
 /*
- * Interrupt handler de l'UART assigné au GPS
+ * Interrupt handler de l'UART assignÃ© au GPS
  */
 static void GPSuartRxHandler(unsigned char c) {
 	static u08 termCount = 0;
@@ -590,7 +590,7 @@ static void GPSuartRxHandler(unsigned char c) {
 
 	switch (c) {
 	case '$':
-		gps_data_available = FALSE ;	// interdit l'accès au buffer pendant la réception d'une trame
+		gps_data_available = FALSE ;	// interdit l'accÃ¨s au buffer pendant la rÃ©ception d'une trame
 		gps_buffer_tail = gps_buffer ;
 		gps_data_len = 0;
 		termCount = 0;
@@ -638,7 +638,7 @@ static void sendGPSCommand(char *pCmde) {
 
 	uartSendBuffer(UART_GPS, frame, len);
 
-	// laisse le temps à la transmission de se terminer
+	// laisse le temps Ã  la transmission de se terminer
 	delay_10ms(20) ;
 }
 
@@ -651,29 +651,29 @@ static void setupGPS(void) {
 	uartSetRxHandler(UART_GPS, GPSuartRxHandler) ;
 
 #ifdef SIRF_SETTINGS
-	// paramétrage de la liaison série
+	// paramÃ©trage de la liaison sÃ©rie
 	sendGPSCommand("PSRF100,1,4800,8,1,0") ;
 
-	// définition des messages de sortie
-	// - commence par désactiver tous les messages en les configurant en setRate(0)
+	// dÃ©finition des messages de sortie
+	// - commence par dÃ©sactiver tous les messages en les configurant en setRate(0)
 	char *cmde = "PSRF103,?,0,0,0";
 	u08 msgId;
 	for (msgId = '0'; msgId < '6'; msgId++) {
 		cmde[8] = msgId ;
 		sendGPSCommand(cmde) ;
 	}
-	// - configure le RMC en périodique 1 seconde
+	// - configure le RMC en pÃ©riodique 1 seconde
 	cmde[8] = '4'; // '4' = id message RMC
 	cmde[12] = '1'; // setRate(1)
 	sendGPSCommand(cmde) ;
 #else
-	// paramétrage des output sentences : seulement GPRMC
-	sendGPSCommand("PGRMO,,2") ; 		// désactive tous les messages
+	// paramÃ©trage des output sentences : seulement GPRMC
+	sendGPSCommand("PGRMO,,2") ; 		// dÃ©sactive tous les messages
 	sendGPSCommand("PGRMO,GPRMC,1") ;	// active le message GPRMC
 
 	/*
 	 * On attend suffisamment de temps pour laisser le temps d'arriver au
-	 * premier message. Ainsi, on saura dès le début si le GPS est là.
+	 * premier message. Ainsi, on saura dÃ¨s le dÃ©but si le GPS est lÃ .
 	 */
 	for (u08 i = 15 ; i ; i--) {	// 1.5 secondes d'attente maxi
 		delay_10ms(10) ;
@@ -687,16 +687,16 @@ static void setupGPS(void) {
  * ************************************************************************************************* */
 
 /*
- * Préparation et envoi de la réponse du radeau
+ * PrÃ©paration et envoi de la rÃ©ponse du radeau
  *
- * Afin de réduire la consommation de l'émetteur, on utilise 2 types de trames :
- * - les trames de retour de données (data packets)
- *   elles contiennent l'ensemble des informations collectées au niveau du radeau
- *   (mesures, position, état des batteries)
- * - les trames de "bonne santé" (health packet), simple paquet sans contenu
+ * Afin de rÃ©duire la consommation de l'Ã©metteur, on utilise 2 types de trames :
+ * - les trames de retour de donnÃ©es (data packets)
+ *   elles contiennent l'ensemble des informations collectÃ©es au niveau du radeau
+ *   (mesures, position, Ã©tat des batteries)
+ * - les trames de "bonne santÃ©" (health packet), simple paquet sans contenu
  *
- * Les trames de données ne sont envoyées qu'avec une périodicité d'une seconde,
- * soit une toutes les 10 trames du poste de contrôle. Les 9 autres trames ne sont
+ * Les trames de donnÃ©es ne sont envoyÃ©es qu'avec une pÃ©riodicitÃ© d'une seconde,
+ * soit une toutes les 10 trames du poste de contrÃ´le. Les 9 autres trames ne sont
  * que des health packets.
  */
 
@@ -737,10 +737,10 @@ static void back_channel_init(void) {
 }
 
 /*
- * Transmission des données sur le canal retour
+ * Transmission des donnÃ©es sur le canal retour
  *
- * Le type de réponse à retourner (éventuellement aucune) a été indiqué dans la dernière
- * trame de commande reçue.
+ * Le type de rÃ©ponse Ã  retourner (Ã©ventuellement aucune) a Ã©tÃ© indiquÃ© dans la derniÃ¨re
+ * trame de commande reÃ§ue.
  */
 
 static void back_channel_transmit(void) {
@@ -785,7 +785,7 @@ static void back_channel_transmit(void) {
 		break ;
 	}
 
-	// si des données ont été envoyées en réponse, on déclenche une nouvelle collecte
+	// si des donnÃ©es ont Ã©tÃ© envoyÃ©es en rÃ©ponse, on dÃ©clenche une nouvelle collecte
 	if ((expected_reply != TAG_NONE) && (expected_reply != TAG_FILLER)) {
 		collect_data_request = TRUE;
 	}
@@ -794,7 +794,7 @@ static void back_channel_transmit(void) {
 /*
  * Lecture du cap sur le compas I2C.
  *
- * La valeur est retournée en 1/10e de degré
+ * La valeur est retournÃ©e en 1/10e de degrÃ©
  */
 #define COMPASS_ADDR			0xC0
 #define COMPASS_HEADING_REG		2
@@ -821,21 +821,21 @@ static void read_compass(void) {
 	static s16 meas[FILTER_SIZE] ;
 #define UNSET 0xffff
 	static s16 last_meas = UNSET ;
-	static u08 shifted_values = 0 ;		// compteur du nombre de valeurs décallées consécutives
+	static u08 shifted_values = 0 ;		// compteur du nombre de valeurs dÃ©callÃ©es consÃ©cutives
 
-// ATTENTION : on travaille en 1/10 de degré ;-)
+// ATTENTION : on travaille en 1/10 de degrÃ© ;-)
 #define _360DEG		3600
 #define _180DEG		1800
 
 	/*
-	 * Gestion de la discontinuité de la valeur du cap (du fait du modulo 360)
+	 * Gestion de la discontinuitÃ© de la valeur du cap (du fait du modulo 360)
 	 *
-	 * Si l'écart avec la dernière valeur lue dépasse 180, on se situe autour de la discontinuité.
-	 * On rend alors la fonction continue en décallant la valeur lue du modulo, et dans le sens de
-	 * la différence.
-	 * Pour éviter une dérive continue (si on tourne toujours dans le même sens par exemple), le contenu
-	 * du buffer circulaire est normalisé (recallé dans l'intervalle normal) dès qu'on détecte
-	 * qu'il ne contient que des valeurs décallées.
+	 * Si l'Ã©cart avec la derniÃ¨re valeur lue dÃ©passe 180, on se situe autour de la discontinuitÃ©.
+	 * On rend alors la fonction continue en dÃ©callant la valeur lue du modulo, et dans le sens de
+	 * la diffÃ©rence.
+	 * Pour Ã©viter une dÃ©rive continue (si on tourne toujours dans le mÃªme sens par exemple), le contenu
+	 * du buffer circulaire est normalisÃ© (recallÃ© dans l'intervalle normal) dÃ¨s qu'on dÃ©tecte
+	 * qu'il ne contient que des valeurs dÃ©callÃ©es.
 	 */
 #define HANDLE_DISC
 #ifdef HANDLE_DISC
@@ -866,7 +866,7 @@ static void read_compass(void) {
 				}
 			}
 
-			// remise à 0 du dispositif
+			// remise Ã  0 du dispositif
 			shifted_values = 0 ;
 		}
 
@@ -875,7 +875,7 @@ static void read_compass(void) {
 		for (int i = 0 ; i < FILTER_SIZE ; i++) avg += meas[i] ;
 		avg /= FILTER_SIZE ;
 
-		// normalisation du résultat
+		// normalisation du rÃ©sultat
 		if (avg < 0) {
 			rf_position_frame.heading = avg + _360DEG ;
 		} else if (avg >= _360DEG) {
@@ -885,13 +885,13 @@ static void read_compass(void) {
 		}
 	}
 
-	// conservation de la dernière valeur prise en compte pour calcul de la variatio au prochain coup
+	// conservation de la derniÃ¨re valeur prise en compte pour calcul de la variatio au prochain coup
 	last_meas = meas[ndx] ;
 
 	if (++ndx == FILTER_SIZE) {
 		ndx = 0 ;						// rebouclage du buffer circulaire
 		sliding_frame_ok = TRUE ;		// le buffer est complet => on peut utiliser ses valeurs
-										// (on a raté une valeur, mais ce n'est pas dramatique)
+										// (on a ratÃ© une valeur, mais ce n'est pas dramatique)
 	}
 #else
 	rf_position_frame.heading = hdg ;
@@ -902,7 +902,7 @@ static void read_compass(void) {
  * Lecture des ADC locaux
  */
 
-// ADC en entrée directe sur le MCU
+// ADC en entrÃ©e directe sur le MCU
 #define ADC_LOCAL_CNT 	LOCAL_SENSORS_CNT
 #define ADC_LOCAL_MIN	0
 #define ADC_LOCAL_MAX	(ADC_LOCAL_CNT - 1)
@@ -930,25 +930,25 @@ static void read_i2c_sensors(void) {
 #define PCF8591_AUTOINC
 #ifndef PCF8591_AUTOINC
 	for (channel = 0; channel < ADC_I2C_CNT; channel++) {
-		// envoi de la commande de sélection du canal à lire, avec activation de l'oscillateur interne
+		// envoi de la commande de sÃ©lection du canal Ã  lire, avec activation de l'oscillateur interne
 		u08 ctlByte = 0x00 | channel ;
 		i2cMasterSend(REMOTE_SENSORS_ADDR, 1, &ctlByte) ;
 
-		// lecture de la conversion (le premier byte est le résultat de la dernière conversion)
+		// lecture de la conversion (le premier byte est le rÃ©sultat de la derniÃ¨re conversion)
 		u08 data[2];
 		i2cMasterReceive(REMOTE_SENSORS_ADDR, 2, data) ;
 
 		rf_user_frame.adc_remote[channel] = data[1];
 	}
 #else
-	u08 ctlByte = 0x44 ;	// autoinc + analog output enable (cf datasheet §7.2 page 5)
+	u08 ctlByte = 0x44 ;	// autoinc + analog output enable (cf datasheet Â§7.2 page 5)
 	i2cMasterSend(REMOTE_SENSORS_ADDR, 1, &ctlByte) ;
 
-	// lecture des conversions (5 bytes car le premier est le reliquat de la précédente conversion)
+	// lecture des conversions (5 bytes car le premier est le reliquat de la prÃ©cÃ©dente conversion)
 	u08 data[5] ;
 	i2cMasterReceive(REMOTE_SENSORS_ADDR, sizeof(data), data) ;
 
-	// transfert des données reçues (en ignorant le 1er byte)
+	// transfert des donnÃ©es reÃ§ues (en ignorant le 1er byte)
 	for (channel = 0 ; channel < ADC_I2C_CNT; channel++) {
 		rf_user_frame.adc_remote[channel] = data[channel + 1];
 	}
@@ -956,7 +956,7 @@ static void read_i2c_sensors(void) {
 }
 
 /*
- * Lecture des IOs système
+ * Lecture des IOs systÃ¨me
  */
 inline static void read_system_ios(void) {
 	rf_system_frame.system_IOs = ((SYSTEM_FLAGS_PORT & SYSTEM_FLAGS_BITS & ~_BV(WINCH_TICK_BIT)) >> 4) & 0x0f ;
@@ -971,38 +971,38 @@ inline static void read_battery_levels(void) {
 }
 
 /*
- * Collecte des données renvoyées par le radeau
+ * Collecte des donnÃ©es renvoyÃ©es par le radeau
  *
- * Afin de ne pas trop espacer les autres traitements, la collecte des données
- * est fractionnée en plusieurs étapes. Une seule de ces étapes est exécutée à chaque
- * appel, la dernière remettant à zéro la séquence et la requête de collecte.
+ * Afin de ne pas trop espacer les autres traitements, la collecte des donnÃ©es
+ * est fractionnÃ©e en plusieurs Ã©tapes. Une seule de ces Ã©tapes est exÃ©cutÃ©e Ã  chaque
+ * appel, la derniÃ¨re remettant Ã  zÃ©ro la sÃ©quence et la requÃªte de collecte.
  */
 static void collect_data(void) {
 	static u08 collect_data_step = 0;
 
 	switch (collect_data_step) {
 	case 0:
-		// lit le compas (si présent)
+		// lit le compas (si prÃ©sent)
 		if (compass_present)
 			read_compass() ;
 		collect_data_step++;
 		break;
 
 	case 1:
-		// lit les entrées analogiques
+		// lit les entrÃ©es analogiques
 		read_ADC() ;
 		collect_data_step++;
 		break;
 
 	case 2:
-		// lit les capteurs I2C (si présents)
+		// lit les capteurs I2C (si prÃ©sents)
 		if (remote_sensors_present)
 			read_i2c_sensors() ;
 		collect_data_step++;
 		break;
 
 	case 3:
-		// lit les IOs système
+		// lit les IOs systÃ¨me
 		read_system_ios() ;
 		collect_data_step++;
 		break;
@@ -1021,9 +1021,9 @@ static void collect_data(void) {
 		break;
 
 	default:
-		// remise à zéro du processus de collecte
-		collect_data_request = FALSE; // la collecte en cours est terminée
-		collect_data_step = 0; // on repart de la première étape
+		// remise Ã  zÃ©ro du processus de collecte
+		collect_data_request = FALSE; // la collecte en cours est terminÃ©e
+		collect_data_step = 0; // on repart de la premiÃ¨re Ã©tape
 	}
 }
 
@@ -1031,22 +1031,22 @@ static void collect_data(void) {
  * LIAISON RF POSTE DE CONTROLE / RADEAU
  * ************************************************************************************************* */
 
-// taille du buffer de réception RF (2 * la taille du bloc de commande, par sécurité)
+// taille du buffer de rÃ©ception RF (2 * la taille du bloc de commande, par sÃ©curitÃ©)
 #define RF_RX_BUFFER_SIZE (2 * sizeof(rc_cmdblock))
 
-// buffer de réception UART liaison RF
+// buffer de rÃ©ception UART liaison RF
 u08 rf_rx_bytes[RF_RX_BUFFER_SIZE];
 
 char *rf_buffer_insert = rf_rx_bytes ;
 u08 rf_data_len = 0;
 
 /*
- * Interrupt handler de l'UART assigné au modem RF
+ * Interrupt handler de l'UART assignÃ© au modem RF
  */
 static void RFuartRxHandler(unsigned char c) {
 	switch (c) {
 	case STX:
-		// début d'une trame
+		// dÃ©but d'une trame
 		rf_buffer_insert = rf_rx_bytes ;
 		rf_data_len = 0;
 		cmd_state = CMD_RECEIVING;
@@ -1054,20 +1054,20 @@ static void RFuartRxHandler(unsigned char c) {
 		break;
 
 	case ETX:
-		// si on n'a pas terminé le traitement de la commande précédente, on
+		// si on n'a pas terminÃ© le traitement de la commande prÃ©cÃ©dente, on
 		// laisse tomber celle-ci
 		if (cmd_state != CMD_RECEIVING) {
 			cmd_state = CMD_IDLE ;
 			return;
 		}
 
-		// copie du buffer de réception afin de le libérer vers la zone d'analyse de la commande
+		// copie du buffer de rÃ©ception afin de le libÃ©rer vers la zone d'analyse de la commande
 		memcpy(&rc_cmdblock, rf_rx_bytes, sizeof(rc_cmdblock));
 		cmd_state = CMD_RECEIVED;
 		break;
 
 	default:
-		// ajout du caractère en fin de buffer de réception
+		// ajout du caractÃ¨re en fin de buffer de rÃ©ception
 		if (cmd_state == CMD_RECEIVING) {
 			if (rf_data_len < RF_RX_BUFFER_SIZE) {
 				*rf_buffer_insert++ = c;
@@ -1090,9 +1090,9 @@ static void setupRFLink(void) {
 	delay_10ms(5) ;
 
 	/*
-	 * Configure le modem en fonction de la puissance sélectionnée :
+	 * Configure le modem en fonction de la puissance sÃ©lectionnÃ©e :
 	 * - jumper en place : 500mW
-	 * - jumper retiré : 100mW
+	 * - jumper retirÃ© : 100mW
 	 */
 	static char* ATS202 = "ATS202=?\r";
 #define ATS202_PARM (*(ATS202 + 7))
@@ -1116,21 +1116,21 @@ int main(void) {
 
 	back_channel_init() ;
 	setupRFLink();
-	sendTextMessage("MEDUSA 1 : initalisation système") ;
+	sendTextMessage("MEDUSA 1 : initalisation systÃ¨me") ;
 
 	i2cInit();
 
 	// configuration de l'ADC
 	a2dInit() ;
 	a2dSetPrescaler(ADC_PRESCALE_DIV32);
-	// AREF étant connecté à une source de tension sur l'AVR-STAMP,
-	// on est obligé de l'utiliser comme référence
+	// AREF Ã©tant connectÃ© Ã  une source de tension sur l'AVR-STAMP,
+	// on est obligÃ© de l'utiliser comme rÃ©fÃ©rence
 	// (cf datasheet ATMega128 p238 pour l'explication)
 	a2dSetReference(ADC_REFERENCE_AREF);
 
 	setupGPS() ;
 
-	// détermine quels sont les équipements présents en vérifiant qu'ils répondent
+	// dÃ©termine quels sont les Ã©quipements prÃ©sents en vÃ©rifiant qu'ils rÃ©pondent
 
 	// - compas
 	if (i2cMasterSendNI(COMPASS_ADDR, 0, 0) == I2C_OK) {
@@ -1142,8 +1142,8 @@ int main(void) {
 		rf_system_frame.hw_flags |= _BV(HW_REMOTE_SENS_BIT) ;
 	}
 
-	// - sondes de température moteur (1wire)
-	// active le processus de lecture périodique des températures
+	// - sondes de tempÃ©rature moteur (1wire)
+	// active le processus de lecture pÃ©riodique des tempÃ©ratures
 	select_mtemp_1() ;
 	DS18X20_start_meas(TRUE, NULL) ;
 	select_mtemp_2() ;
@@ -1155,7 +1155,7 @@ int main(void) {
 
 	u08 sub_zero, cel_frac ;
 	select_mtemp_1() ;
-	// on se contente des degrés et on est certain d'être au-dessus de 0 :-)
+	// on se contente des degrÃ©s et on est certain d'Ãªtre au-dessus de 0 :-)
 	if (DS18X20_read_meas_single(DS18S20_ID, &sub_zero, &rf_system_frame.temp_motor[0], &cel_frac) == DS18X20_OK) {
 		rf_system_frame.hw_flags |= _BV(HW_MOT1_TEMP_BIT) ;
 	}
@@ -1186,19 +1186,19 @@ int main(void) {
 	strcat(msg, compass_present ? msg_found : msg_not_found) ;
 	sendTextMessage(msg) ;
 
-	strcpy(msg, "- sonde immergée ..... ") ;
+	strcpy(msg, "- sonde immergÃ©e ..... ") ;
 	strcat(msg, remote_sensors_present ? msg_found : msg_not_found) ;
 	sendTextMessage(msg) ;
 
 	/*
-	 * le statut des sondes température moteur sera découvert par la suite,
+	 * le statut des sondes tempÃ©rature moteur sera dÃ©couvert par la suite,
 	 * lors des demandes de lecture
 	 */
 #endif
 
 	/*
 	 * Active les ESC des moteurs de propulsion. Celui du treuil est
-	 * géré séparément pour prendre en compte les sécurités de fin de course
+	 * gÃ©rÃ© sÃ©parÃ©ment pour prendre en compte les sÃ©curitÃ©s de fin de course
 	 */
 	servo_enable(ESC_MOTOR_1_NUM) ;
 	servo_enable(ESC_MOTOR_2_NUM) ;
@@ -1218,7 +1218,7 @@ int main(void) {
 		winch_control() ;
 
 		/*
-		 * lecture des DS18x20 (cadencée au niveau du timer 1 seconde)
+		 * lecture des DS18x20 (cadencÃ©e au niveau du timer 1 seconde)
 		 */
 		switch (ds18x20_state) {
 		case DSSTAT_START_CONV:
@@ -1235,7 +1235,7 @@ int main(void) {
 		case DSSTAT_READ_TEMP: {
 				u08 sub_zero, cel_frac ;
 				select_mtemp_1() ;
-				// on se contente des degrés et on est certain d'être au-dessus de 0 :-)
+				// on se contente des degrÃ©s et on est certain d'Ãªtre au-dessus de 0 :-)
 				if (DS18X20_read_meas_single(DS18S20_ID, &sub_zero, &rf_system_frame.temp_motor[0], &cel_frac) == DS18X20_OK) {
 					rf_system_frame.hw_flags |= _BV(HW_MOT1_TEMP_BIT) ;
 				}
@@ -1251,7 +1251,7 @@ int main(void) {
 		}
 
 		/*
-		 * arrêt des moteurs et coupure des relais si pas de réception de trame depuis trop longtemps
+		 * arrÃªt des moteurs et coupure des relais si pas de rÃ©ception de trame depuis trop longtemps
 		 */
 		if (communication_lost) {
 			motor_disable_all();

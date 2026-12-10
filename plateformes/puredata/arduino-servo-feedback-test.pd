@@ -10,8 +10,8 @@
 #X msg 204 70 pinMode 14 analog;
 #X obj 32 216 * 1023;
 #X floatatom 32 247 5 0 0 0 - - -;
-#X text 44 10 Test de l'entrÈe analogique.;
-#X text 102 174 le c‚ble ‡ 2 fils est connectÈ sur analog 0;
+#X text 44 10 Test de l'entr√©e analogique.;
+#X text 102 174 le c√¢ble √† 2 fils est connect√© sur analog 0;
 #X text 322 66 analog 0 = pin 14;
 #X text 121 192 rouge sur la pin analogique;
 #X text 124 207 noir sur la masse;
@@ -140,7 +140,7 @@ digital it is controller per 8-pin "port".;
 #X text 21 19 Tests de l'interface Arduino pour Pure Data;
 #X text 393 12 import de l'objet Arduino:;
 #X text 321 132 Premier test simple : la led sur la carte;
-#X text 16 102 select the serial port (‡ changer selon l'ordinateur)
+#X text 16 102 select the serial port (√† changer selon l'ordinateur)
 ;
 #X text 15 268 Avec l'instruction "pd" \, on ouvre une autre page:
 ;

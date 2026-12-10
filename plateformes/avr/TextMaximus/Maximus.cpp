@@ -1,12 +1,12 @@
-/*L'électronique vous aurez besoin est: 
-- un microcontrôleur (un Arduino dans mon exemple): obligatoire. 
-- un contrôleur de moteur: en option, c'est que si vous n'utilisez pas servomoteur à conduire votre robot (dans mon exemple j'utilise un conseil RoboClaw) . 
-- la résistance de pull-up pour les canaux A et B. encodeurs 
-- Source d'alimentation et le régulateur 5V. Voici les liens que vous avez à faire: - 
-Sur la gauche codeur, relier le canal A de la D2 broches (numérique) de l'Arduino , 
-et le canal B à la broche de l'Arduino D10 - Sur le droit de l'encodeur, 
-relier le canal A de l'axe de la D3 Arduino, et le canal B à la broche A15 (analogique) de l'Arduino 
-(Ne pas oublier le résistances de pull-up!) 
+/*L'Ã©lectronique vous aurez besoin est: 
+- un microcontrÃ´leur (un Arduino dans mon exemple): obligatoire. 
+- un contrÃ´leur de moteur: en option, c'est que si vous n'utilisez pas servomoteur Ã  conduire votre robot (dans mon exemple j'utilise un conseil RoboClaw) . 
+- la rÃ©sistance de pull-up pour les canaux A et B. encodeurs 
+- Source d'alimentation et le rÃ©gulateur 5V. Voici les liens que vous avez Ã  faire: - 
+Sur la gauche codeur, relier le canal A de la D2 broches (numÃ©rique) de l'Arduino , 
+et le canal B Ã  la broche de l'Arduino D10 - Sur le droit de l'encodeur, 
+relier le canal A de l'axe de la D3 Arduino, et le canal B Ã  la broche A15 (analogique) de l'Arduino 
+(Ne pas oublier le rÃ©sistances de pull-up!) 
 Vous pouvez le voir sur la photo de mon prototype pour le concours Eurobot.
 http://www.instructables.com/id/Position-estimation-of-a-wheeled-bot-with-arduino/step2/Electronics/
 http://www.instructables.com/id/Position-estimation-of-a-wheeled-bot-with-arduino/step3/The-source-code/

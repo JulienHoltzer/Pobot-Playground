@@ -27,19 +27,19 @@ Servo serv;
 
 void setup()
 {
-  // initialisation de la liaison série
+  // initialisation de la liaison sÃ©rie
   Serial.begin(38400);
 
   //
 
-  // initialisation du servomoteur sur la patte numérique 9
+  // initialisation du servomoteur sur la patte numÃ©rique 9
   serv.attach(9);
 
-  // position de départ
+  // position de dÃ©part
   serv.write(position); 
 
   // initialisation du timer
-  MsTimer2::set(50, turn); // une période de 50 millisecondes
+  MsTimer2::set(50, turn); // une pÃ©riode de 50 millisecondes
   MsTimer2::start();
 }
 
@@ -47,7 +47,7 @@ void loop()
 {
   if (update)
   {
-    // remettre à zéro
+    // remettre Ã  zÃ©ro
     update = false;
 
     // envoyer la nouvelle consigne au servo
@@ -56,7 +56,7 @@ void loop()
     // lire le capteur 
     int val = analogRead(0);
 
-    // envoyer sur la liaison série
+    // envoyer sur la liaison sÃ©rie
     Serial.print( 0xff, BYTE);
     Serial.print( (position >> 8) & 0xff, BYTE);
     Serial.print( position & 0xff, BYTE);

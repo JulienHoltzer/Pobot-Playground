@@ -1,6 +1,6 @@
 #N canvas 180 436 502 280 10;
-#X text 33 12 Test d'incrément sur une interruption externe. L'objectif
-est de pouvoir gérer des odomètres.;
+#X text 33 12 Test d'incrÃ©ment sur une interruption externe. L'objectif
+est de pouvoir gÃ©rer des odomÃ¨tres.;
 #X msg 45 127 close;
 #X text 128 168 <- list devices;
 #X obj 45 213 send \$0-arduino;
@@ -36,8 +36,8 @@ est de pouvoir gérer des odomètres.;
 #X floatatom 282 114 5 0 0 0 - - -;
 #X obj 396 240 * 180;
 #X floatatom 396 275 5 0 0 0 - - -;
-#X text 448 -15 <-- arrêt des servos;
-#X text 166 -16 <-- démarrage des servos;
+#X text 448 -15 <-- arrÃªt des servos;
+#X text 166 -16 <-- dÃ©marrage des servos;
 #X floatatom 396 208 5 0 0 0 - - -;
 #X connect 1 0 0 0;
 #X connect 2 0 0 0;

@@ -16,7 +16,7 @@ void setup()
   size(500,500);
   smooth();
 
-  // port série
+  // port sÃ©rie
   port = new Serial(this, Serial.list()[1], 9600);
   
   // gestion audio

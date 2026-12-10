@@ -17,12 +17,12 @@ void port_init(void) {
     // configuration du port D
      // - toutes les I/O en sortie
      DDRD  = 0xFF ;
-    // - toutes les LEDs éteintes
+    // - toutes les LEDs Ã©teintes
      PORTD = 0x00 ;
 }
 
 /*
-    Initialisation des périphériques
+    Initialisation des pÃ©riphÃ©riques
 */
 void init_devices(void) {
      cli();                         // inhibition des interruptions (pour avoir la paix)
@@ -30,7 +30,7 @@ void init_devices(void) {
     
     // MCU Control Register
     // - interruptions externes sur niveau bas de la ligne
-    // - sleep mode désactivé
+    // - sleep mode dÃ©sactivÃ©
      MCUCR = 0x00;            
      
      // General Interrupt Control
@@ -38,20 +38,20 @@ void init_devices(void) {
      GICR  = 0x00;
      
      // Timer/Counter Interrupt Mask
-     // - aucune interruption timer activée
+     // - aucune interruption timer activÃ©e
      TIMSK = 0x00;     
      
      sei();                           // autorisation des interruptions
 }
 
 /* 
-    Génération d'un délai suffisant pour le défilement
+    GÃ©nÃ©ration d'un dÃ©lai suffisant pour le dÃ©filement
 */
 void Delay(void) {
     unsigned char a, b;
     int i ;
 
-    // à la méthode bourrin : on boucle le nombre de fois qui va bien
+    // Ã  la mÃ©thode bourrin : on boucle le nombre de fois qui va bien
     for (i=0;i<5;i++) 
         for (a = 1; a; a++)
             for (b = 1; b; b++)
@@ -61,11 +61,11 @@ void Delay(void) {
 /*
     Affichage d'une LED
     
-    Paramètres:
-    i : numéro de la LED (0..7)
+    ParamÃ¨tres:
+    i : numÃ©ro de la LED (0..7)
 */
 void LED_On(int i)    {
-    // on met à 1 le bit correspondant à la sortie à passer à l"état haut
+    // on met Ã  1 le bit correspondant Ã  la sortie Ã  passer Ã  l"Ã©tat haut
     PORTD = (1 << i) ;
     // et on attend un peu
     Delay();
@@ -78,22 +78,22 @@ int main(void) {
     init_devices() ;
 
     while (1) {
-        // défilement avant
+        // dÃ©filement avant
         for (i = 0; i < 8; i++)
             LED_On(i);
             
-        // défilement arrière
+        // dÃ©filement arriÃ¨re
         for (i = 8; i > 0; i--)
             LED_On(i);
             
         // une sur deux en avant,
         for (i = 0; i < 8; i += 2)
             LED_On(i);
-        // puis en arrière
+        // puis en arriÃ¨re
         for (i = 7; i > 0; i -= 2)
             LED_On(i);
             
-        // et un flash général pour finir
+        // et un flash gÃ©nÃ©ral pour finir
         for (i=0; i<4; i++) {
             PORTD = 0xff ;
             Delay() ;

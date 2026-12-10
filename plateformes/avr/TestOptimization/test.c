@@ -25,16 +25,16 @@ int main(void)
 	while (1)
 	{	
 		
-		// lancer un front haut pour démarrer le chrono
+		// lancer un front haut pour dÃ©marrer le chrono
 		sbi(PORTC,0);		
 		
-		// allumer toute la série de leds
+		// allumer toute la sÃ©rie de leds
 		allumer();
 		
-		// les éteindre dans le sens contraire
+		// les Ã©teindre dans le sens contraire
 		eteindre();
 		
-		// un front bas pour éteindre le chrono
+		// un front bas pour Ã©teindre le chrono
 		cbi(PORTC,0);
 		
 		delay_ms(1);

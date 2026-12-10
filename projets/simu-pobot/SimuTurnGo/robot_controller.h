@@ -39,21 +39,21 @@ typedef unsigned char BYTE_BOOL ;
 // -----------------------------------------------------------------------------------
 // Initialisation de la DLL (facultatif)
 //
-// AppelÈe juste aprËs le chargement de celle-ci.
+// Appel√©e juste apr√®s le chargement de celle-ci.
 
 INIT_RETURN_CODE _export cdecl Init (
-	char *params	// paramËtres facultatifs d'initialisation, transmis par le simulateur
+	char *params	// param√®tres facultatifs d'initialisation, transmis par le simulateur
   ) ;
 
 // -----------------------------------------------------------------------------------
-// Nettoyage final avant dÈchargement de la DLL. (facultatif)
+// Nettoyage final avant d√©chargement de la DLL. (facultatif)
 //
-// Est appelÈ juste avant le dÈchargement de la DLL.
+// Est appel√© juste avant le d√©chargement de la DLL.
 
 void _export cdecl Cleanup (void) ;
 
 // -----------------------------------------------------------------------------------
-// RÈcupÈration d'un texte d'information concernant la DLL (facultatif)
+// R√©cup√©ration d'un texte d'information concernant la DLL (facultatif)
 //
 // Permet de retourner un court texte d'information sur la DLL.
 
@@ -62,7 +62,7 @@ char* _export cdecl About (void) ;
 // -----------------------------------------------------------------------------------
 // Progression de la simulation (OBLIGATOIRE)
 //
-// AppelÈ ‡ chaque pas de temps de simulation et doit retourner les consignes de vitesse
+// Appel√© √† chaque pas de temps de simulation et doit retourner les consignes de vitesse
 // des moteurs dans la structure moter_speeds.
 
 void _export cdecl Progress (
@@ -70,48 +70,48 @@ void _export cdecl Progress (
   SENSOR_VALUES_ARRAY sensor_values,  // vecteur des valeurs de capteurs
   ROBOT_POSITION_PTR position,				// pointeur sur la position (X,Y) du robot
   ROBOT_HEADING heading,							// cap du robot
-  MOTOR_SPEEDS_PTR motor_speeds				// pointeur sur les vitesses moteur ‡ retourner
+  MOTOR_SPEEDS_PTR motor_speeds				// pointeur sur les vitesses moteur √† retourner
   ) ;
 
 // -----------------------------------------------------------------------------------
-// DÈtection de collision (facultatif)
+// D√©tection de collision (facultatif)
 //
-// Est appelÈ ‡ chaque dÈtection de collision, fatale ou non. Le type et la
-// "traversabilitÈ" de l'obstacle sont fournies et cette fonction doit retourner si
-// la collision doit Ítre considÈrÈe comme fatale ou non. Attention cependant, si
-// celle-ci avait ÈtÈ dÈterminÈe comme fatale par le simulateur, la valeur renvoyÈe
-// n'est pas prise en compte. En d'autres termes, une collision fatale ne peut pas Ítre
-// "dÈfatalisÈe", mais l'inverse est possible.
+// Est appel√© √† chaque d√©tection de collision, fatale ou non. Le type et la
+// "traversabilit√©" de l'obstacle sont fournies et cette fonction doit retourner si
+// la collision doit √™tre consid√©r√©e comme fatale ou non. Attention cependant, si
+// celle-ci avait √©t√© d√©termin√©e comme fatale par le simulateur, la valeur renvoy√©e
+// n'est pas prise en compte. En d'autres termes, une collision fatale ne peut pas √™tre
+// "d√©fatalis√©e", mais l'inverse est possible.
 
 COLLISION_RETURN_CODE _export cdecl Collision (
-  char *obstacle_type,			// type d'obstacle rencontrÈ
-  int can_traverse					// 1 si obstacle pouvant Ítre traversÈ, 0 sinon
+  char *obstacle_type,			// type d'obstacle rencontr√©
+  int can_traverse					// 1 si obstacle pouvant √™tre travers√©, 0 sinon
 	) ;
 
 // -----------------------------------------------------------------------------------
-// RÈcupÈration des rÈsultats en fin de run, sous forme d'une chaÓne de
-// caractËres de format libre. (facultatif)
+// R√©cup√©ration des r√©sultats en fin de run, sous forme d'une cha√Æne de
+// caract√®res de format libre. (facultatif)
 //
-// AppelÈ ‡ l'issue de chaque run, et permet de retourner des rÈsultats d'Èvaluation
-// par exemple. La chaÓne retournÈe est Ècrite dans le fichier rÈsultat.
+// Appel√© √† l'issue de chaque run, et permet de retourner des r√©sultats d'√©valuation
+// par exemple. La cha√Æne retourn√©e est √©crite dans le fichier r√©sultat.
 
 char* _export cdecl GetRunResult (void) ;
 
 // -----------------------------------------------------------------------------------
-// Signal de dÈbut de match. (facultatif)
+// Signal de d√©but de match. (facultatif)
 //
-// AppelÈ au dÈbut de chaque match.
+// Appel√© au d√©but de chaque match.
 
 void _export StartMatch (
-	int run_num,					// numÈro du run dans le batch (>= 1)
-	int match_num,				// numÈro du match dans le run (>= 1)
-  char *params					// paramËtres Èventuels
+	int run_num,					// num√©ro du run dans le batch (>= 1)
+	int match_num,				// num√©ro du match dans le run (>= 1)
+  char *params					// param√®tres √©ventuels
   ) ;
 
 // -----------------------------------------------------------------------------------
 // Signal de fin de match. (facultatif)
 //
-// AppelÈ ‡ la fin de chaque match.
+// Appel√© √† la fin de chaque match.
 
 void _export MatchEnded (
 	int coverage,					// taux de couverture du terrain

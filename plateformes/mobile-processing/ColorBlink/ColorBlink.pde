@@ -2,7 +2,7 @@ import processing.bluetooth.*;
 import processing.phone.*;
 import processing.sound.*;
 
-// les informations à transmettre à notre BlinkM
+// les informations Ã  transmettre Ã  notre BlinkM
 int hueVal = 0;
 int brightnessVal = 0;
 
@@ -45,7 +45,7 @@ void pointerPressed() {
   p.vibrate(100);
   // sonner
   Sound.playTone(20, 200, 50);
-  // envoyer sur la liaison série
+  // envoyer sur la liaison sÃ©rie
   sendValuesBT();
 }
 

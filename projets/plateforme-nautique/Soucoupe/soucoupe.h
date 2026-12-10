@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------
 
-//#define 	F_CPU 3686400	//Fréquence de fonctionnement de la carte myAVR
+//#define 	F_CPU 3686400	//FrÃ©quence de fonctionnement de la carte myAVR
 #define NBR_CAPT	8	//version pour logic de lecture des capteurs ????????????????????????????????????????????????????????????????????????
 #define	CAPT_A	PD0
 #define	CAPT_B	PD1
@@ -17,17 +17,17 @@
 
 #define	RUDDER	PB1  // signal de 1 a 2 ms pour avant et arr plus vitesse.ocr a 255 avant toute,a 180 arret,a 105 arr toute		
 
-#define DELAY_ECHAP	2000		//DELAY_ECHAP correpond au temps necéssaire pour contourner un obstacle
-#define DELAY_POSITION	200		//DELAY_POSITION correspond au delai proposé pour rechercher la présence du capteur ILS et ainsi définir la position originale du gouvernail du bateau
-#define DELAY_LOOP	1000		//DELAY_LOOP correspond à la fréquence de lancement de la boucle du "main"
-#define DELAY_ROT	3000		//DELAY_ROT correspond au temps necéssaire pour une rotation du gouvernail de 45° (p/8)
-#define DELAY_ARR	3000		//DELAY_ARR correspond au temps durant lequel le bateau va effectuer une marche arrière
-#define DELAY_STOP	500			//DELAY_STOP correspond au temps nécessaire d'une propulsion inverse pour permettre l'arrêt du bateau (Si le bateau va en avant, toujours plein gaz, DELAY_STOP est le temps qu'il faudra permettre pour une propulsion arrière afin que le bateau se stoppe)
-//TODO: trouver une formule mathématiques qui determine le temps nécéssaire de déclenchement d'une propulsion inverse, afin de stopper le bateau, et ce par rapport à sa vitesse initiale
+#define DELAY_ECHAP	2000		//DELAY_ECHAP correpond au temps necÃ©ssaire pour contourner un obstacle
+#define DELAY_POSITION	200		//DELAY_POSITION correspond au delai proposÃ© pour rechercher la prÃ©sence du capteur ILS et ainsi dÃ©finir la position originale du gouvernail du bateau
+#define DELAY_LOOP	1000		//DELAY_LOOP correspond Ã  la frÃ©quence de lancement de la boucle du "main"
+#define DELAY_ROT	3000		//DELAY_ROT correspond au temps necÃ©ssaire pour une rotation du gouvernail de 45Â° (p/8)
+#define DELAY_ARR	3000		//DELAY_ARR correspond au temps durant lequel le bateau va effectuer une marche arriÃ¨re
+#define DELAY_STOP	500			//DELAY_STOP correspond au temps nÃ©cessaire d'une propulsion inverse pour permettre l'arrÃªt du bateau (Si le bateau va en avant, toujours plein gaz, DELAY_STOP est le temps qu'il faudra permettre pour une propulsion arriÃ¨re afin que le bateau se stoppe)
+//TODO: trouver une formule mathÃ©matiques qui determine le temps nÃ©cÃ©ssaire de dÃ©clenchement d'une propulsion inverse, afin de stopper le bateau, et ce par rapport Ã  sa vitesse initiale
 
-#define LEFT	255		//Inclinaison du gouvernail à babord (gauche)       faux a revoir
-#define RIGHT	100		//Inclinaison du gouvernail à tribord (droite)      faux a revoir
-#define	ORIGIN	180		//Inclinaison du gouvernail par défaut (tout droit) faux a revoir
+#define LEFT	255		//Inclinaison du gouvernail Ã  babord (gauche)       faux a revoir
+#define RIGHT	100		//Inclinaison du gouvernail Ã  tribord (droite)      faux a revoir
+#define	ORIGIN	180		//Inclinaison du gouvernail par dÃ©faut (tout droit) faux a revoir
 
 //--------------------------------------------------------------------------
 

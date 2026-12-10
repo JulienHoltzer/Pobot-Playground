@@ -15,7 +15,7 @@
 #include "lcd03.h"		// include lcd03
 #include "Fuzzy.h"		// include Fuzzy
 
-/** Définition des constantes **/
+/** DÃ©finition des constantes **/
 
 #ifndef PI2
 	#define PI2		(2*M_PI)
@@ -36,7 +36,7 @@
 #define entraxeEnTicks		2281,645264
 
 
-/** Définition des variables **/
+/** DÃ©finition des variables **/
 
 // local I2C data buffer
 unsigned char localI2CBuffer[] = "12345678901234567890";
@@ -57,18 +57,18 @@ unsigned char lcd_ligne2[] = "X:   |Y:   |T:    | ";
 unsigned char lcd_ligne3[] = "VG:    |VD:   |     ";
 unsigned char lcd_ligne4[] = "Err: 0              ";
 
-// première version int pos_servo[] = {0x6C,0x6C,0x6C,0x6C};
+// premiÃ¨re version int pos_servo[] = {0x6C,0x6C,0x6C,0x6C};
 
-// consignes des servos.. au neutre par défaut
+// consignes des servos.. au neutre par dÃ©faut
 u16 pos_servo[] = {3000,3000,3000,3000};
 
-// Les consignes de vitesses (signées entre -250 et +250)
-// envoyées par I2C à la carte moteurs dans la boucle principale de 50 ms
-// (dès le démarrage du robot, et même à l'arrêt)
+// Les consignes de vitesses (signÃ©es entre -250 et +250)
+// envoyÃ©es par I2C Ã  la carte moteurs dans la boucle principale de 50 ms
+// (dÃ¨s le dÃ©marrage du robot, et mÃªme Ã  l'arrÃªt)
 s16 consigne_vitesse_gauche = 0;
 s16 consigne_vitesse_droite = 0;
 
-// les valeurs envoyées par les odomètres
+// les valeurs envoyÃ©es par les odomÃ¨tres
 u08 encoder_left = 0;
 u08 encoder_right = 0;
 
@@ -102,19 +102,19 @@ void cmdOdometresFunction(void);
 // boucle des traitements 
 void inline travailCyclique(void);
 
-// calculs d'odométrie
+// calculs d'odomÃ©trie
 void inline calculPosition(void);
 
 // gestion des servomoteurs
 void inline gestionServos(void);
 
-// lecture I2C des informations des odomètres
+// lecture I2C des informations des odomÃ¨tres
 void inline readOdometres(void);
 
-// envoi I2C des consignes de vitesse et sens à la carte moteur
+// envoi I2C des consignes de vitesse et sens Ã  la carte moteur
 void inline sendConsignesVitesses(void);
 
-// envoi I2C du caractère suivant dans le parcours de la matrice 4x
+// envoi I2C du caractÃ¨re suivant dans le parcours de la matrice 4x
 void afficheNextChar(void);
 // test de la liaison I2C
 void testLiaisonI2C(void);
@@ -127,11 +127,11 @@ int main(void)
 	u08 i; // compteur pour tests
 	u08 c; // cmdline
 	
-	/** Démarrage et initialisations **/
+	/** DÃ©marrage et initialisations **/
 	
 	/* initialisation des flags */
 	
-	/* initalisation des périphériques utilisés */
+	/* initalisation des pÃ©riphÃ©riques utilisÃ©s */
 	
 	timerInit();
 	i2cInit();	
@@ -178,10 +178,10 @@ int main(void)
 	
 	/* initialisation des ports/bits de sortie */
 	
-	cbi(PORTA,0); // la ligne de glitch est à 0 (note, la led sera donc allumée)
-	sbi(PORTA,7); // on éteint la led d'erreur
-	sbi(PORTA,1); // on éteint la led de seconde
-	cbi(PORTA,2); // la ligne de test de l'interrupt est à 0 (led allumée)
+	cbi(PORTA,0); // la ligne de glitch est Ã  0 (note, la led sera donc allumÃ©e)
+	sbi(PORTA,7); // on Ã©teint la led d'erreur
+	sbi(PORTA,1); // on Ã©teint la led de seconde
+	cbi(PORTA,2); // la ligne de test de l'interrupt est Ã  0 (led allumÃ©e)
 
 	cbi(SERVO1_PORT,SERVO1_PIN);
 	cbi(SERVO2_PORT,SERVO2_PIN);
@@ -196,7 +196,7 @@ int main(void)
 			// appel des traitements toutes les 50 ms
 			travailCyclique();
 			
-			// terminé, on peut attendre le tour suivant
+			// terminÃ©, on peut attendre le tour suivant
 			// on baisse le flag
 			flag_boucle = FALSE;
 			
@@ -204,8 +204,8 @@ int main(void)
 			
 			// si on a du temps...
 			
-			/** Mise à jour de l'écran LCD **/
-			// c'est une procédure particulière pour traiter l'écran LCD
+			/** Mise Ã  jour de l'Ã©cran LCD **/
+			// c'est une procÃ©dure particuliÃ¨re pour traiter l'Ã©cran LCD
 			afficheNextChar();
 			
 			// dialogue console
@@ -226,7 +226,7 @@ int main(void)
  */
 void inline travailCyclique(void)
 {
-	sbi(PORTA,0); // pour vérifier à l'oscillo les 50 ms
+	sbi(PORTA,0); // pour vÃ©rifier Ã  l'oscillo les 50 ms
 	
 	/** lecture des capteurs **/
 	
@@ -239,7 +239,7 @@ void inline travailCyclique(void)
 	
 	/** tests & comparaisons **/
 	
-	/** choix d'une stratégie **/
+	/** choix d'une stratÃ©gie **/
 	
 	// logique floue
 	
@@ -254,7 +254,7 @@ void inline travailCyclique(void)
 	
 	/** Traitement des secondes **/
 		
-	// un overflow vient d'arriver, donc 50 ms est écoulée
+	// un overflow vient d'arriver, donc 50 ms est Ã©coulÃ©e
 	count_ms++;
 	// test des cas particuliers
 	if (count_ms == 20) 
@@ -264,7 +264,7 @@ void inline travailCyclique(void)
 		count_sec++;
 		// faire flipper la led de seconde
 		PORTA ^= 0x02; // 0010 = bit 1			
-		// mettre à jour le chrono
+		// mettre Ã  jour le chrono
 		lcd_ligne1[19]++;
 		if (lcd_ligne1[19] == ':') 
 		{
@@ -285,36 +285,36 @@ void inline travailCyclique(void)
  * Interruption sur overflow du compteur
  * - timer : timer1 (16 bits)
  * - prescaler : 64
- * - overflow : 12500 pas d'horloge à compter à partir de 0xCF2B = 50 ms
+ * - overflow : 12500 pas d'horloge Ã  compter Ã  partir de 0xCF2B = 50 ms
  */
 void interruptionTimer(void)
 {		
-	// réarmer le timer à 50 ms : 0xCF2B
+	// rÃ©armer le timer Ã  50 ms : 0xCF2B
 	TCNT1H = 0xCF;
 	TCNT1L = 0x2B;
 	
-	//sbi(PORTA,2); // ligne de test allumée
+	//sbi(PORTA,2); // ligne de test allumÃ©e
 	
-	// il faut déclencher la boucle de traitement
-	// on utilise un flag à réarmer, mais on va d'abord tester 
-	// si le traitement précédent s'est bien déroulé
+	// il faut dÃ©clencher la boucle de traitement
+	// on utilise un flag Ã  rÃ©armer, mais on va d'abord tester 
+	// si le traitement prÃ©cÃ©dent s'est bien dÃ©roulÃ©
 	if (flag_boucle) {
-		// erreur, le flag n'a pas été remis à zéro
-		// a priori on a dépassé le temps d'exécution
+		// erreur, le flag n'a pas Ã©tÃ© remis Ã  zÃ©ro
+		// a priori on a dÃ©passÃ© le temps d'exÃ©cution
 		erreur();
 	} else {
-		// tout va bien, la boucle a remis le flag à zéro
+		// tout va bien, la boucle a remis le flag Ã  zÃ©ro
 		flag_boucle = TRUE;
 	}
 	
 	
-	//cbi(PORTA,2); // ligne de test éteinte
+	//cbi(PORTA,2); // ligne de test Ã©teinte
 }
 
 /** Les fonctions utilitaires **/
 
 /** 
- * Une impulsion sur une patte pour le suivi à l'oscillo
+ * Une impulsion sur une patte pour le suivi Ã  l'oscillo
  */
 void glitch(void)
 {
@@ -333,7 +333,7 @@ void erreur(void)
 }
 
 /**
- * Affiche le prochain caractère sur le LCD via I2C
+ * Affiche le prochain caractÃ¨re sur le LCD via I2C
  */
 void afficheNextChar(void)
 {
@@ -350,7 +350,7 @@ void afficheNextChar(void)
 	if (lcd_ligne == 3) 
 		lcd03Char(lcd_ligne4[lcd_colonne]);
 	
-	// mise à jour de la ligne/colonne
+	// mise Ã  jour de la ligne/colonne
 	lcd_colonne++;
 	
 	// overflow
@@ -407,7 +407,7 @@ void cmdOdometresFunction(void)
 
 void inline sendConsignesVitesses(void)
 {
-	// initialisation du buffer à envoyer
+	// initialisation du buffer Ã  envoyer
 	localI2CBufferLength = 0;
 	// remplissage
 	localI2CBuffer[localI2CBufferLength++] = fabs(consigne_vitesse_gauche);
@@ -425,7 +425,7 @@ void inline sendConsignesVitesses(void)
 /**
  * Gestion des servomoteurs
  *  - on n'utilise pas d'interruption
- * 	- on boucle jusqu'à avoir parcouru le créneau
+ * 	- on boucle jusqu'Ã  avoir parcouru le crÃ©neau
  */ 
 void inline gestionServos(void)
 {
@@ -437,14 +437,14 @@ void inline gestionServos(void)
 	// monter la ligne	
 	sbi(SERVO1_PORT,SERVO1_PIN);	
 	
-	// boucle naive : attendre selon la valeur considérée
+	// boucle naive : attendre selon la valeur considÃ©rÃ©e
 	for (compteur = 0; compteur < pos_servo[0]; compteur++)
 	{
-		// rien : on utilise le coût en cycles de la boucle "for" 
+		// rien : on utilise le coÃ»t en cycles de la boucle "for" 
 		// pour attendre entre 1ms et 2ms selon la position du servo.
 	}
 	
-	// désarmer la ligne
+	// dÃ©sarmer la ligne
 	cbi(SERVO1_PORT,SERVO1_PIN);
 
 	/* SECOND SERVOMOTEUR : PINCE GAUCHE */
@@ -452,14 +452,14 @@ void inline gestionServos(void)
 	// monter la ligne	
 	sbi(SERVO2_PORT,SERVO2_PIN);	
 	
-	// boucle naive : attendre selon la valeur considérée
+	// boucle naive : attendre selon la valeur considÃ©rÃ©e
 	for (compteur = 0; compteur < pos_servo[1]; compteur++)
 	{
-		// rien : on utilise le coût en cycles de la boucle "for" 
+		// rien : on utilise le coÃ»t en cycles de la boucle "for" 
 		// pour attendre entre 1ms et 2ms selon la position du servo.
 	}
 	
-	// désarmer la ligne
+	// dÃ©sarmer la ligne
 	cbi(SERVO2_PORT,SERVO2_PIN);
 
 		
@@ -472,7 +472,7 @@ void inline readOdometres(void)
 {
 	i2cMasterReceive(SLAVE_CODEUR_ADDR, sizeof(stOdo_Message), localI2CBuffer);
 	
-	// copie des données dans le buffer d'envoi I2C
+	// copie des donnÃ©es dans le buffer d'envoi I2C
 	memcpy((u08*)&stOdo_Message, localI2CBuffer, sizeof(stOdo_Message));
 	
 		
@@ -480,7 +480,7 @@ void inline readOdometres(void)
 }
 
 /**
- * Calculs d'odométrie
+ * Calculs d'odomÃ©trie
  */
 void inline calculPosition(void)
 {
@@ -492,7 +492,7 @@ void inline calculPosition(void)
 	
 	// variation de l'angle
 	dAngle = (stOdo_Message.dRight-stOdo_Message.dLeft)/2.0;   
-	// variation du déplacement du robot
+	// variation du dÃ©placement du robot
 	dPos = (stOdo_Message.dRight+stOdo_Message.dLeft)/2.0;   
 	
 	//conversion en radian
@@ -505,13 +505,13 @@ void inline calculPosition(void)
 	}
 	
 	
-	//calcul des décalages selon X et Y
+	//calcul des dÃ©calages selon X et Y
 	dX = cos(robotDelta) * dPos;
 	dY = sin(robotDelta) * dPos;
 	
 	
 
-	//conversion de la position en mètre
+	//conversion de la position en mÃ¨tre
 	robotX += dX / ticksParCm;
 	robotY += dY / ticksParCm;
 

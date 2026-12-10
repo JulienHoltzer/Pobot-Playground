@@ -11,11 +11,11 @@
 
 #include "lcd03.h"		// include lcd03
 
-/** Définition des constantes **/
+/** DÃ©finition des constantes **/
 
 #define SLAVE_CODEUR_ADDR	0xA1
 
-/** Définition des variables **/
+/** DÃ©finition des variables **/
 
 // local data buffer
 unsigned char localBuffer[] = "01234567";
@@ -23,7 +23,7 @@ unsigned char localBufferLength = 0x20;
 
 char* msg = "testtesttest";
 
-// Structure d'échange odométrie
+// Structure d'Ã©change odomÃ©trie
 typedef struct 
 {
 	float dLeft;
@@ -42,11 +42,11 @@ volatile ODO_MESSAGE	stOdo_Message;
 int main(void)
 {	
 	
-	/** Démarrage et initialisations **/
+	/** DÃ©marrage et initialisations **/
 	
 	/* initialisation des flags */
 	
-	/* initalisation des périphériques utilisés */
+	/* initalisation des pÃ©riphÃ©riques utilisÃ©s */
 	
 	timerInit();
 	i2cInit();	

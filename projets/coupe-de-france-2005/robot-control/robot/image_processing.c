@@ -381,7 +381,7 @@ int freeman_search(float *hsv, freeman_chain *chain, int y1, int width, int heig
 			 	fin+=   hue_detect(hsv,x+dx[i],y+dy[i],width,height,col);
 				precd=i;
 			}
-			if (fin==0) hue_write(hsv,x,y,width,height,0.0); // effacement point isolé
+			if (fin==0) hue_write(hsv,x,y,width,height,0.0); // effacement point isolÃ©
 		}
 	}
  }
@@ -413,7 +413,7 @@ int freeman_search(float *hsv, freeman_chain *chain, int y1, int width, int heig
 	}
 
 	
-	if (d==-1) return -1; // point isolé, on sort ! ne devrait pas arriver !
+	if (d==-1) return -1; // point isolÃ©, on sort ! ne devrait pas arriver !
 	chain->d[pos]=d;
 	if (first[y]>x) first[y]=x;
 	if (last[y]<x)  last[y]=x;

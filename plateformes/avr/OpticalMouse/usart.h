@@ -10,11 +10,11 @@
 #define _USART_H_ 1
 
 /* 
-    Valeur UBRR pour différentes vitesses et fréquences de quartz.
+    Valeur UBRR pour diffÃ©rentes vitesses et frÃ©quences de quartz.
     
     Codification : BAUD_<Fquartz>_<baud>
     
-    Note: seules les valeurs donnant une erreur acceptable (ie. <= 0.5%) sont définies
+    Note: seules les valeurs donnant une erreur acceptable (ie. <= 0.5%) sont dÃ©finies
 */
     
 #define UBRR_8_2400        207
@@ -26,32 +26,32 @@
 /*
     Initialise l'USART
     
-    Paramètres:
-    ubrr : valeur à donner à UBRR poour le couple (vitesse, Fquartz)
+    ParamÃ¨tres:
+    ubrr : valeur Ã  donner Ã  UBRR poour le couple (vitesse, Fquartz)
            (cf Datasheet p156 et suivantes)
 */
 void usart_init(int ubrr) ;
 
 /*
-    Attend le prochain caractère en réception et le retourne
+    Attend le prochain caractÃ¨re en rÃ©ception et le retourne
     
-    Résultat : caractère arrivé
+    RÃ©sultat : caractÃ¨re arrivÃ©
 */
 unsigned char usart_getc(void) ;
 
 /*
-    Envoie un caractère sur l'USART
+    Envoie un caractÃ¨re sur l'USART
     
-    Paramètres:
-    c : caractère à envoyer
+    ParamÃ¨tres:
+    c : caractÃ¨re Ã  envoyer
 */
 void usart_putc(unsigned char c) ;
 
 /*
-    Envoie une chaîne de caractères sur l'USART
+    Envoie une chaÃ®ne de caractÃ¨res sur l'USART
     
-    Paramètres:
-    s : chaîne de caractères à envoyer
+    ParamÃ¨tres:
+    s : chaÃ®ne de caractÃ¨res Ã  envoyer
 */
 void usart_puts(char *s) ;
 

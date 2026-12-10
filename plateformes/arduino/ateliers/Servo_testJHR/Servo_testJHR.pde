@@ -1,5 +1,5 @@
 #include <Servo.h>
-// on déclare le servomoteur comme une variable typée
+// on dÃ©clare le servomoteur comme une variable typÃ©e
 Servo servo1;
 /**
  * Initialisation du programme
@@ -8,16 +8,16 @@ void setup()
 {
   servo1.attach(9); // le servomoteur est sur ANALOG 0
   
-  Serial.begin(38400); // communication avec la console série
+  Serial.begin(38400); // communication avec la console sÃ©rie
   Serial.print("Ready");
 }
 /**
- * Boucle infinie qui traite les consignes reçues de l'utilisateur
+ * Boucle infinie qui traite les consignes reÃ§ues de l'utilisateur
  * et le transforme en rotation du servomoteur
  */
 void loop()
 {
-  static int v = 0; // l'angle souhaité
+  static int v = 0; // l'angle souhaitÃ©
   //
   int val = analogRead(0);
   Serial.print( 0xff, BYTE);
@@ -25,7 +25,7 @@ void loop()
   Serial.print( val & 0xff, BYTE);
   //
   if ( Serial.available()) {
-    // récupérer le caractère suivant disponible sur la liaison série
+    // rÃ©cupÃ©rer le caractÃ¨re suivant disponible sur la liaison sÃ©rie
     char ch = Serial.read();
     switch(ch) {
     case '0'...'9':

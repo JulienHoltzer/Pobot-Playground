@@ -32,7 +32,7 @@ all rights reservered. hitec robotics/multiplex modellsport GmbH & Co. KG 2007
 #define PRG_RDB	 	  pgm_read_byte
 
 
-//Å¸ÀÔÁ¤ÀÇ
+//Ã…Â¸Ã€Ã”ÃÂ¤Ã€Ã‡
 typedef unsigned char  u08;
 typedef          char  s08;
 typedef unsigned short u16;
@@ -132,7 +132,7 @@ static unsigned char text1,text2;
 #define ILLUMINANCE_LV4	150	
 
 
-//¸¶ÀÌÅ©
+//Â¸Â¶Ã€ÃŒÃ…Â©
 #define MIC_LEVEL_0   200
 #define MIC_LEVEL_1   210
 #define MIC_LEVEL_2   220
@@ -165,7 +165,7 @@ u08 fMicSample;
 u08 fSpeakerOut;   
 u08 fcdsSample;		
 
-//Æ÷Åä¼¾¼­
+//Ã†Ã·Ã…Ã¤Â¼Â¾Â¼Â­
 //////////////////////////////////////////////////////////
 #define SENS_FR		0
 #define SENS_FC		1
@@ -186,7 +186,7 @@ u08 PhotoSensor;
 u08 ForwardPhotoSensor;
 u08 DownwardPhotoSensor;	
 
-//Àü¹æ¼¾¼­
+//Ã€Ã¼Â¹Ã¦Â¼Â¾Â¼Â­
 #define PHOTO_ALL_OFF				0	//
 #define PHOTO_RIGHT                 1	//
 #define PHOTO_CENTER                2	//
@@ -198,26 +198,26 @@ u08 DownwardPhotoSensor;
 
 ////////////////////////////////////////////////////////////////////////////
 //FND Display
-//1¹ø
+//1Â¹Ã¸
 #define HC595_DATA_1	0
 #define HC595_CLK_1		1
 #define HC595_LATCH_1	2
 
-//2¹ø
+//2Â¹Ã¸
 #define HC595_DATA_2	0
 #define HC595_CLK_2		1
 #define HC595_LATCH_2	2
-//3¹ø
+//3Â¹Ã¸
 #define HC595_DATA_3	4
 #define HC595_CLK_3		5
 #define HC595_LATCH_3	6
 
-//4¹ø
+//4Â¹Ã¸
 #define HC595_DATA_4	0
 #define HC595_CLK_4		1
 #define HC595_LATCH_4	2
 
-//5¹ø
+//5Â¹Ã¸
 #define HC595_DATA_5	7
 #define HC595_CLK_5		3
 #define HC595_LATCH_5	4
@@ -307,19 +307,19 @@ u08 InfSenValue, IDmemory, TempExCustom, RobotComState, RCommCnt, PinniCmd;
 
 ////////////////////////////////////////////////////////
 
-//½ºÇÇÄ¿ Á¤ÀÇºÎ
+//Â½ÂºÃ‡Ã‡Ã„Â¿ ÃÂ¤Ã€Ã‡ÂºÃ
 #define ON		1
 #define OFF		0
 
-//½ºÇÇÄ¿ ¸ğµâ...1¹ø 
+//Â½ÂºÃ‡Ã‡Ã„Â¿ Â¸Ã°ÂµÃ¢...1Â¹Ã¸ 
 //////////////////////////////////////////////////////////////////
 //PORTD
 #define L4816S_D	1		//LM4861 chip select
 #define L4816S_D_2	5		//LM4861 chip select
 //PORTB	
 #define DacSYNC		0		//SYNC
-#define DacSCLK		1		//SCK »ç¿ë
-#define DacDIN		2		//MOSI »ç¿ë
+#define DacSCLK		1		//SCK Â»Ã§Â¿Ã«
+#define DacDIN		2		//MOSI Â»Ã§Â¿Ã«
 
 //
 #define SOUND_CLOSE()		sbi(PORTD,L4816S_D)
@@ -341,7 +341,7 @@ u08 InfSenValue, IDmemory, TempExCustom, RobotComState, RCommCnt, PinniCmd;
 
 #define NOP()	asm volatile("nop"::)
 
-#define M_DAC_H		125				// ¸á·Îµğ À½·®Á¶Àı...
+#define M_DAC_H		125				// Â¸Ã¡Â·ÃÂµÃ° Ã€Â½Â·Â®ÃÂ¶Ã€Ã½...
 #define M_DAC_L		105
 #define M_DAC_M		115
 
@@ -372,7 +372,7 @@ u08 InfSenValue, IDmemory, TempExCustom, RobotComState, RCommCnt, PinniCmd;
 #define REPLAYNUMBERCODE	0x20
 
 
-u08 m_nPos_Speaker;	//½ºÇÇÄ¿ À§Ä¡ÀÇ »óÅÂ
+u08 m_nPos_Speaker;	//Â½ÂºÃ‡Ã‡Ã„Â¿ Ã€Â§Ã„Â¡Ã€Ã‡ Â»Ã³Ã…Ã‚
 
 volatile u08 MelodyRegister;
 u08 Kong_ovf_count, KongCount, OvfCount, SubTimeValue;
@@ -385,74 +385,74 @@ volatile u08 MelImpect = 0;
 
 //Timer Overflow Count
 const prog_char Melody_Tof_count[34] =
-//¼Ö  ¼Ö#  ¶ó  ¶ó# ½Ã  µµ µµ#  ·¹  ·¹#   ¹Ì,ÆÄ
+//Â¼Ã–  Â¼Ã–#  Â¶Ã³  Â¶Ã³# Â½Ãƒ  ÂµÂµ ÂµÂµ#  Â·Â¹  Â·Â¹#   Â¹ÃŒ,Ã†Ã„
 { 20, 19, 19, 17, 17, 16, 15, 14, 14, 13, 12,
-//  ÆÄ#, ¼Ö ¼Ö#  ¶ó  ¶ó# ½Ã  µµ  µµ#  ·¹
+//  Ã†Ã„#, Â¼Ã– Â¼Ã–#  Â¶Ã³  Â¶Ã³# Â½Ãƒ  ÂµÂµ  ÂµÂµ#  Â·Â¹
     11, 11, 10, 10,  9,  9,  9,  8,  8,
-//  ·¹#  ¹Ì  ÆÄ  ÆÄ#  ¼Ö  ¼Ö# ¶ó  ¶ó#  ½Ã  µµ 
+//  Â·Â¹#  Â¹ÃŒ  Ã†Ã„  Ã†Ã„#  Â¼Ã–  Â¼Ã–# Â¶Ã³  Â¶Ã³#  Â½Ãƒ  ÂµÂµ 
     7,   7,  6,  6,  6,  6,  5,  5,  5,  5, 0x80, 0x40,0xc0,0x20,};
 
 const prog_char Melody_Sub_Time[34] =
 
-//¼Ö  ¼Ö#  ¶ó  ¶ó# ½Ã  µµ µµ#  ·¹  ·¹#  ¹Ì
+//Â¼Ã–  Â¼Ã–#  Â¶Ã³  Â¶Ã³# Â½Ãƒ  ÂµÂµ ÂµÂµ#  Â·Â¹  Â·Â¹#  Â¹ÃŒ
 {0, 48, 192, 14, 202, 46, 232, 76, 178, 202,
-//ÆÄ  ÆÄ#  ¼Ö  ¼Ö#  ¶ó   ¶ó#  ½Ã  µµ   µµ#  ·¹
+//Ã†Ã„  Ã†Ã„#  Â¼Ã–  Â¼Ã–#  Â¶Ã³   Â¶Ã³#  Â½Ãƒ  ÂµÂµ   ÂµÂµ#  Â·Â¹
   34, 0, 114, 8, 152, 32, 158, 230, 136, 216,
-//·¹#  ¹Ì  ÆÄ   ÆÄ#  ¼Ö  ¼Ö#   ¶ó  ¶ó#  ½Ã  µµ  
+//Â·Â¹#  Â¹ÃŒ  Ã†Ã„   Ã†Ã„#  Â¼Ã–  Â¼Ã–#   Â¶Ã³  Â¶Ã³#  Â½Ãƒ  ÂµÂµ  
  90, 184, 0, 20, 104, 224,    0,  20, 104, 224, 0, 0, 0, 0};
 
 const prog_char Melody_Kongnamul[10] = 
 {   5, 		10,	 20,	 41,	 63,	 83,	 125, 		8,		 16,	 32,	};
-// 32ºĞ   16ºĞ   8ºĞ    4ºĞ     Á¡4ºĞ    2ºĞ      Á¡2ºĞ	  *Á¡32ºĞ    *Á¡16ºĞ    *Á¡8ºĞ
+// 32ÂºÃ   16ÂºÃ   8ÂºÃ    4ÂºÃ     ÃÂ¡4ÂºÃ    2ÂºÃ      ÃÂ¡2ÂºÃ	  *ÃÂ¡32ÂºÃ    *ÃÂ¡16ÂºÃ    *ÃÂ¡8ÂºÃ
 //==---------------------------------------------------------------------------------------------------
 
 u08 m_bMelodyEnd;
 
-//tone À½Á¤
-const prog_char T1SOL       [2] = {0,30};    //¼Ö    0 
-const prog_char T1SOLS		[2] = {1 ,30};   //¼Ö#    1 
-const prog_char T1RA        [2] = {2 ,30};   //¶ó     2 
-const prog_char T1RAS		[2] = {3 ,30};   //¶ó#    3 
-const prog_char T1SI        [2] = {4 ,30};   //½Ã     4 
-const prog_char T2DO        [2] = {5 ,30};   //µµ     5 
-const prog_char T2DOS		[2] = {6 ,30};   //µµ#    6 
-const prog_char T2RE        [2] = {7 ,30};   //·¹     7 
-const prog_char T2RES		[2] = {8 ,30};   //·¹#    8 
-const prog_char T2MI        [2] = {9 ,30};   //¹Ì     9 
-const prog_char T2PA        [2] = {10,30};   //ÆÄ     10
-const prog_char T2PAS		[2] = {11,30};   //ÆÄ#    11
-const prog_char T2SOL       [2] = {12,30};   //¼Ö     12
-const prog_char T2SOLS		[2] = {13,30};   //¼Ö#    13
-const prog_char T2RA        [2] = {14,30};   //¶ó     14
-const prog_char T2RAS		[2] = {15,30};   //¶ó#    15
-const prog_char T2SI        [2] = {16,30};   //½Ã     16
-const prog_char T3DO        [2] = {17,30};   //µµ     17
-const prog_char T3DOS		[2] = {18,30};   //µµ#    18
-const prog_char T3RE        [2] = {19,30};   //·¹     19
-const prog_char T3RES		[2] = {20,30};   //·¹#    20
-const prog_char T3MI        [2] = {21,30};   //¹Ì     21
-const prog_char T3PA        [2] = {22,30};   //ÆÄ     22
-const prog_char T3PAS		[2] = {23,30};   //ÆÄ#    23
-const prog_char T3SOL       [2] = {24,30};   //¼Ö     24
-const prog_char T3SOLS		[2] = {25,30};   //¼Ö#    25
-const prog_char T3RA        [2] = {26,30};   //¶ó     26
-const prog_char T3RAS		[2] = {27,30};   //¶ó#    27
-const prog_char T3SI        [2] = {28,30};   //½Ã     28
-const prog_char T4DO        [2] = {29,30};   //µµ     29
+//tone Ã€Â½ÃÂ¤
+const prog_char T1SOL       [2] = {0,30};    //Â¼Ã–    0 
+const prog_char T1SOLS		[2] = {1 ,30};   //Â¼Ã–#    1 
+const prog_char T1RA        [2] = {2 ,30};   //Â¶Ã³     2 
+const prog_char T1RAS		[2] = {3 ,30};   //Â¶Ã³#    3 
+const prog_char T1SI        [2] = {4 ,30};   //Â½Ãƒ     4 
+const prog_char T2DO        [2] = {5 ,30};   //ÂµÂµ     5 
+const prog_char T2DOS		[2] = {6 ,30};   //ÂµÂµ#    6 
+const prog_char T2RE        [2] = {7 ,30};   //Â·Â¹     7 
+const prog_char T2RES		[2] = {8 ,30};   //Â·Â¹#    8 
+const prog_char T2MI        [2] = {9 ,30};   //Â¹ÃŒ     9 
+const prog_char T2PA        [2] = {10,30};   //Ã†Ã„     10
+const prog_char T2PAS		[2] = {11,30};   //Ã†Ã„#    11
+const prog_char T2SOL       [2] = {12,30};   //Â¼Ã–     12
+const prog_char T2SOLS		[2] = {13,30};   //Â¼Ã–#    13
+const prog_char T2RA        [2] = {14,30};   //Â¶Ã³     14
+const prog_char T2RAS		[2] = {15,30};   //Â¶Ã³#    15
+const prog_char T2SI        [2] = {16,30};   //Â½Ãƒ     16
+const prog_char T3DO        [2] = {17,30};   //ÂµÂµ     17
+const prog_char T3DOS		[2] = {18,30};   //ÂµÂµ#    18
+const prog_char T3RE        [2] = {19,30};   //Â·Â¹     19
+const prog_char T3RES		[2] = {20,30};   //Â·Â¹#    20
+const prog_char T3MI        [2] = {21,30};   //Â¹ÃŒ     21
+const prog_char T3PA        [2] = {22,30};   //Ã†Ã„     22
+const prog_char T3PAS		[2] = {23,30};   //Ã†Ã„#    23
+const prog_char T3SOL       [2] = {24,30};   //Â¼Ã–     24
+const prog_char T3SOLS		[2] = {25,30};   //Â¼Ã–#    25
+const prog_char T3RA        [2] = {26,30};   //Â¶Ã³     26
+const prog_char T3RAS		[2] = {27,30};   //Â¶Ã³#    27
+const prog_char T3SI        [2] = {28,30};   //Â½Ãƒ     28
+const prog_char T4DO        [2] = {29,30};   //ÂµÂµ     29
 
-const prog_char CRES [2] = {32,30};    //½°Ç¥                                
+const prog_char CRES [2] = {32,30};    //Â½Â°Ã‡Â¥                                
 
-//Rhythm ¸®µë
-const prog_char RHYTHM_32    [1] = { 0 };   //32ºĞ
-const prog_char RHYTHM_16    [1] = { 1 };   //16ºĞ 
-const prog_char RHYTHM_8_2   [1] = { 2 };   //8ºĞ
-const prog_char RHYTHM_4_2   [1] = { 3 };   //4ºĞ
-const prog_char RHYTHM_DOT_4 [1] = { 4 };   //Á¡4ºĞ
-const prog_char RHYTHM_2_2   [1] = { 5 };   //2ºĞ
-const prog_char RHYTHM_DOT_2 [1] = { 6 };   //Á¡2ºĞ
-const prog_char RHYTHM_DOT_32[1] = { 7 };   //*Á¡32ºĞ
-const prog_char RHYTHM_DOT_16[1] = { 8 };   //*Á¡16ºĞ
-const prog_char RHYTHM_DOT_8 [1] = { 9 };   //*Á¡8ºĞ
+//Rhythm Â¸Â®ÂµÃ«
+const prog_char RHYTHM_32    [1] = { 0 };   //32ÂºÃ
+const prog_char RHYTHM_16    [1] = { 1 };   //16ÂºÃ 
+const prog_char RHYTHM_8_2   [1] = { 2 };   //8ÂºÃ
+const prog_char RHYTHM_4_2   [1] = { 3 };   //4ÂºÃ
+const prog_char RHYTHM_DOT_4 [1] = { 4 };   //ÃÂ¡4ÂºÃ
+const prog_char RHYTHM_2_2   [1] = { 5 };   //2ÂºÃ
+const prog_char RHYTHM_DOT_2 [1] = { 6 };   //ÃÂ¡2ÂºÃ
+const prog_char RHYTHM_DOT_32[1] = { 7 };   //*ÃÂ¡32ÂºÃ
+const prog_char RHYTHM_DOT_16[1] = { 8 };   //*ÃÂ¡16ÂºÃ
+const prog_char RHYTHM_DOT_8 [1] = { 9 };   //*ÃÂ¡8ÂºÃ
 
 
 //Melody data ---------------------------------------------------------------------
@@ -474,7 +474,7 @@ const prog_char MELODY_4[26]	={	 0,  2,  4,  5,  7,  8,  9,  4,  7,  2,
 									 7, 32,  5,  4,  5, 30 };
 const prog_char RHYTHM_EX_4[25]	={	 7,  7,  7,  7,  7,  7,  9,  7,  9,  7, 
 									 9,  7,  8,  8,  8,  1,  9,  7,  9,  7,
-									 9,  7,  8,  8,  8 };	//Å° ÀÔ·ÂÇÒ ¶§ ³ª´Â ¼Ò¸®
+									 9,  7,  8,  8,  8 };	//Ã…Â° Ã€Ã”Â·Ã‚Ã‡Ã’ Â¶Â§ Â³ÂªÂ´Ã‚ Â¼Ã’Â¸Â®
 //Melody5
 const prog_char MELODY_5[4] 	={ 2, 3, 2, 30};			
 const prog_char RHYTHM_EX_5[3] 	={ 1|0x10, 1|0x30, 1|0x10, };				
@@ -503,20 +503,20 @@ const prog_char RHYTHM_EX_10[4] ={	 8,  8,  8, 5 };
 volatile u16 delay_count;
 volatile u16 delayms_count;
 volatile u16 delay32us;		 	// 07.03.29
-								//2006-09-20 3:07¿ÀÈÄ
+								//2006-09-20 3:07Â¿Ã€ÃˆÃ„
 volatile u08 EepMelAddr;
 volatile u08 Eep_Kon[33];
 volatile u08 Eep_Mel[33];
 ///
-// remocon value À¯Áö Å×½ºÆ®
+// remocon value Ã€Â¯ÃÃ¶ Ã…Ã—Â½ÂºÃ†Â®
 volatile u08 RemoconValuedelayCnt = 0;
 
 
-//LCD·Î µğ½ºÇÃ·¹ÀÌÇÒ ¹®ÀÚ
-//unsigned char degree[]= {0x02,0x05,0x02,0x00,0x00,0x00,0x00,0x00};  //µµ
+//LCDÂ·Ã ÂµÃ°Â½ÂºÃ‡ÃƒÂ·Â¹Ã€ÃŒÃ‡Ã’ Â¹Â®Ã€Ãš
+//unsigned char degree[]= {0x02,0x05,0x02,0x00,0x00,0x00,0x00,0x00};  //ÂµÂµ
 
 
-//FND Å×½ºÆ®
+//FND Ã…Ã—Â½ÂºÃ†Â®
 ////////////////////////////////////////////////////////////
 char number[16]={0xde,0x18,0xcd,0x5d,0x1b,0x57,0xd7,0x1e,0xdf,0x5f,0x9f,0xd3,0xc1,0xd9,0xcf,0x87};
 
@@ -530,12 +530,12 @@ void LEDModuleCtrl(u08 index,u08 position);
 ////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////
 //
-//	ÇÔ¼ö ¼±¾ğºÎ
+//	Ã‡Ã”Â¼Ã¶ Â¼Â±Â¾Ã°ÂºÃ
 //
 ////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////
-//	2007.03.13 Ãß°¡ ¼Ò½º (Function Define)
+//	2007.03.13 ÃƒÃŸÂ°Â¡ Â¼Ã’Â½Âº (Function Define)
 ////////////////////////////////////////////////////////////
 
 // Remocon 
@@ -578,7 +578,7 @@ void Initialize();
 
 u08 GetADC();
 
-///¸á·Îµğ ºÎºĞ
+///Â¸Ã¡Â·ÃÂµÃ° ÂºÃÂºÃ
 void MelFunc();
 void MelodyGnrate(u08 select_melody);
 void EepMelGnrate();
@@ -590,7 +590,7 @@ void Composition(u08 pos,u08 *pTone,u08 *pRhythm);
 
 void FndDisplay(u08 pos,u08 val);
 
-//¸®¸ğÄÜ ºÎºĞ
+//Â¸Â®Â¸Ã°Ã„Ãœ ÂºÃÂºÃ
 void IrExCmdAct(u08 irExdata);
 void IrRxTranslation(void);
 void IrRecv(void);
@@ -616,21 +616,21 @@ SIGNAL(SIG_ADC)
 {
     ADCData[0] = inp(ADCL);
     ADCData[1] = inp(ADCH);
-    ADCComplete = 1;	//ADC ¿Ï·á ÇÃ·¡±×
+    ADCComplete = 1;	//ADC Â¿ÃÂ·Ã¡ Ã‡ÃƒÂ·Â¡Â±Ã—
 }
 
 /******************************************************************************
- Å¸ÀÌ¸Ó ÀÎÅÍ·´Æ®´Â 0.125us ¸¶´Ù ¹ß»ıÇÑ´Ù. 
+ Ã…Â¸Ã€ÃŒÂ¸Ã“ Ã€ÃÃ…ÃÂ·Â´Ã†Â®Â´Ã‚ 0.125us Â¸Â¶Â´Ã™ Â¹ÃŸÂ»Ã½Ã‡Ã‘Â´Ã™. 
 ******************************************************************************/
 SIGNAL(SIG_OVERFLOW0)
-{						//32uS ¸¶´Ù ÁøÀÔ
+{						//32uS Â¸Â¶Â´Ã™ ÃÃ¸Ã€Ã”
 	
 	static u08 mux2 = 0;
   	static u08 cntTick = 4;
   	static u08 cntMotor = 0;
   	static u08 Pwmloopcnt = 0;  //
  			 		 	 	
- 	if(mux2){      //64uS ¸¶´Ù ÁøÀÔ
+ 	if(mux2){      //64uS Â¸Â¶Â´Ã™ ÃÃ¸Ã€Ã”
  	    mux2 = 0;
      	IrComm(); 
      	MelFunc();         	
@@ -643,10 +643,10 @@ SIGNAL(SIG_OVERFLOW0)
 		}
 			
  	}else{	
-		mux2 = 1;					///// ControlPortc == 1 Æ÷Åä¼¾¼­.
-		if(ControlPortc == 1)  PhotoSensorUpdate();     ///// 2007.03.13 Ãß°¡. (ºÒµµÀú or Æ÷Åä¼¾¼­)
+		mux2 = 1;					///// ControlPortc == 1 Ã†Ã·Ã…Ã¤Â¼Â¾Â¼Â­.
+		if(ControlPortc == 1)  PhotoSensorUpdate();     ///// 2007.03.13 ÃƒÃŸÂ°Â¡. (ÂºÃ’ÂµÂµÃ€Ãº or Ã†Ã·Ã…Ã¤Â¼Â¾Â¼Â­)
 
-		if(Pwmloopcnt == 0){	// PWM ·çÆ¾	
+		if(Pwmloopcnt == 0){	// PWM Â·Ã§Ã†Â¾	
 		    Pwmloopcnt = 2;	    
 			isr_pwm();
 		}
@@ -663,7 +663,7 @@ SIGNAL(SIG_OVERFLOW0)
 //------------------------------------------------------------------------------------
 
 void ClkTickFunc(void)
-{		// ÁøÀÔÁÖ±â 64uSec
+{		// ÃÃ¸Ã€Ã”ÃÃ–Â±Ã¢ 64uSec
 	
 	static u08 tickcnt  = 0;
 	static CLKTickCnt = 0;	
@@ -691,7 +691,7 @@ void ClkTickFunc(void)
 
 //---------------------------------------------------------
 ////////////////////////////////////////////////////////////
-//	2007.03.13 Ãß°¡ ¼Ò½º (Function)
+//	2007.03.13 ÃƒÃŸÂ°Â¡ Â¼Ã’Â½Âº (Function)
 ////////////////////////////////////////////////////////////
 
 // Remocon
@@ -715,7 +715,7 @@ void REPosition(u08 repos)
 
 
 ///////////////////////////////////////////////////////
-//¸á·Îµğ °ü·ÃÇÔ¼ö
+//Â¸Ã¡Â·ÃÂµÃ° Â°Ã¼Â·ÃƒÃ‡Ã”Â¼Ã¶
 
 void SetSpeaker(u08 pos,u08 *pMel,u08 *pKong)
 {
@@ -736,7 +736,7 @@ void SetSpeaker(u08 pos,u08 *pMel,u08 *pKong)
 	PLAYMELODY();		
 	MelodyRegister &= ~EEPPLAYFLAG;   
 
-    //¸ŞÀÎ ·çÆ¾¿¡¼­ °è¼ÓÇØ¼­ µ¹µµ·Ï         
+    //Â¸ÃÃ€Ã Â·Ã§Ã†Â¾Â¿Â¡Â¼Â­ Â°Ã¨Â¼Ã“Ã‡Ã˜Â¼Â­ ÂµÂ¹ÂµÂµÂ·Ã         
     while(MelodyRegister & MelodyOnOffFLAG);     
 }
 
@@ -771,7 +771,7 @@ void MelFunc(void){
 			if(MelodyRegister & InvertFLAG){ 
 		
 				if(!(MelodyRegister & BREAKTIME)){	
-		      		if(MelodyRegister& SpFLAG){		// ½ºÇÇÄ¿ Æ÷Æ® ÀÎ¹öÆ®		      			
+		      		if(MelodyRegister& SpFLAG){		// Â½ÂºÃ‡Ã‡Ã„Â¿ Ã†Ã·Ã†Â® Ã€ÃÂ¹Ã¶Ã†Â®		      			
 						DAC_OUTDATA(m_nPos_Speaker,l_mel_low);
 						MelodyRegister &= ~SpFLAG;
 					} else {						
@@ -780,7 +780,7 @@ void MelFunc(void){
 					}
 				}
 				
-				if(KongCount==0){ 	//´ÙÀ½ ¸á·Îµğ È£Ãâ					
+				if(KongCount==0){ 	//Â´Ã™Ã€Â½ Â¸Ã¡Â·ÃÂµÃ° ÃˆÂ£ÃƒÃ¢					
 			     	MelodyRegister &= ~BREAKTIME;
 			
 					if(!(EepMelAddr>60)){
@@ -802,7 +802,7 @@ void MelFunc(void){
 	  				
 						DAC_OUTDATA(m_nPos_Speaker,M_DAC_M);
 	
-    	                m_bMelodyEnd = 1;   //¸á·Îµğ ³¡³µ´Ù.   
+    	                m_bMelodyEnd = 1;   //Â¸Ã¡Â·ÃÂµÃ° Â³Â¡Â³ÂµÂ´Ã™.   
 	  				
 		 			}else if(OvfCount== REPLAYCODE){
 						//EepMelGnrate();
@@ -828,7 +828,7 @@ void MelFunc(void){
 							
 						}
 		  			} else if(OvfCount == 0xc0)	MelodyRegister |= BREAKTIME;
-				} else {			// ÀÌÀü À½(ÁÖÆÄ¼ö) »ı¼º
+				} else {			// Ã€ÃŒÃ€Ã¼ Ã€Â½(ÃÃ–Ã†Ã„Â¼Ã¶) Â»Ã½Â¼Âº
 					OvfCount 	= pgm_read_byte(&Melody_Tof_count[*pM_]);
 				}				
 				MelodyRegister &= ~ InvertFLAG;	
@@ -838,7 +838,7 @@ void MelFunc(void){
 		else {		
 			if(MelodyRegister & InvertFLAG){ 		
 				if(!(MelodyRegister & BREAKTIME)){	
-		      		if(MelodyRegister& SpFLAG){		// ½ºÇÇÄ¿ Æ÷Æ® ÀÎ¹öÆ®
+		      		if(MelodyRegister& SpFLAG){		// Â½ÂºÃ‡Ã‡Ã„Â¿ Ã†Ã·Ã†Â® Ã€ÃÂ¹Ã¶Ã†Â®
 						DAC_OUTDATA(m_nPos_Speaker,l_mel_low);
 						MelodyRegister &= ~SpFLAG;
 					} else {
@@ -846,7 +846,7 @@ void MelFunc(void){
 						MelodyRegister |=SpFLAG;
 					}
 				}
-				if(KongCount==0){ 	//´ÙÀ½ ¸á·Îµğ È£Ãâ
+				if(KongCount==0){ 	//Â´Ã™Ã€Â½ Â¸Ã¡Â·ÃÂµÃ° ÃˆÂ£ÃƒÃ¢
 			     	pM_++;	pK_++;	MelodyRegister &= ~BREAKTIME;
 		
 					OvfCount 	= pgm_read_byte(&Melody_Tof_count[pgm_read_byte(pM_)]);
@@ -867,7 +867,7 @@ void MelFunc(void){
 						KongCount 	= pgm_read_byte(&Melody_Kongnamul[(0x0f&(pgm_read_byte(pK_)))]); 
 		  			} else if(OvfCount == 0xc0)	MelodyRegister |= BREAKTIME;
 		  			
-				} else {			// ÀÌÀü À½(ÁÖÆÄ¼ö) »ı¼º
+				} else {			// Ã€ÃŒÃ€Ã¼ Ã€Â½(ÃÃ–Ã†Ã„Â¼Ã¶) Â»Ã½Â¼Âº
 					OvfCount 	= pgm_read_byte(&Melody_Tof_count[pgm_read_byte(pM_)]);
 				}				
 				MelodyRegister &= ~ InvertFLAG;	
@@ -875,7 +875,7 @@ void MelFunc(void){
 		}  
 		
 		    
-		if((--OvfCount)==1){ 				//overflow È½¼ö°¡ ¸ÂÀ¸¸é ½Ã°£ Á¶Á¤
+		if((--OvfCount)==1){ 				//overflow ÃˆÂ½Â¼Ã¶Â°Â¡ Â¸Ã‚Ã€Â¸Â¸Ã© Â½ÃƒÂ°Â£ ÃÂ¶ÃÂ¤
 			MelodyRegister |= InvertFLAG;
 			outp(SubTimeValue,TCNT0);
 		}    
@@ -910,7 +910,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
 			}
 			DigTemp = (u08)(DacDigData << 4 );
 		}	
-	}else if(pos == 2){		//2¹øÀ§Ä¡¿¡ ÀÖÀ»¶§
+	}else if(pos == 2){		//2Â¹Ã¸Ã€Â§Ã„Â¡Â¿Â¡ Ã€Ã–Ã€Â»Â¶Â§
 		u08 i2, j2;
 				
 		//port setup
@@ -928,7 +928,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
 			}
 			DigTemp = (u08)(DacDigData << 4 );
 		}		
-	}else if(pos == 3){		//3¹øÀ§Ä¡¿¡ ÀÖÀ»¶§
+	}else if(pos == 3){		//3Â¹Ã¸Ã€Â§Ã„Â¡Â¿Â¡ Ã€Ã–Ã€Â»Â¶Â§
 		u08 i3, j3;
 		
 		//port setup
@@ -947,7 +947,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
 			DigTemp = (u08)(DacDigData << 4 );
 		}		
 	}	
-	else if(pos == 4){		//2¹øÀ§Ä¡¿¡ ÀÖÀ»¶§
+	else if(pos == 4){		//2Â¹Ã¸Ã€Â§Ã„Â¡Â¿Â¡ Ã€Ã–Ã€Â»Â¶Â§
 		u08 i4, j4;
 				
 		//port setup
@@ -966,7 +966,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
 			DigTemp = (u08)(DacDigData << 4 );
 		}		
 	}	
-	else if(pos == 5){		//2¹øÀ§Ä¡¿¡ ÀÖÀ»¶§
+	else if(pos == 5){		//2Â¹Ã¸Ã€Â§Ã„Â¡Â¿Â¡ Ã€Ã–Ã€Â»Â¶Â§
 		u08 i5, j5;
 				
 		//port setup
@@ -990,7 +990,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
 
 
 //////////////////////////////////////////////////////
-//¸®¸ğÄÜ ÇÔ¼öµé
+//Â¸Â®Â¸Ã°Ã„Ãœ Ã‡Ã”Â¼Ã¶ÂµÃ©
 
 u08 GetRemocon()
 {
@@ -1000,7 +1000,7 @@ u08 GetRemocon()
     
 	ir_1 = ir_data[0];
 	temp[0] = ~ir_data[1];	
-	ird1 = ir_data[2];	//µ¥ÀÌÅ¸°ª ¸®ÅÏ		
+	ird1 = ir_data[2];	//ÂµÂ¥Ã€ÃŒÃ…Â¸Â°Âª Â¸Â®Ã…Ã		
 	ird2 = ir_data[3];	
 	
 	for(i=1;i<6; i++)
@@ -1024,7 +1024,7 @@ u08 GetRemocon()
 //---------------------------------------------------------
 void IrComm(void)
 {
-	if(IRReg&IrTimeFLAG){//timer0 ovf(ÁÖ±â 64 *2) = 128usec »ı¼º
+	if(IRReg&IrTimeFLAG){//timer0 ovf(ÃÃ–Â±Ã¢ 64 *2) = 128usec Â»Ã½Â¼Âº
 		IrRecv();
 		IRReg &= ~IrTimeFLAG; 	
 	} else {
@@ -1042,7 +1042,7 @@ void IrRecv(void)
 // DETECT SET	
 	if((1<<IR_RX_PIN)&inp(IRRxPORT)){		
 
-			//ÀÌÀü »óÅÂ°¡ low ¸é	// set_FLAG   <===SET	// clear_FLAG <=== CLEAR
+			//Ã€ÃŒÃ€Ã¼ Â»Ã³Ã…Ã‚Â°Â¡ low Â¸Ã©	// set_FLAG   <===SET	// clear_FLAG <=== CLEAR
 		if(IRReg & clear_d_FLAG){	IRReg |= set_d_FLAG;	IRReg &= ~clear_d_FLAG;	
 
 			if((2< c_count)&&(c_count <12 )){	T_count += 1;		//T
@@ -1061,19 +1061,19 @@ void IrRecv(void)
 			s_count = 0;
 		}
 
-		if(s_count >250);	else  s_count++;	// over flow ¹æÁö 
+		if(s_count >250);	else  s_count++;	// over flow Â¹Ã¦ÃÃ¶ 
 
 		c_count = 0;	
 			
 // DETECT LOW		
 	} else {		
-			//ÀÌÀü »óÅÂ°¡ high¸é	// clear_FLAG <===SET	// set_FLAG   <=== CLEAR
+			//Ã€ÃŒÃ€Ã¼ Â»Ã³Ã…Ã‚Â°Â¡ highÂ¸Ã©	// clear_FLAG <===SET	// set_FLAG   <=== CLEAR
 		if(IRReg & set_d_FLAG){	
 			IRReg |= clear_d_FLAG;
 			IRReg &= ~set_d_FLAG;
 
 			if     ((2< s_count)&&(s_count <6 )){		// T 
-														// ¼Û½Å ¿Ï·á...
+														// Â¼Ã›Â½Ã… Â¿ÃÂ·Ã¡...
 				if((T_count ==32 )){
 					T_data = ir_data[2];	IRReg |= IrRxdFLAG;	
 
@@ -1085,7 +1085,7 @@ void IrRecv(void)
 				if(T_count<=8){	
 					tmmp = T_count-1;				ir_data[0] = ir_data[0] |(1<<tmmp);
 					
-					if(T_count == 8){					// ´ÙÀÚ°£ °ÔÀÓ¸ğµå µ¥ÀÌÅÍ...
+					if(T_count == 8){					// Â´Ã™Ã€ÃšÂ°Â£ Â°Ã”Ã€Ã“Â¸Ã°ÂµÃ¥ ÂµÂ¥Ã€ÃŒÃ…Ã...
 						MultiCommData = ir_data[0];
 						IRReg |= MULTIRXDFLAG;
 					}
@@ -1098,7 +1098,7 @@ void IrRecv(void)
 					
 				} else if((T_count>24)&&(T_count<=32)){
 					tmmp = T_count-25;				ir_data[3] = ir_data[3] |(1<<tmmp); 
-														// ¼Û½Å¿Ï·á
+														// Â¼Ã›Â½Ã…Â¿ÃÂ·Ã¡
 					if((T_count ==32 )){
 						T_data = ir_data[2];	IRReg |= IrRxdFLAG;	
 //						RComFlagReg &= ~ExclRxFLAG;
@@ -1125,7 +1125,7 @@ void IrRecv(void)
 
 
 /////////////////////////////////////////////////////////////
-//¸ğÅÍÇÔ¼ö
+//Â¸Ã°Ã…ÃÃ‡Ã”Â¼Ã¶
 
 void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
 	
@@ -1140,10 +1140,10 @@ void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
 	
 	if(sel_motor == 1) 			// right_motor
 	{
-		if(direction == 1){		// Á¤¹æÇâ		
+		if(direction == 1){		// ÃÂ¤Â¹Ã¦Ã‡Ã¢		
 			cbi(PORTB,4);
 			sbi(PORTB,5);
-		}else if(direction == 0){// ¿ª¹æÇâ
+		}else if(direction == 0){// Â¿ÂªÂ¹Ã¦Ã‡Ã¢
 			cbi(PORTB,5);
 			sbi(PORTB,4);
 		}
@@ -1157,10 +1157,10 @@ void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
 	}
 	else if(sel_motor == 2)		// left_motor
 	{	
-		if(direction == 1){		// Á¤¹æÇâ
+		if(direction == 1){		// ÃÂ¤Â¹Ã¦Ã‡Ã¢
 			cbi(PORTB,7);
 			sbi(PORTB,6);
-		}else if(direction == 0){// ¿ª¹æÇâ
+		}else if(direction == 0){// Â¿ÂªÂ¹Ã¦Ã‡Ã¢
 			cbi(PORTB,6);
 			sbi(PORTB,7);
 		}
@@ -1172,13 +1172,13 @@ void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
 			cbi(PORTB,7);
 		}
 	}	
-	else if(sel_motor == 3)		// ¾çÂÊ¸ğÅÍ
+	else if(sel_motor == 3)		// Â¾Ã§Ã‚ÃŠÂ¸Ã°Ã…Ã
 	{
-		if(direction == 1){		// Á¤¹æÇâ
+		if(direction == 1){		// ÃÂ¤Â¹Ã¦Ã‡Ã¢
 			
 			cbi(PORTB,4);
 			sbi(PORTB,5);
-		}else if(direction == 0){// ¿ª¹æÇâ
+		}else if(direction == 0){// Â¿ÂªÂ¹Ã¦Ã‡Ã¢
 			cbi(PORTB,5);
 			sbi(PORTB,4);
 		}
@@ -1190,10 +1190,10 @@ void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
 			cbi(PORTB,5);
 		}
 	
-		if(direction == 1){		// Á¤¹æÇâ
+		if(direction == 1){		// ÃÂ¤Â¹Ã¦Ã‡Ã¢
 			cbi(PORTB,7);
 			sbi(PORTB,6);
-		}else if(direction == 0){// ¿ª¹æÇâ
+		}else if(direction == 0){// Â¿ÂªÂ¹Ã¦Ã‡Ã¢
 			cbi(PORTB,6);
 			sbi(PORTB,7);
 		}
@@ -1220,18 +1220,18 @@ void isr_pwm(void)
 		cur_pwm[0] = org_pwm[0];
 		cur_pwm[1] = org_pwm[1];
 		
-		if(cur_pwm[0]){		// right µ¿ÀÛ
+		if(cur_pwm[0]){		// right ÂµÂ¿Ã€Ã›
 			sbi(PORTE,4);
 		}
-		if(cur_pwm[1]){		// left µ¿ÀÛ
+		if(cur_pwm[1]){		// left ÂµÂ¿Ã€Ã›
 			sbi(PORTE,5);
 		}
 	}
 	
-	if(pwm_cnt == cur_pwm[0]){		// right_Á¤Áö
+	if(pwm_cnt == cur_pwm[0]){		// right_ÃÂ¤ÃÃ¶
 			cbi(PORTE,4);
 	}	
-	if(pwm_cnt == cur_pwm[1]){		// left_Á¤Áö
+	if(pwm_cnt == cur_pwm[1]){		// left_ÃÂ¤ÃÃ¶
 			cbi(PORTE,5);
 	}
 	
@@ -1240,7 +1240,7 @@ void isr_pwm(void)
 //---------------------------------------------------------
 void PhotoSensorUpdate()
 {
-    static u08 timingcnt;	//ÀĞÀº ¼¾¼­°ªÀ» Ä«¿îÅÍ ½Ã°£ Áö¿¬À» ÁÜ
+    static u08 timingcnt;	//Ã€ÃÃ€Âº Â¼Â¾Â¼Â­Â°ÂªÃ€Â» Ã„Â«Â¿Ã®Ã…Ã Â½ÃƒÂ°Â£ ÃÃ¶Â¿Â¬Ã€Â» ÃÃœ
     
 	timingcnt++;
 	
@@ -1248,21 +1248,21 @@ void PhotoSensorUpdate()
 	    timingcnt = 0;	
 	
 	}else if(timingcnt == 14){
-		// ¼¾¼­ ¹ß±¤ ½ÃÀÛ
+		// Â¼Â¾Â¼Â­ Â¹ÃŸÂ±Â¤ Â½ÃƒÃ€Ã›
 		sbi(PORTC, SENS_TRIG);				
 		
 	}else if(timingcnt == 15){
-		//¼¾¼­¼ö±¤, °ªÀĞÀ½	
+		//Â¼Â¾Â¼Â­Â¼Ã¶Â±Â¤, Â°ÂªÃ€ÃÃ€Â½	
 		
 		//
 		if(SensorDir == FORWARD){
-  		    ForwardPhotoSensor = inp(PINC)& 0x07;			//Àü¹æ¼¾¼­	
+  		    ForwardPhotoSensor = inp(PINC)& 0x07;			//Ã€Ã¼Â¹Ã¦Â¼Â¾Â¼Â­	
   		}else{
   		    DownwardPhotoSensor = //(inp(PINC)>>3)&0x07;
-  		     (~((inp(PINC)&( 0x38))>> 3))&0x07;	//ÇÏ¹æ¼¾¼­			
+  		     (~((inp(PINC)&( 0x38))>> 3))&0x07;	//Ã‡ÃÂ¹Ã¦Â¼Â¾Â¼Â­			
   		} 
   		  		  		
-  		cbi(PORTC, SENS_TRIG);	//¼¾¼­ ¹ß±¤ ³¡	  			  		
+  		cbi(PORTC, SENS_TRIG);	//Â¼Â¾Â¼Â­ Â¹ÃŸÂ±Â¤ Â³Â¡	  			  		
   		
 	}
 }
@@ -1320,7 +1320,7 @@ void mSecDelay(unsigned int delay_ms)
 	
 }
 
-//LCD °ü·ÃÇÔ¼ö
+//LCD Â°Ã¼Â·ÃƒÃ‡Ã”Â¼Ã¶
 //////////////////////////////////////////////////////////////////////////////////////
 void lcd_port_init(void)
 {
@@ -1337,7 +1337,7 @@ void lcd_init(void)
     delay(625);       // Wait for more than 30ms
 	
         command(LCD_SET_8); // Function Set
-	delay(63);			// 2ms Áö¿¬
+	delay(63);			// 2ms ÃÃ¶Â¿Â¬
 	command(LCD_SET_8);
 	delay(63);
 	command(LCD_D_ON);  // Display On/Off Control
@@ -1454,7 +1454,7 @@ u08 GetCds(int pos)
 		
 	tempCds = GetADC();				// AD start
 
-	if(tempCds < 20){								//2007.06.27 ¼öÁ¤
+	if(tempCds < 20){								//2007.06.27 Â¼Ã¶ÃÂ¤
 	    return 0;   //Cds Sensor Read Failed
 	}else if(tempCds <= ILLUMINANCE_LV1){
 	    return 1;   
@@ -1465,7 +1465,7 @@ u08 GetCds(int pos)
 	}else if(tempCds <= ILLUMINANCE_LV4){
 	    return 4;   
 	}else{
-		return 5;					//2007.06.27 ¼öÁ¤
+		return 5;					//2007.06.27 Â¼Ã¶ÃÂ¤
 	}
 }
 
@@ -1577,7 +1577,7 @@ void InitADC(void)
 {
 	
     outp(BV(ADIF)|BV(ADEN)|BV(ADIE)|BV(ADPS0),ADCSRA);     
-    outp(0,ADMUX);      //default channel ¼±ÅÃ	
+    outp(0,ADMUX);      //default channel Â¼Â±Ã…Ãƒ	
     ADCComplete = 1;	
 }
 
@@ -1598,7 +1598,7 @@ u08 GetADC()
     return temp;
 }
 
-//ÃÊ±âÈ­ ·çÆ¾
+//ÃƒÃŠÂ±Ã¢ÃˆÂ­ Â·Ã§Ã†Â¾
 /////////////////////////////////////////////////////////////////////////////////////////////////
 void Initialize()
 {	
@@ -1621,7 +1621,7 @@ void Initialize()
     lcd_port_init();
     lcd_init();
     
-/*	// ÇÑ±Û ÆùÆ® ·Îµå
+/*	// Ã‡Ã‘Â±Ã› Ã†Ã¹Ã†Â® Â·ÃÂµÃ¥
 	 for (int i=0; i<8; i++){
 	
 		command(i | 0x40);	

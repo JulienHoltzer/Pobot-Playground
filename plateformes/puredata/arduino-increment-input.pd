@@ -1,6 +1,6 @@
 #N canvas 625 38 502 480 10;
-#X text 26 25 Test d'incrément sur une interruption externe. L'objectif
-est de pouvoir gérer des odomètres.;
+#X text 26 25 Test d'incrÃ©ment sur une interruption externe. L'objectif
+est de pouvoir gÃ©rer des odomÃ¨tres.;
 #X msg 45 128 close;
 #X text 128 168 <- list devices;
 #X obj 45 213 send \$0-arduino;

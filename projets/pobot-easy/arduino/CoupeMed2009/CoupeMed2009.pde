@@ -1,19 +1,19 @@
 /**
- * Ce sketch Arduino est destiné à être utilisé avec une télécommande sur liaison série
- * qui envoit sur la liaison série 3 octets : 
+ * Ce sketch Arduino est destinÃ© Ã  Ãªtre utilisÃ© avec une tÃ©lÃ©commande sur liaison sÃ©rie
+ * qui envoit sur la liaison sÃ©rie 3 octets : 
  * - 0xFF
  * - vitesse gauche (entre -100 et +100)
  * - vitesse droite (entre -100 et +100)
  * 
- * En retour, l'Arduino envoie sur la liaison série les valeurs d'odométrie
+ * En retour, l'Arduino envoie sur la liaison sÃ©rie les valeurs d'odomÃ©trie
  */
 
 #include <Servo.h>
 #include <SoftwareServo.h>
 #include <MsTimer2.h>
 
-// constantes indiquant la position (en degrés) neutre (roue immobile)
-// à ajuster pour chacune des roues et chacun des robots
+// constantes indiquant la position (en degrÃ©s) neutre (roue immobile)
+// Ã  ajuster pour chacune des roues et chacun des robots
 #define NEUTRE_G  76
 #define NEUTRE_D  77
 
@@ -46,7 +46,7 @@ int cpt=0;
 
 void setup()
 {
-  // communication série
+  // communication sÃ©rie
   Serial.begin(115200);
   Serial.println("> Connection to Pobot Easy granted.");
   // connecter les servomoteurs
@@ -54,7 +54,7 @@ void setup()
   servD.attach(9);
   servP.attach(11);
   servB.attach(12);
-  // arrêter le robot
+  // arrÃªter le robot
   servG.write(NEUTRE_G);
   servD.write(NEUTRE_D);
   servP.write(90);
@@ -62,29 +62,29 @@ void setup()
   // initialiser les vitesses
   vg = 0;
   vd = 0;
-  // déclarer les interruptions externes
+  // dÃ©clarer les interruptions externes
   attachInterrupt(0,gauche,CHANGE);
   attachInterrupt(1,droite,CHANGE);  
-  // gérer une interruption régulière
+  // gÃ©rer une interruption rÃ©guliÃ¨re
   MsTimer2::set(50, feedback); // 50ms period
   MsTimer2::start();
 }
 
 void loop()
 {
-  // mise à jour des vitesses
+  // mise Ã  jour des vitesses
   /*if (Serial.available() >= 3)
   {    
     if (Serial.read() != 0xFF) 
     {
-      Serial.println("Erreur de réception !!");
+      Serial.println("Erreur de rÃ©ception !!");
       Serial.flush();
       return;      
     }*/
     //vg = Serial.read();
     //vd = Serial.read();
     move();
-    // rétablir les valeurs signées
+    // rÃ©tablir les valeurs signÃ©es
     if (vg >= 128) {
       vg = vg-255;      
     }   
@@ -141,12 +141,12 @@ void move() {
 
 /** Gestion de la communication en retour  **/
 
-// Envoyer une trame d'informations sur la liaison série
+// Envoyer une trame d'informations sur la liaison sÃ©rie
 void feedback()
 {
   count_50ms++;
   
-  // odométrie
+  // odomÃ©trie
   angle += countD-countG;
   
   
@@ -163,9 +163,9 @@ void feedback()
 
 }
 
-/** Gestion de l'odométrie **/
+/** Gestion de l'odomÃ©trie **/
 
-// Interruption de l'odomètre gauche
+// Interruption de l'odomÃ¨tre gauche
 void gauche()
 {
   // Gestion du sens de rotation
@@ -177,7 +177,7 @@ void gauche()
   } 
 }
 
-// Interruption de l'odomètre droit
+// Interruption de l'odomÃ¨tre droit
 void droite()
 {
   // Gestion du sens de rotation

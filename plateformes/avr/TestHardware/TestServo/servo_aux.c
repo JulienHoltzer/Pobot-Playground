@@ -16,7 +16,7 @@ int main(void)
 	cbi(PORTD,1);
 	
 	
-	// port en entrée
+	// port en entrÃ©e
 	cbi(DDRD,0);
 	cbi(PORTD,0); // pull-down
 

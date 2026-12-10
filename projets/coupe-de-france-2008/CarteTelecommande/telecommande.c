@@ -1,6 +1,6 @@
 /**
  * @author Julien Holtzer pour Association Pobot 2008
- * @version 1.0 (07/12/2007) : création du programme
+ * @version 1.0 (07/12/2007) : crÃ©ation du programme
  */
  
 //----- Include Files ---------------------------------------------------------
@@ -101,7 +101,7 @@ int main(void)
 	}
 
 	rprintfCRLF();
-	rprintf("Programme terminé !\r\n");
+	rprintf("Programme terminÃ© !\r\n");
 	return 0;	// initialize the timer library
 }
 

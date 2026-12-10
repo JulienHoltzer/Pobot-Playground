@@ -21,7 +21,7 @@ int main (void)
 
   while(1)
   {		
-    // attendre le déclenchement
+    // attendre le dÃ©clenchement
     GetByteFromUART0();  
 
     // prendre la photo
@@ -30,19 +30,19 @@ int main (void)
     // transformer en binaires
     BinaryRGBFrame(rgbFrame); 
 
-    // chercher les formes parmi les "patterns" créés
+    // chercher les formes parmi les "patterns" crÃ©Ã©s
     nombre=IdentifyForm(rgbFrame,listeFormes,pattern);	
 
-    // traiter les formes une à une
+    // traiter les formes une Ã  une
     for (i=0;i<nombre;i++)
     {
       // afficher son nom
       PrintToUart0("Vu: ");
 	 PrintToUart0(transformeNom(listeFormes[i].id));  	
-      PrintToUart0(" à %d,%d\n",listeFormes[i].x,listeFormes[i].y);
+      PrintToUart0(" Ã  %d,%d\n",listeFormes[i].x,listeFormes[i].y);
     }	
 
-    // si rien n'est reçu
+    // si rien n'est reÃ§u
     if (nombre == 0) {
       SendString("Rien !\n");  
     }

@@ -2,12 +2,12 @@
  * Adaptation du programme Interface 3D pour retourner un nombre de millisecondes
  */
 
-// la fréquence du courant EDF (50 Hz)
-// pour neutraliser l'impact du 50Hz ambiant (lumière néon),
-// on doit faire des échantillonnages au moins 2 fois plus longs
+// la frÃ©quence du courant EDF (50 Hz)
+// pour neutraliser l'impact du 50Hz ambiant (lumiÃ¨re nÃ©on),
+// on doit faire des Ã©chantillonnages au moins 2 fois plus longs
 #define mains 50
 
-// on analyse chaque capteur 40 millisecondes (2 périodes du 50 Hz)
+// on analyse chaque capteur 40 millisecondes (2 pÃ©riodes du 50 Hz)
 #define refresh 2 * 1000000 / mains
 
 /**
@@ -15,19 +15,19 @@
  */
 void setup() {
 
-  // démarrage de la connexion série avec la carte 
-  // à vitesse maximum : 115200 bits par seconde
+  // dÃ©marrage de la connexion sÃ©rie avec la carte 
+  // Ã  vitesse maximum : 115200 bits par seconde
   Serial.begin(115200);
 
-  // mettre toutes les pattes numériques de la carte
-  // à niveau bas en sortie pour éviter les perturbations
+  // mettre toutes les pattes numÃ©riques de la carte
+  // Ã  niveau bas en sortie pour Ã©viter les perturbations
   for(int i = 2; i < 14; i++) {
     pinMode(i, OUTPUT);
     digitalWrite(i, LOW);
   }
 
   // les trois pattes des capteurs sont en sortie
-  // même si ensuite on passera d'un mode à l'autre
+  // mÃªme si ensuite on passera d'un mode Ã  l'autre
   pinMode(8, INPUT);
   pinMode(9, INPUT);
   pinMode(10, INPUT);
@@ -58,50 +58,50 @@ void loop() {
 
 /**
  * Fonction d'acquisition d'une mesure
- * - pin est le numéro de connexion du capteur capacitif sur la carte
- * - mask indique également quelle patte du port B est connectée
+ * - pin est le numÃ©ro de connexion du capteur capacitif sur la carte
+ * - mask indique Ã©galement quelle patte du port B est connectÃ©e
  */
 long time(int pin, byte mask) {
-  // moyenne accumule le nombre de µs entre la mise à zéro et la charge
+  // moyenne accumule le nombre de Âµs entre la mise Ã  zÃ©ro et la charge
   unsigned long moyenne = 0;
-  // mesures indique combien de charges successives ont été mesurées en 40 ms
+  // mesures indique combien de charges successives ont Ã©tÃ© mesurÃ©es en 40 ms
   unsigned long mesures = 0;
   //
   unsigned long start = checkTimer();
 
-  // tant qu'on n'a pas éteint
+  // tant qu'on n'a pas Ã©teint
   while(start < refresh) {
-    // mettre la patte à zéro volts
+    // mettre la patte Ã  zÃ©ro volts
     pinMode(pin, OUTPUT);
     PORTB = 0;
-    // puis se remettre en entrée pour attendre la charge du µC
+    // puis se remettre en entrÃ©e pour attendre la charge du ÂµC
     pinMode(pin, INPUT);
-    // redémarrer par une prise du chrono en cours
+    // redÃ©marrer par une prise du chrono en cours
     start = checkTimer();
-    // attendre que le capteur soit suffisament chargé, 
-    // i.e. la tension atteint la valeur de rupture de 0 à 1
-    // sur l'entrée numérique du microcontrôleur, soit ... volts
+    // attendre que le capteur soit suffisament chargÃ©, 
+    // i.e. la tension atteint la valeur de rupture de 0 Ã  1
+    // sur l'entrÃ©e numÃ©rique du microcontrÃ´leur, soit ... volts
     while((PINB & mask) == 0) {
       // rien, on attend que le capteur se charge
     }
     moyenne += checkTimer() - start;    
     mesures++;
   }
-  // redémarrer le timer pour le suivant
+  // redÃ©marrer le timer pour le suivant
   startTimer();
   // retourne la moyenne de toutes les valeurs
   return moyenne / mesures;
 }
 
 /**************************/
-/* Gestion du chronomètre */
+/* Gestion du chronomÃ¨tre */
 /**************************/
 
 // compte du nombre d'overflows
 extern volatile unsigned long timer0_overflow_count;
 
 /**
- * Démarrer le compteur
+ * DÃ©marrer le compteur
  */
 void startTimer() {
   timer0_overflow_count = 0;

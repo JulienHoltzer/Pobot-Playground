@@ -26,7 +26,7 @@ void draw()
     }
   } 
   
-  // décalage du tableau
+  // dÃ©calage du tableau
   for (int i=0; i<width-1; i++)
     values[i] = values[i+1];
   values[width-1] = val;

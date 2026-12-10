@@ -9,7 +9,7 @@
 #include "vitesses.h"	// tables des vitesses
 
 
-/** Définition des constantes **/
+/** DÃ©finition des constantes **/
 
 #define SLAVE_MOTEURS_ADDR	0xA2
 
@@ -35,7 +35,7 @@
 #define PIN_DIR_GAUCHE		PB0
 #define PIN_DIR_DROITE		PD6
 
-/** Définition des variables **/
+/** DÃ©finition des variables **/
 
 // consignes de vitesses et de sens des deux moteurs
 u16 cv_gauche = 0;
@@ -52,15 +52,15 @@ u08 s_droite = 0;
 /** Signature des fonctions **/
 
 // Interruptions timers
-void interruptGauche(void);	// déclenchement d'un front sur le driver du moteur gauche
-void interruptDroite(void);	// déclenchement d'un front sur le driver du moteur droit
+void interruptGauche(void);	// dÃ©clenchement d'un front sur le driver du moteur gauche
+void interruptDroite(void);	// dÃ©clenchement d'un front sur le driver du moteur droit
 
 /* I2C */
 
-// quand le master veut envoyer une donnée au slave
+// quand le master veut envoyer une donnÃ©e au slave
 void i2cSlaveReceiveService(u08 receiveDataLength, u08* receiveData);
 
-// quand le master veut recevoir une donnée au slave
+// quand le master veut recevoir une donnÃ©e au slave
 u08 i2cSlaveTransmitService(u08 transmitDataLengthMax, u08* transmitData);
 
 /**
@@ -68,11 +68,11 @@ u08 i2cSlaveTransmitService(u08 transmitDataLengthMax, u08* transmitData);
  */
 int main(void)
 {
-	/** Démarrage et initialisations **/
+	/** DÃ©marrage et initialisations **/
 	
 	/* initialisation des flags */
 	
-	/* initalisation des périphériques utilisés */
+	/* initalisation des pÃ©riphÃ©riques utilisÃ©s */
 	
 	timerInit();
 
@@ -113,10 +113,10 @@ int main(void)
 	// pas de pulse
 	cbi(PORT_MOT_GAUCHE,PIN_MOT_GAUCHE);
 	cbi(PORT_MOT_DROITE,PIN_MOT_DROITE);	
-	// enable par défaut
+	// enable par dÃ©faut
 	sbi(PORT_ENA_GAUCHE,PIN_ENA_GAUCHE);
 	sbi(PORT_ENA_DROITE,PIN_ENA_DROITE);
-	// sens par défaut
+	// sens par dÃ©faut
 	sbi(PORT_DIR_GAUCHE,PIN_DIR_GAUCHE);
 	sbi(PORT_DIR_DROITE,PIN_DIR_DROITE);
 	
@@ -168,7 +168,7 @@ int main(void)
  */
 void interruptGauche(void)
 {
-	// fin de l'interrupt (amorcé précédemment)		
+	// fin de l'interrupt (amorcÃ© prÃ©cÃ©demment)		
 	TCNT0 = table_vitesse[v_gauche];
 	
 	// monter la ligne de test oscillo
@@ -178,14 +178,14 @@ void interruptGauche(void)
 	if (cv_gauche != 0 || v_gauche != cv_gauche) 
 	{
 		// on ne fait le pulse que si la vitesse n'est pas nulle pour une consigne nulle
-		// (consigne de vitesse à 0 et consigne atteinte)
+		// (consigne de vitesse Ã  0 et consigne atteinte)
 		
-		// changement d'état sur port PB1 = pulse moteur droite
+		// changement d'Ã©tat sur port PB1 = pulse moteur droite
 		PORTB ^= 0x02; 
 		
 	}		
 	
-	// cas 0 : on est déjà à la consigne (et dans le bon sens bien sûr)
+	// cas 0 : on est dÃ©jÃ  Ã  la consigne (et dans le bon sens bien sÃ»r)
 	if (v_gauche == cv_gauche && s_gauche == cs_gauche)
 	{
 		// descendre la ligne de test oscillo
@@ -193,7 +193,7 @@ void interruptGauche(void)
 		return;
 	}
 	
-	// mettre à jour la vitesse et le sens
+	// mettre Ã  jour la vitesse et le sens
 	
 	// cas 1 : on est dans le bon sens
 	if (s_gauche == cs_gauche) 
@@ -240,7 +240,7 @@ void interruptGauche(void)
 void interruptDroite(void)
 {
 
-	// fin de l'interrupt (amorcé précédemment)		
+	// fin de l'interrupt (amorcÃ© prÃ©cÃ©demment)		
 	TCNT2 = table_vitesse[v_droite];
 	
 	// monter la ligne de test oscillo
@@ -250,7 +250,7 @@ void interruptDroite(void)
 	if (cv_droite != 0 || v_droite != cv_droite) 
 	{
 		// on ne fait le pulse que si la vitesse n'est pas nulle pour une consigne nulle
-		// (consigne de vitesse à 0 et consigne atteinte)
+		// (consigne de vitesse Ã  0 et consigne atteinte)
 		
 		
 		// changement de sens sur port PB2 = pulse moteur droite
@@ -259,7 +259,7 @@ void interruptDroite(void)
 		
 	}		
 	
-	// cas 0 : on est déjà à la consigne (et dans le bon sens bien sûr)
+	// cas 0 : on est dÃ©jÃ  Ã  la consigne (et dans le bon sens bien sÃ»r)
 	if (v_droite == cv_droite && s_droite == cs_droite)
 	{
 		// descendre la ligne de test oscillo
@@ -267,7 +267,7 @@ void interruptDroite(void)
 		return;
 	}
 	
-	// mettre à jour la vitesse et le sens
+	// mettre Ã  jour la vitesse et le sens
 	
 	// cas 1 : on est dans le bon sens
 	if (s_droite == cs_droite) 
