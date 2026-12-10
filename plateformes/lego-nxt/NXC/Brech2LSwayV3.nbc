@@ -1,15 +1,15 @@
 //------------------------------------------------
-// BrechNxtway V5 (correctif sur intÈgrale)
+// BrechNxtway V5 (correctif sur int√©grale)
 // V1: Premier essai
 // V2: Valeur neutre = moyenne de deux valeurs
 // V3: Ajout de sons pour trace de passage dans le code
 // V4: Ecriture d'un fichier de trace des valeurs
-// V5: Correctif sur calcul intÈgrale
+// V5: Correctif sur calcul int√©grale
 // 2LSV1: Deux Light Sensors (trace des valeurs)
 // 2LSV2: Suit ligne
 //------------------------------------------------
 
-// DÈclaratives
+// D√©claratives
 dseg segment
 
 // Sensor values
@@ -52,7 +52,7 @@ temp sdword
 thenTick dword
 nowTick dword
 
-// Pour Ècriture fichier de trace
+// Pour √©criture fichier de trace
 affich byte
 
 foArgs TFileOpen
@@ -61,12 +61,12 @@ fdArgs TFileDelete
 
 writeresult word
 
-loop word 20      // Pour test de fin si dÈpasse 100 plus de x fois de suite
+loop word 20      // Pour test de fin si d√©passe 100 plus de x fois de suite
 
 
 currTick dword
 
-// DonnÈes en  sortie fichier trace
+// Donn√©es en  sortie fichier trace
 
 maligne byte[]
 
@@ -91,13 +91,13 @@ thread main
 	set affich,TRUE                                // Ecriture fichier trace?
 	
 	// Create file
-	mov foArgs.Filename, 'Brechfile.txt'           // Nom du fichier pour crÈation
-  set foArgs.Length, 60000                       // creation avec capacitÈ 60000 bytes
+	mov foArgs.Filename, 'Brechfile.txt'           // Nom du fichier pour cr√©ation
+  set foArgs.Length, 60000                       // creation avec capacit√© 60000 bytes
   syscall FileOpenWrite, foArgs                  // creation fichier trace
   brcmp EQ, lblFileCreated, foArgs.Result, NO_ERR
 
   mov fdArgs.Filename, 'Brechfile.txt'           // Nom du fichier pour delete
-  syscall FileDelete, fdArgs                     // delete file si code retour (fichier dÈj‡ existant)
+  syscall FileDelete, fdArgs                     // delete file si code retour (fichier d√©j√† existant)
   syscall FileOpenWrite, foArgs                  // creation fichier trace
   
 
@@ -160,7 +160,7 @@ Forever:
   
 
   mov errprop,err
-  brtst GT, ErrPos, errprop                        // Ecarts plus faibles quand l'erreur est nÈgative
+  brtst GT, ErrPos, errprop                        // Ecarts plus faibles quand l'erreur est n√©gative
   mul errprop, errprop, 12                         // (sensor plus loin du sol)
   div errprop, errprop, 10                         // Mesure = environ 12/10
 //  jmp Errok
@@ -170,9 +170,9 @@ ErrPos:
 //Errok:
 
 
-  sub errdiff, errprop, errold                     // DiffÈrentielle
+  sub errdiff, errprop, errold                     // Diff√©rentielle
 
-  add errint, errint, errprop                      // IntÈgrale
+  add errint, errint, errprop                      // Int√©grale
   //add errint, errint, errold
 
   numtostr strerrold,errold                        // Transfo en string pour fichier trace de l'ancienne valeur
@@ -183,7 +183,7 @@ ErrPos:
   mul temp, kp, errprop                            // Coeff proportionnel
   add pid, pid, temp                               //  PID = D+P
   
-  mul temp, ki, errint                             // Coeff intÈgrale
+  mul temp, ki, errint                             // Coeff int√©grale
   add pid, pid, temp                               // Pid = P+I+D
 
   div pid, pid, scale                              // Rapport
@@ -201,14 +201,14 @@ under100:
   jmp Min100
 
 overMin100:
-  mov loop,20                                      // RÈinit cpteur de fin
+  mov loop,20                                      // R√©init cpteur de fin
 Min100:
 
  mov thePower, pid                                // motor power = pid
 
  //setout thePorts, UpdateFlags, theUF, Power, thePower  // Commande des moteurs
 
- brcmp EQ, nodisplay,affich ,FALSE                 // Saut Ècriture fichier trace
+ brcmp EQ, nodisplay,affich ,FALSE                 // Saut √©criture fichier trace
  //                                                 Transfo des valeurs en string pour sortie
  numtostr strcurrTick,currTick
  numtostr strNVal,NVal
@@ -219,7 +219,7 @@ Min100:
  numtostr strerrdiff,errdiff
  numtostr strerrint,errint
  numtostr strpid,pid
-//                                                 Ecriture ligne de valeurs sÈparÈes par des virgules (fichier .csv)
+//                                                 Ecriture ligne de valeurs s√©par√©es par des virgules (fichier .csv)
  strcat maligne,strNVal2,',',strNVal,',',stroffset,',',strerrprop,',',strerrold,',',strerrdiff,',',strerrint,',',strerr,',',strpid
  WriteLn (fwArgs.FileHandle, maligne,writeresult)
 
