@@ -24,7 +24,7 @@ void setup()
  */
 void loop()
 {
-  static int v = 0; // l'angle souhait�
+  static int v = 0; // l'angle souhaité
   //
   if ( Serial.available()) {
     // récupérer le caractère suivant disponible sur la liaison série

@@ -21,20 +21,20 @@
  */
 
 /**
- * Ce sketch Arduino est destin� � �tre utilis� avec une t�l�commande sur liaison s�rie
- * qui envoit sur la liaison s�rie 3 octets : 
+ * Ce sketch Arduino est destiné à être utilisé avec une télécommande sur liaison série
+ * qui envoit sur la liaison série 3 octets : 
  * - 0xFF
  * - vitesse gauche (entre -100 et +100)
  * - vitesse droite (entre -100 et +100)
  * 
- * En retour, l'Arduino envoie sur la liaison s�rie les valeurs d'odom�trie
+ * En retour, l'Arduino envoie sur la liaison série les valeurs d'odométrie
  */
 
 #include <Servo.h>
 #include <MsTimer2.h>
 
-// constantes indiquant la position (en degr�s) neutre (roue immobile)
-// � ajuster pour chacune des roues et chacun des robots
+// constantes indiquant la position (en degrés) neutre (roue immobile)
+// à ajuster pour chacune des roues et chacun des robots
 #define NEUTRE_G  74
 #define NEUTRE_D  77
 
@@ -62,40 +62,40 @@ int count_50ms = 0;
 
 void setup()
 {
-  // communication s�rie
+  // communication série
   Serial.begin(115200);
   Serial.println("> Connection to Pobot Easy granted.");
   // connecter les servomoteurs
   servG.attach(10);
   servD.attach(9);
-  // arr�ter le robot
+  // arrêter le robot
   servG.write(NEUTRE_G);
   servD.write(NEUTRE_D);
   // initialiser les vitesses
   vg = 0;
   vd = 0;
-  // d�clarer les interruptions externes
+  // déclarer les interruptions externes
   attachInterrupt(0,gauche,CHANGE);
   attachInterrupt(1,droite,CHANGE);  
-  // g�rer une interruption r�guli�re
+  // gérer une interruption régulière
   MsTimer2::set(50, feedback); // 50ms period
   MsTimer2::start();
 }
 
 void loop()
 {
-  // mise � jour des vitesses
+  // mise à jour des vitesses
   if (Serial.available() >= 3)
   {    
     if (Serial.read() != 0xFF) 
     {
-      Serial.println("Erreur de r�ception !!");
+      Serial.println("Erreur de réception !!");
       Serial.flush();
       return;      
     }
     vg = Serial.read();
     vd = Serial.read();
-    // r�tablir les valeurs sign�es
+    // rétablir les valeurs signées
     if (vg >= 128) {
       vg = vg-255;      
     }   
@@ -114,7 +114,7 @@ void loop()
 
 /** Gestion de la communication en retour  **/
 
-// Envoyer une trame d'informations sur la liaison s�rie
+// Envoyer une trame d'informations sur la liaison série
 void feedback()
 {
   count_50ms++;
@@ -127,7 +127,7 @@ void feedback()
   Serial.println();
 
   /*
-  // odom�trie
+  // odométrie
    angle += countD-countG;
    
    // 
@@ -153,9 +153,9 @@ void feedback()
 
 }
 
-/** Gestion de l'odom�trie **/
+/** Gestion de l'odométrie **/
 
-// Interruption de l'odom�tre gauche
+// Interruption de l'odomètre gauche
 void gauche()
 {
   // Gestion du sens de rotation
@@ -167,7 +167,7 @@ void gauche()
   } 
 }
 
-// Interruption de l'odom�tre droit
+// Interruption de l'odomètre droit
 void droite()
 {
   // Gestion du sens de rotation

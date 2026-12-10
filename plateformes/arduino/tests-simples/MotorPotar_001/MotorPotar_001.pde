@@ -1,9 +1,9 @@
-#define PILOT_A 11     // entr�e A du pont en H
-#define PILOT_B 12     // entr�e B du pont en H
-#define PILOT_PWM 6   // entr�e "Enable" du pont en H
-#define PILOT_REF 0   // entr�e analogique reli�e au commun de la piste du potentiom�tre
+#define PILOT_A 11     // entrée A du pont en H
+#define PILOT_B 12     // entrée B du pont en H
+#define PILOT_PWM 6   // entrée "Enable" du pont en H
+#define PILOT_REF 0   // entrée analogique reliée au commun de la piste du potentiomètre
 
-#define ECRART_V_DIV2 150 // rapport PWM min pour d�placement moteur potentiom�tre
+#define ECRART_V_DIV2 150 // rapport PWM min pour déplacement moteur potentiomètre
 
 int cmdValeur;
 int cmdChar;

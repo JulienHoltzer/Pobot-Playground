@@ -3,7 +3,7 @@
 
 #include "Sequences.h"
 
-// � partir de combien de millisecondes on passe en mode automatique (5000 = 5 secondes)
+// à partir de combien de millisecondes on passe en mode automatique (5000 = 5 secondes)
 #define DELAY_SWITCHMODE  5000
 
 #define FORWARD  0
@@ -18,23 +18,23 @@ Servo Servos[4]; // 4 servos
 
 /////// commun 
 
-int consigne[4]; // 4 consignes mises � jour selon la commande
+int consigne[4]; // 4 consignes mises à jour selon la commande
 int position[4]; // 4 vrai position du servo
 
 /////// le mode automatique
 
-long millisLastReceived = millis(); // derni�re r�ception d'un caract�re
+long millisLastReceived = millis(); // dernière réception d'un caractère
 
 long millisLastChanged = millis();
 
-int curIndex = 0; // l'indice de la commande en cours dans la s�quence en cours 
-int curMode = FORWARD; // la s�quence en cours
-int reqMode = FORWARD; // la s�quence demand�e
+int curIndex = 0; // l'indice de la commande en cours dans la séquence en cours 
+int curMode = FORWARD; // la séquence en cours
+int reqMode = FORWARD; // la séquence demandée
 
 
-/////// le mode contr�l� 
+/////// le mode contrôlé 
 
-char cmd[4]; // 4 octets de commande re�ue au fur et � mesure
+char cmd[4]; // 4 octets de commande reçue au fur et à mesure
 int indice = 0;
 
 /**
@@ -42,7 +42,7 @@ int indice = 0;
  */
 void setup()
 {
-  // la liaison s�rie
+  // la liaison série
   Serial.begin(9600);
 
   // les servomoteurs
@@ -61,7 +61,7 @@ void loop()
 {
   if (Serial.available()) 
   {    
-    // se souvenir de la r�ception
+    // se souvenir de la réception
     millisLastReceived = millis();
 
     char rec = Serial.read();
@@ -86,12 +86,12 @@ void loop()
     }
   }
 
-  // test si on est en mode automatique ou contr�l�
+  // test si on est en mode automatique ou contrôlé
   if ( (millis() - millisLastReceived) > DELAY_SWITCHMODE)
   {
     // mode automatique
 
-    // test si on est en train de parcourir la s�quence
+    // test si on est en train de parcourir la séquence
     if (curMode == reqMode || curIndex != 0)
     {
       if ((millis() - millisLastChanged) > 1000) 
@@ -113,20 +113,20 @@ void loop()
       }    
     } 
 
-    // atteindre le mode souhait�
+    // atteindre le mode souhaité
 
     if (curMode != reqMode) 
     {
-      // les s�quences en cours et souhait�e sont diff�rentes
-      // mais peut �tre qu'on a atteint le d�but de la s�quence, moment propice pour changer
+      // les séquences en cours et souhaitée sont différentes
+      // mais peut être qu'on a atteint le début de la séquence, moment propice pour changer
       if (curIndex == 0)
       {
-        curMode = reqMode; // changement de s�quence        
+        curMode = reqMode; // changement de séquence        
       }
     }
 
     // changer de mode
-    if (curIndex == 0)       // on ne teste que lorsque l'index est � 0 (robot � plat)
+    if (curIndex == 0)       // on ne teste que lorsque l'index est à 0 (robot à plat)
     {
       /*
       int val = analogRead(0) + analogRead(1);
@@ -150,7 +150,7 @@ void loop()
 
   }
 
-  // mise � jour de la position
+  // mise à jour de la position
   updatePosition();
 
   // envoi des capteurs
@@ -187,7 +187,7 @@ void updatePosition()
 }
 
 /**
- * Prends en compte la nouvelle commande re�ue 
+ * Prends en compte la nouvelle commande reçue 
  * et traduis en consignes de servomoteur
  */
 void changeConsigne()
