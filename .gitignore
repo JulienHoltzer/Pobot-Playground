@@ -1,0 +1,22 @@
+# Artefacts de compilation Arduino / Processing (IDE < 1.0)
+applet/
+application.*/
+build/
+
+# Artefacts AVR (avr-gcc / WinAVR / AVR Studio)
+*.o
+*.elf
+*.map
+*.lst
+*.lss
+*.sym
+*.eep
+*.d
+default/
+dep/
+
+# Fichiers systeme et sauvegardes d'editeurs
+Thumbs.db
+.DS_Store
+*.bak
+*~
