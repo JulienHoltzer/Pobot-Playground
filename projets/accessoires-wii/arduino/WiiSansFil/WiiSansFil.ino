@@ -18,7 +18,7 @@ void setup()
 
   // il faut redéfinir la vitesse I2C  à 400 kHz au lieu des 100 kHz habituels
   // pour cela on accède directement au registre TWBR du micro-contrôleur ATmega328
-  TWBR = ((CPU_FREQ / 400000L) - 16) / 2;
+  TWBR = ((F_CPU / 400000L) - 16) / 2;  // CPU_FREQ (Wire avant 1.0) devient F_CPU
 
   // il faut désactiver le cryptage en initialisant le nunchuck différemment
   // qu'on le fait avec un nunchuck Nintendo

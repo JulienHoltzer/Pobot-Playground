@@ -2,16 +2,15 @@
 #include "font_6x8.h"
 #include "font_big.h"
 
-extern "C" 
-{
 #include <avr/pgmspace.h>
 #include <avr/io.h>
 #if ARDUINO >= 100
-#include "Arduino.h"
+#include "Arduino.h"  // hors de extern "C" : Arduino.h contient du C++
 #else
+extern "C" {
 #include "WConstants.h"
-#endif
 }
+#endif
 
 
 LCD4884::LCD4884()
