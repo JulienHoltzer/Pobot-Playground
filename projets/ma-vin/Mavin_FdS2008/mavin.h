@@ -33,7 +33,7 @@ all rights reservered. hitec robotics/multiplex modellsport GmbH & Co. KG 2007
 #define PRG_RDB	 	  pgm_read_byte
 
 
-//Å¸ÀÔÁ¤ÀÇ
+//타입정의
 typedef unsigned char  u08;
 typedef          char  s08;
 typedef unsigned short u16;
@@ -136,7 +136,7 @@ static unsigned char text1,text2;
 #define ILLUMINANCE_LV4	150
 
 
-//¸¶ÀÌÅ©
+//마이크
 #define MIC_LEVEL_0   200
 #define MIC_LEVEL_1   210
 #define MIC_LEVEL_2   220
@@ -169,7 +169,7 @@ u08 fMicSample;
 u08 fSpeakerOut;
 u08 fcdsSample;
 
-//Æ÷Åä¼¾¼­
+//포토센서
 //////////////////////////////////////////////////////////
 #define SENS_FR		0
 #define SENS_FC		1
@@ -190,7 +190,7 @@ u08 PhotoSensor;
 u08 ForwardPhotoSensor;
 u08 DownwardPhotoSensor;
 
-//Àü¹æ¼¾¼­
+//전방센서
 #define PHOTO_ALL_OFF				0	//
 #define PHOTO_RIGHT                 1	//
 #define PHOTO_CENTER                2	//
@@ -202,26 +202,26 @@ u08 DownwardPhotoSensor;
 
 ////////////////////////////////////////////////////////////////////////////
 //FND Display
-//1¹ø
+//1번
 #define HC595_DATA_1	0
 #define HC595_CLK_1		1
 #define HC595_LATCH_1	2
 
-//2¹ø
+//2번
 #define HC595_DATA_2	0
 #define HC595_CLK_2		1
 #define HC595_LATCH_2	2
-//3¹ø
+//3번
 #define HC595_DATA_3	4
 #define HC595_CLK_3		5
 #define HC595_LATCH_3	6
 
-//4¹ø
+//4번
 #define HC595_DATA_4	0
 #define HC595_CLK_4		1
 #define HC595_LATCH_4	2
 
-//5¹ø
+//5번
 #define HC595_DATA_5	7
 #define HC595_CLK_5		3
 #define HC595_LATCH_5	4
@@ -311,19 +311,19 @@ u08 InfSenValue, IDmemory, TempExCustom, RobotComState, RCommCnt, PinniCmd;
 
 ////////////////////////////////////////////////////////
 
-//½ºÇÇÄ¿ Á¤ÀÇºÎ
+//스피커 정의부
 #define ON		1
 #define OFF		0
 
-//½ºÇÇÄ¿ ¸ðµâ...1¹ø
+//스피커 모듈...1번
 //////////////////////////////////////////////////////////////////
 //PORTD
 #define L4816S_D	1		//LM4861 chip select
 #define L4816S_D_2	5		//LM4861 chip select
 //PORTB
 #define DacSYNC		0		//SYNC
-#define DacSCLK		1		//SCK »ç¿ë
-#define DacDIN		2		//MOSI »ç¿ë
+#define DacSCLK		1		//SCK 사용
+#define DacDIN		2		//MOSI 사용
 
 //
 #define SOUND_CLOSE()		sbi(PORTD,L4816S_D)
@@ -345,7 +345,7 @@ u08 InfSenValue, IDmemory, TempExCustom, RobotComState, RCommCnt, PinniCmd;
 
 #define NOP()	asm volatile("nop"::)
 
-#define M_DAC_H		125				// ¸á·Îµð À½·®Á¶Àý...
+#define M_DAC_H		125				// 멜로디 음량조절...
 #define M_DAC_L		105
 #define M_DAC_M		115
 
@@ -376,7 +376,7 @@ u08 InfSenValue, IDmemory, TempExCustom, RobotComState, RCommCnt, PinniCmd;
 #define REPLAYNUMBERCODE	0x20
 
 
-u08 m_nPos_Speaker;	//½ºÇÇÄ¿ À§Ä¡ÀÇ »óÅÂ
+u08 m_nPos_Speaker;	//스피커 위치의 상태
 
 volatile u08 MelodyRegister;
 u08 Kong_ovf_count, KongCount, OvfCount, SubTimeValue;
@@ -388,139 +388,139 @@ volatile u08 MelImpect = 0;
 
 
 //Timer Overflow Count
-const prog_char Melody_Tof_count[34] =
-  //¼Ö  ¼Ö#  ¶ó  ¶ó# ½Ã  µµ µµ#  ·¹  ·¹#   ¹Ì,ÆÄ
+const char Melody_Tof_count[34] PROGMEM =
+  //솔  솔#  라  라# 시  도 도#  레  레#   미,파
   { 20, 19, 19, 17, 17, 16, 15, 14, 14, 13, 12,
-    //  ÆÄ#, ¼Ö ¼Ö#  ¶ó  ¶ó# ½Ã  µµ  µµ#  ·¹
+    //  파#, 솔 솔#  라  라# 시  도  도#  레
     11, 11, 10, 10,  9,  9,  9,  8,  8,
-    //  ·¹#  ¹Ì  ÆÄ  ÆÄ#  ¼Ö  ¼Ö# ¶ó  ¶ó#  ½Ã  µµ
+    //  레#  미  파  파#  솔  솔# 라  라#  시  도
     7,   7,  6,  6,  6,  6,  5,  5,  5,  5, 0x80, 0x40,0xc0,0x20,};
 
-const prog_char Melody_Sub_Time[34] =
+const char Melody_Sub_Time[34] PROGMEM =
 
-  //¼Ö  ¼Ö#  ¶ó  ¶ó# ½Ã  µµ µµ#  ·¹  ·¹#  ¹Ì
+  //솔  솔#  라  라# 시  도 도#  레  레#  미
   {0, 48, 192, 14, 202, 46, 232, 76, 178, 202,
-   //ÆÄ  ÆÄ#  ¼Ö  ¼Ö#  ¶ó   ¶ó#  ½Ã  µµ   µµ#  ·¹
+   //파  파#  솔  솔#  라   라#  시  도   도#  레
    34, 0, 114, 8, 152, 32, 158, 230, 136, 216,
-   //·¹#  ¹Ì  ÆÄ   ÆÄ#  ¼Ö  ¼Ö#   ¶ó  ¶ó#  ½Ã  µµ
+   //레#  미  파   파#  솔  솔#   라  라#  시  도
    90, 184, 0, 20, 104, 224,    0,  20, 104, 224, 0, 0, 0, 0};
 
-const prog_char Melody_Kongnamul[10] =
+const char Melody_Kongnamul[10] PROGMEM =
   {   5, 		10,	 20,	 41,	 63,	 83,	 125, 		8,		 16,	 32,	};
-// 32ºÐ   16ºÐ   8ºÐ    4ºÐ     Á¡4ºÐ    2ºÐ      Á¡2ºÐ	  *Á¡32ºÐ    *Á¡16ºÐ    *Á¡8ºÐ
+// 32분   16분   8분    4분     점4분    2분      점2분	  *점32분    *점16분    *점8분
 //==---------------------------------------------------------------------------------------------------
 
 u08 m_bMelodyEnd;
 
-//tone À½Á¤
-const prog_char T1SOL       [2] = {0,30};    //¼Ö    0
-const prog_char T1SOLS		[2] = {1 ,30};   //¼Ö#    1
-const prog_char T1RA        [2] = {2 ,30};   //¶ó     2
-const prog_char T1RAS		[2] = {3 ,30};   //¶ó#    3
-const prog_char T1SI        [2] = {4 ,30};   //½Ã     4
-const prog_char T2DO        [2] = {5 ,30};   //µµ     5
-const prog_char T2DOS		[2] = {6 ,30};   //µµ#    6
-const prog_char T2RE        [2] = {7 ,30};   //·¹     7
-const prog_char T2RES		[2] = {8 ,30};   //·¹#    8
-const prog_char T2MI        [2] = {9 ,30};   //¹Ì     9
-const prog_char T2PA        [2] = {10,30};   //ÆÄ     10
-const prog_char T2PAS		[2] = {11,30};   //ÆÄ#    11
-const prog_char T2SOL       [2] = {12,30};   //¼Ö     12
-const prog_char T2SOLS		[2] = {13,30};   //¼Ö#    13
-const prog_char T2RA        [2] = {14,30};   //¶ó     14
-const prog_char T2RAS		[2] = {15,30};   //¶ó#    15
-const prog_char T2SI        [2] = {16,30};   //½Ã     16
-const prog_char T3DO        [2] = {17,30};   //µµ     17
-const prog_char T3DOS		[2] = {18,30};   //µµ#    18
-const prog_char T3RE        [2] = {19,30};   //·¹     19
-const prog_char T3RES		[2] = {20,30};   //·¹#    20
-const prog_char T3MI        [2] = {21,30};   //¹Ì     21
-const prog_char T3PA        [2] = {22,30};   //ÆÄ     22
-const prog_char T3PAS		[2] = {23,30};   //ÆÄ#    23
-const prog_char T3SOL       [2] = {24,30};   //¼Ö     24
-const prog_char T3SOLS		[2] = {25,30};   //¼Ö#    25
-const prog_char T3RA        [2] = {26,30};   //¶ó     26
-const prog_char T3RAS		[2] = {27,30};   //¶ó#    27
-const prog_char T3SI        [2] = {28,30};   //½Ã     28
-const prog_char T4DO        [2] = {29,30};   //µµ     29
+//tone 음정
+const char T1SOL       [2] PROGMEM = {0,30};    //솔    0
+const char T1SOLS		[2] PROGMEM = {1 ,30};   //솔#    1
+const char T1RA        [2] PROGMEM = {2 ,30};   //라     2
+const char T1RAS		[2] PROGMEM = {3 ,30};   //라#    3
+const char T1SI        [2] PROGMEM = {4 ,30};   //시     4
+const char T2DO        [2] PROGMEM = {5 ,30};   //도     5
+const char T2DOS		[2] PROGMEM = {6 ,30};   //도#    6
+const char T2RE        [2] PROGMEM = {7 ,30};   //레     7
+const char T2RES		[2] PROGMEM = {8 ,30};   //레#    8
+const char T2MI        [2] PROGMEM = {9 ,30};   //미     9
+const char T2PA        [2] PROGMEM = {10,30};   //파     10
+const char T2PAS		[2] PROGMEM = {11,30};   //파#    11
+const char T2SOL       [2] PROGMEM = {12,30};   //솔     12
+const char T2SOLS		[2] PROGMEM = {13,30};   //솔#    13
+const char T2RA        [2] PROGMEM = {14,30};   //라     14
+const char T2RAS		[2] PROGMEM = {15,30};   //라#    15
+const char T2SI        [2] PROGMEM = {16,30};   //시     16
+const char T3DO        [2] PROGMEM = {17,30};   //도     17
+const char T3DOS		[2] PROGMEM = {18,30};   //도#    18
+const char T3RE        [2] PROGMEM = {19,30};   //레     19
+const char T3RES		[2] PROGMEM = {20,30};   //레#    20
+const char T3MI        [2] PROGMEM = {21,30};   //미     21
+const char T3PA        [2] PROGMEM = {22,30};   //파     22
+const char T3PAS		[2] PROGMEM = {23,30};   //파#    23
+const char T3SOL       [2] PROGMEM = {24,30};   //솔     24
+const char T3SOLS		[2] PROGMEM = {25,30};   //솔#    25
+const char T3RA        [2] PROGMEM = {26,30};   //라     26
+const char T3RAS		[2] PROGMEM = {27,30};   //라#    27
+const char T3SI        [2] PROGMEM = {28,30};   //시     28
+const char T4DO        [2] PROGMEM = {29,30};   //도     29
 
-const prog_char CRES [2] = {32,30};    //½°Ç¥
+const char CRES [2] PROGMEM = {32,30};    //쉼표
 
-//Rhythm ¸®µë
-const prog_char RHYTHM_32    [1] = { 0 };   //32ºÐ
-const prog_char RHYTHM_16    [1] = { 1 };   //16ºÐ
-const prog_char RHYTHM_8_2   [1] = { 2 };   //8ºÐ
-const prog_char RHYTHM_4_2   [1] = { 3 };   //4ºÐ
-const prog_char RHYTHM_DOT_4 [1] = { 4 };   //Á¡4ºÐ
-const prog_char RHYTHM_2_2   [1] = { 5 };   //2ºÐ
-const prog_char RHYTHM_DOT_2 [1] = { 6 };   //Á¡2ºÐ
-const prog_char RHYTHM_DOT_32[1] = { 7 };   //*Á¡32ºÐ
-const prog_char RHYTHM_DOT_16[1] = { 8 };   //*Á¡16ºÐ
-const prog_char RHYTHM_DOT_8 [1] = { 9 };   //*Á¡8ºÐ
+//Rhythm 리듬
+const char RHYTHM_32    [1] PROGMEM = { 0 };   //32분
+const char RHYTHM_16    [1] PROGMEM = { 1 };   //16분
+const char RHYTHM_8_2   [1] PROGMEM = { 2 };   //8분
+const char RHYTHM_4_2   [1] PROGMEM = { 3 };   //4분
+const char RHYTHM_DOT_4 [1] PROGMEM = { 4 };   //점4분
+const char RHYTHM_2_2   [1] PROGMEM = { 5 };   //2분
+const char RHYTHM_DOT_2 [1] PROGMEM = { 6 };   //점2분
+const char RHYTHM_DOT_32[1] PROGMEM = { 7 };   //*점32분
+const char RHYTHM_DOT_16[1] PROGMEM = { 8 };   //*점16분
+const char RHYTHM_DOT_8 [1] PROGMEM = { 9 };   //*점8분
 
 
                                               //Melody data ---------------------------------------------------------------------
                                               //Melody1
-const prog_char MELODY_1[14]	={9, 12, 9, 30, 14, 10, };
-const prog_char RHYTHM_EX_1[13]	={2|0x10, 2|0x10, 2|0x10, 2|0x10, 2|0x10, };
+const char MELODY_1[14] PROGMEM	={9, 12, 9, 30, 14, 10, };
+const char RHYTHM_EX_1[13] PROGMEM	={2|0x10, 2|0x10, 2|0x10, 2|0x10, 2|0x10, };
 
 //Melody2
-const prog_char MELODY_2[15]	={9, 12, 9, 14, 30,10, 7, 0, 2, 4, 5, 7, 4, 5, 30};
-const prog_char RHYTHM_EX_2[14]	={2, 2, 2, 2, 2, 2, 1,
+const char MELODY_2[15] PROGMEM	={9, 12, 9, 14, 30,10, 7, 0, 2, 4, 5, 7, 4, 5, 30};
+const char RHYTHM_EX_2[14] PROGMEM	={2, 2, 2, 2, 2, 2, 1,
 								  1, 1, 1, 1, 1, 3};
 //Melody3
-const prog_char MELODY_3[4] 	={ 2, 3, 2, 30};
-const prog_char RHYTHM_EX_3[3] 	={ 1|0x10, 1|0x30, 1|0x10, };
+const char MELODY_3[4] PROGMEM 	={ 2, 3, 2, 30};
+const char RHYTHM_EX_3[3] PROGMEM 	={ 1|0x10, 1|0x30, 1|0x10, };
 
 //Melody4
-const prog_char MELODY_4[26]	={	 0,  2,  4,  5,  7,  8,  9,  4,  7,  2,
+const char MELODY_4[26] PROGMEM	={	 0,  2,  4,  5,  7,  8,  9,  4,  7,  2,
 									 5, 32,  4,  3,  4,	32, 10,  6,  9,  4,
 									 7, 32,  5,  4,  5, 30 };
-const prog_char RHYTHM_EX_4[25]	={	 7,  7,  7,  7,  7,  7,  9,  7,  9,  7,
+const char RHYTHM_EX_4[25] PROGMEM	={	 7,  7,  7,  7,  7,  7,  9,  7,  9,  7,
 									 9,  7,  8,  8,  8,  1,  9,  7,  9,  7,
-									 9,  7,  8,  8,  8 };	//Å° ÀÔ·ÂÇÒ ¶§ ³ª´Â ¼Ò¸®
+									 9,  7,  8,  8,  8 };	//키 입력할 때 나는 소리
 //Melody5
-const prog_char MELODY_5[4] 	={ 2, 3, 2, 30};
-const prog_char RHYTHM_EX_5[3] 	={ 1|0x10, 1|0x30, 1|0x10, };
+const char MELODY_5[4] PROGMEM 	={ 2, 3, 2, 30};
+const char RHYTHM_EX_5[3] PROGMEM 	={ 1|0x10, 1|0x30, 1|0x10, };
 
 //Melody6
-const prog_char MELODY_6[5] 	={ 2, 7, 2, 32, 30};
-const prog_char RHYTHM_EX_6[4] 	={ 2, 2, 1, 4};
+const char MELODY_6[5] PROGMEM 	={ 2, 7, 2, 32, 30};
+const char RHYTHM_EX_6[4] PROGMEM 	={ 2, 2, 1, 4};
 
 //Melody7
-const prog_char MELODY_7[4] ={	29, 24, 29, 30};
-const prog_char RHYTHM_EX_7[3] ={	 8,  8,  8 };
+const char MELODY_7[4] PROGMEM ={	29, 24, 29, 30};
+const char RHYTHM_EX_7[3] PROGMEM ={	 8,  8,  8 };
 
 //Melody8
-const prog_char MELODY_8[5] ={ 11, 3, 11, 32, 30};
-const prog_char RHYTHM_EX_8[4] ={ 2, 1, 2, 8};
+const char MELODY_8[5] PROGMEM ={ 11, 3, 11, 32, 30};
+const char RHYTHM_EX_8[4] PROGMEM ={ 2, 1, 2, 8};
 
 //Melody9
-const prog_char MELODY_9[3]    ={7, 20, 30};
-const prog_char RHYTHM_EX_9[2]    ={1, 0};
+const char MELODY_9[3] PROGMEM    ={7, 20, 30};
+const char RHYTHM_EX_9[2] PROGMEM    ={1, 0};
 
 //Melody10
-const prog_char MELODY_10[5] ={	29, 24, 29, 32,30};
-const prog_char RHYTHM_EX_10[4] ={	 8,  8,  8, 5 };
+const char MELODY_10[5] PROGMEM ={	29, 24, 29, 32,30};
+const char RHYTHM_EX_10[4] PROGMEM ={	 8,  8,  8, 5 };
 //-------- ---------------------------------------------------------------------
 
 volatile u16 delay_count;
 volatile u16 delayms_count;
 volatile u16 delay32us;		 	// 07.03.29
-//2006-09-20 3:07¿ÀÈÄ
+//2006-09-20 3:07오후
 volatile u08 EepMelAddr;
 volatile u08 Eep_Kon[33];
 volatile u08 Eep_Mel[33];
 ///
-// remocon value À¯Áö Å×½ºÆ®
+// remocon value 유지 테스트
 volatile u08 RemoconValuedelayCnt = 0;
 
 
-//LCD·Î µð½ºÇÃ·¹ÀÌÇÒ ¹®ÀÚ
-//unsigned char degree[]= {0x02,0x05,0x02,0x00,0x00,0x00,0x00,0x00};  //µµ
+//LCD로 디스플레이할 문자
+//unsigned char degree[]= {0x02,0x05,0x02,0x00,0x00,0x00,0x00,0x00};  //도
 
 
-//FND Å×½ºÆ®
+//FND 테스트
 ////////////////////////////////////////////////////////////
 char number[16]={0xde,0x18,0xcd,0x5d,0x1b,0x57,0xd7,0x1e,0xdf,0x5f,0x9f,0xd3,0xc1,0xd9,0xcf,0x87};
 
@@ -534,12 +534,12 @@ void LEDModuleCtrl(u08 index,u08 position);
 ////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////
 //
-//	ÇÔ¼ö ¼±¾ðºÎ
+//	함수 선언부
 //
 ////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////
-//	2007.03.13 Ãß°¡ ¼Ò½º (Function Define)
+//	2007.03.13 추가 소스 (Function Define)
 ////////////////////////////////////////////////////////////
 
 // Remocon
@@ -582,7 +582,7 @@ void Initialize(void);
 
 u08 GetADC(void);
 
-///¸á·Îµð ºÎºÐ
+///멜로디 부분
 void MelFunc(void);
 void MelodyGnrate(u08 select_melody);
 void EepMelGnrate(void);
@@ -594,7 +594,7 @@ void Composition(u08 pos,u08 *pTone,u08 *pRhythm);
 
 void FndDisplay(u08 pos,u08 val);
 
-//¸®¸ðÄÜ ºÎºÐ
+//리모콘 부분
 void IrExCmdAct(u08 irExdata);
 void IrRxTranslation(void);
 void IrRecv(void);
@@ -616,25 +616,25 @@ void DcMotor_temp(u08 direction, u08 sel_motor, u08 pwm_value);//
 /////- Function -///////////////////////////////////////////
 ////////////////////////////////////////////////////////////
 
-SIGNAL(SIG_ADC)
+ISR(ADC_vect)
 {
   ADCData[0] = inp(ADCL);
   ADCData[1] = inp(ADCH);
-  ADCComplete = 1;	//ADC ¿Ï·á ÇÃ·¡±×
+  ADCComplete = 1;	//ADC 완료 플래그
 }
 
 /******************************************************************************
- Å¸ÀÌ¸Ó ÀÎÅÍ·´Æ®´Â 0.125us ¸¶´Ù ¹ß»ýÇÑ´Ù.
+ 타이머 인터럽트는 0.125us 마다 발생한다.
 ******************************************************************************/
-SIGNAL(SIG_OVERFLOW0)
-{						//32uS ¸¶´Ù ÁøÀÔ
+ISR(TIMER0_OVF_vect)
+{						//32uS 마다 진입
 
   static u08 mux2 = 0;
   //   	static u08 cntTick = 4;
   //   	static u08 cntMotor = 0;
   static u08 Pwmloopcnt = 0;  //
 
-  if(mux2){      //64uS ¸¶´Ù ÁøÀÔ
+  if(mux2){      //64uS 마다 진입
     mux2 = 0;
     IrComm();
     MelFunc();
@@ -647,10 +647,10 @@ SIGNAL(SIG_OVERFLOW0)
     }
 
   }else{
-    mux2 = 1;					///// ControlPortc == 1 Æ÷Åä¼¾¼­.
-      if(ControlPortc == 1)  PhotoSensorUpdate();     ///// 2007.03.13 Ãß°¡. (ºÒµµÀú or Æ÷Åä¼¾¼­)
+    mux2 = 1;					///// ControlPortc == 1 포토센서.
+      if(ControlPortc == 1)  PhotoSensorUpdate();     ///// 2007.03.13 추가. (불도저 or 포토센서)
 
-		if(Pwmloopcnt == 0){	// PWM ·çÆ¾
+		if(Pwmloopcnt == 0){	// PWM 루틴
           Pwmloopcnt = 2;
           isr_pwm();
 		}
@@ -699,7 +699,7 @@ void ClkTickFunc(void)
 
 //---------------------------------------------------------
 ////////////////////////////////////////////////////////////
-//	2007.03.13 Ãß°¡ ¼Ò½º (Function)
+//	2007.03.13 추가 소스 (Function)
 ////////////////////////////////////////////////////////////
 
 // Remocon
@@ -723,7 +723,7 @@ void REPosition(u08 repos)
 
 
 ///////////////////////////////////////////////////////
-//¸á·Îµð °ü·ÃÇÔ¼ö
+//멜로디 관련함수
 
 void SetSpeaker(u08 pos,u08 *pMel,u08 *pKong)
 {
@@ -744,7 +744,7 @@ void SetSpeaker(u08 pos,u08 *pMel,u08 *pKong)
   PLAYMELODY();
   MelodyRegister &= ~EEPPLAYFLAG;
 
-  //¸ÞÀÎ ·çÆ¾¿¡¼­ °è¼ÓÇØ¼­ µ¹µµ·Ï
+  //메인 루틴에서 계속해서 돌도록
   while(MelodyRegister & MelodyOnOffFLAG);
 }
 
@@ -779,7 +779,7 @@ void MelFunc(void){
       if(MelodyRegister & InvertFLAG){
 
         if(!(MelodyRegister & BREAKTIME)){
-          if(MelodyRegister& SpFLAG){		// ½ºÇÇÄ¿ Æ÷Æ® ÀÎ¹öÆ®
+          if(MelodyRegister& SpFLAG){		// 스피커 포트 인버트
             DAC_OUTDATA(m_nPos_Speaker,l_mel_low);
             MelodyRegister &= ~SpFLAG;
           } else {
@@ -788,7 +788,7 @@ void MelFunc(void){
           }
         }
 
-        if(KongCount==0){ 	//´ÙÀ½ ¸á·Îµð È£Ãâ
+        if(KongCount==0){ 	//다음 멜로디 호출
           MelodyRegister &= ~BREAKTIME;
 
           if(!(EepMelAddr>60)){
@@ -810,7 +810,7 @@ void MelFunc(void){
 
             DAC_OUTDATA(m_nPos_Speaker,M_DAC_M);
 
-            m_bMelodyEnd = 1;   //¸á·Îµð ³¡³µ´Ù.
+            m_bMelodyEnd = 1;   //멜로디 끝났다.
 
           }else if(OvfCount== REPLAYCODE){
             //EepMelGnrate();
@@ -836,7 +836,7 @@ void MelFunc(void){
 
             }
           } else if(OvfCount == 0xc0)	MelodyRegister |= BREAKTIME;
-        } else {			// ÀÌÀü À½(ÁÖÆÄ¼ö) »ý¼º
+        } else {			// 이전 음(주파수) 생성
           OvfCount 	= pgm_read_byte(&Melody_Tof_count[*pM_]);
         }
         MelodyRegister &= ~ InvertFLAG;
@@ -846,7 +846,7 @@ void MelFunc(void){
     else {
       if(MelodyRegister & InvertFLAG){
         if(!(MelodyRegister & BREAKTIME)){
-          if(MelodyRegister& SpFLAG){		// ½ºÇÇÄ¿ Æ÷Æ® ÀÎ¹öÆ®
+          if(MelodyRegister& SpFLAG){		// 스피커 포트 인버트
             DAC_OUTDATA(m_nPos_Speaker,l_mel_low);
             MelodyRegister &= ~SpFLAG;
           } else {
@@ -854,7 +854,7 @@ void MelFunc(void){
             MelodyRegister |=SpFLAG;
           }
         }
-        if(KongCount==0){ 	//´ÙÀ½ ¸á·Îµð È£Ãâ
+        if(KongCount==0){ 	//다음 멜로디 호출
           pM_++;	pK_++;	MelodyRegister &= ~BREAKTIME;
 
           OvfCount 	= pgm_read_byte(&Melody_Tof_count[pgm_read_byte(pM_)]);
@@ -875,7 +875,7 @@ void MelFunc(void){
             KongCount 	= pgm_read_byte(&Melody_Kongnamul[(0x0f&(pgm_read_byte(pK_)))]);
           } else if(OvfCount == 0xc0)	MelodyRegister |= BREAKTIME;
 
-        } else {			// ÀÌÀü À½(ÁÖÆÄ¼ö) »ý¼º
+        } else {			// 이전 음(주파수) 생성
           OvfCount 	= pgm_read_byte(&Melody_Tof_count[pgm_read_byte(pM_)]);
         }
         MelodyRegister &= ~ InvertFLAG;
@@ -883,7 +883,7 @@ void MelFunc(void){
     }
 
 
-    if((--OvfCount)==1){ 				//overflow È½¼ö°¡ ¸ÂÀ¸¸é ½Ã°£ Á¶Á¤
+    if((--OvfCount)==1){ 				//overflow 횟수가 맞으면 시간 조정
       MelodyRegister |= InvertFLAG;
       outp(SubTimeValue,TCNT0);
     }
@@ -918,7 +918,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
       }
       DigTemp = (u08)(DacDigData << 4 );
     }
-  }else if(pos == 2){		//2¹øÀ§Ä¡¿¡ ÀÖÀ»¶§
+  }else if(pos == 2){		//2번위치에 있을때
     u08 i2, j2;
 
     //port setup
@@ -936,7 +936,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
       }
       DigTemp = (u08)(DacDigData << 4 );
     }
-  }else if(pos == 3){		//3¹øÀ§Ä¡¿¡ ÀÖÀ»¶§
+  }else if(pos == 3){		//3번위치에 있을때
     u08 i3, j3;
 
     //port setup
@@ -955,7 +955,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
       DigTemp = (u08)(DacDigData << 4 );
     }
   }
-  else if(pos == 4){		//2¹øÀ§Ä¡¿¡ ÀÖÀ»¶§
+  else if(pos == 4){		//2번위치에 있을때
     u08 i4, j4;
 
     //port setup
@@ -974,7 +974,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
       DigTemp = (u08)(DacDigData << 4 );
     }
   }
-  else if(pos == 5){		//2¹øÀ§Ä¡¿¡ ÀÖÀ»¶§
+  else if(pos == 5){		//2번위치에 있을때
     u08 i5, j5;
 
     //port setup
@@ -998,7 +998,7 @@ void DacDigToAlog(u08 pos, u08 DacDigData, u08 DacOpcode)
 
 
 //////////////////////////////////////////////////////
-//¸®¸ðÄÜ ÇÔ¼öµé
+//리모콘 함수들
 
 u08 GetRemocon(void)
 {
@@ -1008,7 +1008,7 @@ u08 GetRemocon(void)
 
   ir_1 = ir_data[0];
   temp[0] = ~ir_data[1];
-  ird1 = ir_data[2];	//µ¥ÀÌÅ¸°ª ¸®ÅÏ
+  ird1 = ir_data[2];	//데이타값 리턴
   ird2 = ir_data[3];
 
   for(i=1;i<6; i++)
@@ -1032,7 +1032,7 @@ u08 GetRemocon(void)
 //---------------------------------------------------------
 void IrComm(void)
 {
-  if(IRReg&IrTimeFLAG){//timer0 ovf(ÁÖ±â 64 *2) = 128usec »ý¼º
+  if(IRReg&IrTimeFLAG){//timer0 ovf(주기 64 *2) = 128usec 생성
     IrRecv();
     IRReg &= ~IrTimeFLAG;
   } else {
@@ -1050,7 +1050,7 @@ void IrRecv(void)
   // DETECT SET
   if((1<<IR_RX_PIN)&inp(IRRxPORT)){
 
-    //ÀÌÀü »óÅÂ°¡ low ¸é	// set_FLAG   <===SET	// clear_FLAG <=== CLEAR
+    //이전 상태가 low 면	// set_FLAG   <===SET	// clear_FLAG <=== CLEAR
     if(IRReg & clear_d_FLAG){	IRReg |= set_d_FLAG;	IRReg &= ~clear_d_FLAG;
 
       if((2< c_count)&&(c_count <12 )){	T_count += 1;		//T
@@ -1069,19 +1069,19 @@ void IrRecv(void)
       s_count = 0;
     }
 
-    if(s_count >250);	else  s_count++;	// over flow ¹æÁö
+    if(s_count >250);	else  s_count++;	// over flow 방지
 
     c_count = 0;
 
     // DETECT LOW
   } else {
-    //ÀÌÀü »óÅÂ°¡ high¸é	// clear_FLAG <===SET	// set_FLAG   <=== CLEAR
+    //이전 상태가 high면	// clear_FLAG <===SET	// set_FLAG   <=== CLEAR
     if(IRReg & set_d_FLAG){
       IRReg |= clear_d_FLAG;
       IRReg &= ~set_d_FLAG;
 
       if     ((2< s_count)&&(s_count <6 )){		// T
-        // ¼Û½Å ¿Ï·á...
+        // 송신 완료...
         if((T_count ==32 )){
           T_data = ir_data[2];	IRReg |= IrRxdFLAG;
 
@@ -1093,7 +1093,7 @@ void IrRecv(void)
         if(T_count<=8){
           tmmp = T_count-1;				ir_data[0] = ir_data[0] |(1<<tmmp);
 
-          if(T_count == 8){					// ´ÙÀÚ°£ °ÔÀÓ¸ðµå µ¥ÀÌÅÍ...
+          if(T_count == 8){					// 다자간 게임모드 데이터...
             MultiCommData = ir_data[0];
             IRReg |= MULTIRXDFLAG;
           }
@@ -1106,7 +1106,7 @@ void IrRecv(void)
 
         } else if((T_count>24)&&(T_count<=32)){
           tmmp = T_count-25;				ir_data[3] = ir_data[3] |(1<<tmmp);
-          // ¼Û½Å¿Ï·á
+          // 송신완료
           if((T_count ==32 )){
             T_data = ir_data[2];	IRReg |= IrRxdFLAG;
             //						RComFlagReg &= ~ExclRxFLAG;
@@ -1133,7 +1133,7 @@ void IrRecv(void)
 
 
 /////////////////////////////////////////////////////////////
-//¸ðÅÍÇÔ¼ö
+//모터함수
 
 void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
 
@@ -1148,10 +1148,10 @@ void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
 
   if(sel_motor == 1) 			// right_motor
 	{
-      if(direction == 1){		// Á¤¹æÇâ
+      if(direction == 1){		// 정방향
         cbi(PORTB,4);
         sbi(PORTB,5);
-      }else if(direction == 0){// ¿ª¹æÇâ
+      }else if(direction == 0){// 역방향
         cbi(PORTB,5);
         sbi(PORTB,4);
       }
@@ -1165,10 +1165,10 @@ void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
 	}
   else if(sel_motor == 2)		// left_motor
 	{
-      if(direction == 1){		// Á¤¹æÇâ
+      if(direction == 1){		// 정방향
         cbi(PORTB,7);
         sbi(PORTB,6);
-      }else if(direction == 0){// ¿ª¹æÇâ
+      }else if(direction == 0){// 역방향
         cbi(PORTB,6);
         sbi(PORTB,7);
       }
@@ -1180,13 +1180,13 @@ void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
         cbi(PORTB,7);
       }
 	}
-  else if(sel_motor == 3)		// ¾çÂÊ¸ðÅÍ
+  else if(sel_motor == 3)		// 양쪽모터
 	{
-      if(direction == 1){		// Á¤¹æÇâ
+      if(direction == 1){		// 정방향
 
         cbi(PORTB,4);
         sbi(PORTB,5);
-      }else if(direction == 0){// ¿ª¹æÇâ
+      }else if(direction == 0){// 역방향
         cbi(PORTB,5);
         sbi(PORTB,4);
       }
@@ -1198,10 +1198,10 @@ void DcMotor_temp(u08 direction ,u08 sel_motor, u08 pwm_value){
         cbi(PORTB,5);
       }
 
-      if(direction == 1){		// Á¤¹æÇâ
+      if(direction == 1){		// 정방향
         cbi(PORTB,7);
         sbi(PORTB,6);
-      }else if(direction == 0){// ¿ª¹æÇâ
+      }else if(direction == 0){// 역방향
         cbi(PORTB,6);
         sbi(PORTB,7);
       }
@@ -1228,18 +1228,18 @@ void isr_pwm(void)
     cur_pwm[0] = org_pwm[0];
     cur_pwm[1] = org_pwm[1];
 
-    if(cur_pwm[0]){		// right µ¿ÀÛ
+    if(cur_pwm[0]){		// right 동작
       sbi(PORTE,4);
     }
-    if(cur_pwm[1]){		// left µ¿ÀÛ
+    if(cur_pwm[1]){		// left 동작
       sbi(PORTE,5);
     }
   }
 
-  if(pwm_cnt == cur_pwm[0]){		// right_Á¤Áö
+  if(pwm_cnt == cur_pwm[0]){		// right_정지
     cbi(PORTE,4);
   }
-  if(pwm_cnt == cur_pwm[1]){		// left_Á¤Áö
+  if(pwm_cnt == cur_pwm[1]){		// left_정지
     cbi(PORTE,5);
   }
 
@@ -1248,7 +1248,7 @@ void isr_pwm(void)
 //---------------------------------------------------------
 void PhotoSensorUpdate(void)
 {
-  static u08 timingcnt;	//ÀÐÀº ¼¾¼­°ªÀ» Ä«¿îÅÍ ½Ã°£ Áö¿¬À» ÁÜ
+  static u08 timingcnt;	//읽은 센서값을 카운터 시간 지연을 줌
 
   timingcnt++;
 
@@ -1256,21 +1256,21 @@ void PhotoSensorUpdate(void)
     timingcnt = 0;
 
   }else if(timingcnt == 14){
-    // ¼¾¼­ ¹ß±¤ ½ÃÀÛ
+    // 센서 발광 시작
     sbi(PORTC, SENS_TRIG);
 
   }else if(timingcnt == 15){
-    //¼¾¼­¼ö±¤, °ªÀÐÀ½
+    //센서수광, 값읽음
 
     //
     if(SensorDir == FORWARD){
-      ForwardPhotoSensor = inp(PINC)& 0x07;			//Àü¹æ¼¾¼­
+      ForwardPhotoSensor = inp(PINC)& 0x07;			//전방센서
     }else{
       DownwardPhotoSensor = //(inp(PINC)>>3)&0x07;
-        (~((inp(PINC)&( 0x38))>> 3))&0x07;	//ÇÏ¹æ¼¾¼­
+        (~((inp(PINC)&( 0x38))>> 3))&0x07;	//하방센서
     }
 
-    cbi(PORTC, SENS_TRIG);	//¼¾¼­ ¹ß±¤ ³¡
+    cbi(PORTC, SENS_TRIG);	//센서 발광 끝
 
   }
 }
@@ -1328,7 +1328,7 @@ void mSecDelay(unsigned int delay_ms)
 
 }
 
-//LCD °ü·ÃÇÔ¼ö
+//LCD 관련함수
 //////////////////////////////////////////////////////////////////////////////////////
 void lcd_port_init(void)
 {
@@ -1345,7 +1345,7 @@ void lcd_init(void)
   delay(625);       // Wait for more than 30ms
 
   command(LCD_SET_8); // Function Set
-  delay(63);			// 2ms Áö¿¬
+  delay(63);			// 2ms 지연
   command(LCD_SET_8);
   delay(63);
   command(LCD_D_ON);  // Display On/Off Control
@@ -1462,7 +1462,7 @@ u08 GetCds(int pos)
 
   tempCds = GetADC();				// AD start
 
-  if(tempCds < 20){								//2007.06.27 ¼öÁ¤
+  if(tempCds < 20){								//2007.06.27 수정
     return 0;   //Cds Sensor Read Failed
   }else if(tempCds <= ILLUMINANCE_LV1){
     return 1;
@@ -1473,7 +1473,7 @@ u08 GetCds(int pos)
   }else if(tempCds <= ILLUMINANCE_LV4){
     return 4;
   }else{
-    return 5;					//2007.06.27 ¼öÁ¤
+    return 5;					//2007.06.27 수정
   }
 }
 
@@ -1585,7 +1585,7 @@ void InitADC(void)
 {
 
   outp(BV(ADIF)|BV(ADEN)|BV(ADIE)|BV(ADPS0),ADCSRA);
-  outp(0,ADMUX);      //default channel ¼±ÅÃ
+  outp(0,ADMUX);      //default channel 선택
   ADCComplete = 1;
 }
 
@@ -1606,7 +1606,7 @@ u08 GetADC(void)
   return temp;
 }
 
-//ÃÊ±âÈ­ ·çÆ¾
+//초기화 루틴
 /////////////////////////////////////////////////////////////////////////////////////////////////
 void Initialize(void)
 {
@@ -1629,7 +1629,7 @@ void Initialize(void)
   lcd_port_init();
   lcd_init();
 
-  /*	// ÇÑ±Û ÆùÆ® ·Îµå
+  /*	// 한글 폰트 로드
     for (int i=0; i<8; i++){
 
     command(i | 0x40);

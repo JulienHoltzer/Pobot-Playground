@@ -35,7 +35,7 @@ static volatile BUFFER_DESC txdesc ;
 
     Déclenchée dès qu'un caractère est disponible dans le registre de réception
 */
-SIGNAL (SIG_UART_RECV) 
+ISR(USART_RX_vect) 
 {
     // lecture du caractère reçu
     char c = UDR ;
@@ -58,7 +58,7 @@ SIGNAL (SIG_UART_RECV)
 
     Déclenchée tant que le registre de transmission est vide
 */
-SIGNAL (SIG_UART_DATA) 
+ISR(USART_UDRE_vect) 
 {
     char c ;
 

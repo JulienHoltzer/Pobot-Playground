@@ -81,7 +81,7 @@ OBJDIR = .
 
 
 # List C source files here. (C dependencies are automatically generated.)
-SRC = $(TARGET).c usart.c Optimouse.c
+SRC = $(TARGET).c usart.c OptiMouse.c
 
 
 # List C++ source files here. (C dependencies are automatically generated.)

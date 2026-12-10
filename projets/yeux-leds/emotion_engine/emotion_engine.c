@@ -94,7 +94,8 @@ static void out_trame_create(uint8_t screen_id, uint16_t image_id)
 
 static void out_send(void)
 {
-	uartSendBuffer(trame,(u16)sizeof(trame));
+	// uartSendBuffer() est commentee dans AVRlib : on envoie la trame octet par octet
+	for (u16 i = 0; i < sizeof(trame); i++) uartSendByte(trame[i]);
   //while(uartSendBuffer((char*)trame,sizeof(trame))==FALSE);
 }
 

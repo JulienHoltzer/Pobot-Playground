@@ -88,7 +88,7 @@ void TimerInitialization(int val)
 void MoveBack()
 {
 	//Aller en marche arrière, c'est inactiver RELAY_1 et activer RELAY_2
-	PORTC &= (0 << RELAY_1);
+	PORTC &= ~(1 << RELAY_1);
 	PORTC |= (1 << RELAY_2);
 }
 //--------------------------------------------------------------------------
@@ -98,7 +98,7 @@ void MoveBack()
 void MoveForward()
 {
 	//Aller en marche avant, c'est inactiver RELAY_2 et activer RELAY_1
-	PORTC &= (0 << RELAY_2);
+	PORTC &= ~(1 << RELAY_2);
 	PORTC |= (1 << RELAY_1);
 }
 //--------------------------------------------------------------------------
@@ -113,13 +113,13 @@ void Stop()
 	int relay2 = PINC & _BV(RELAY_2);		//Lecture de la patte RELAY_2
 
 	//Si le bateau avance (RELAY_1 en travail, RELAY_2 en repos), on donne un petit coup de marche arrière (RELAY_1 en repos, RELAY_2 en travail) pour arrêter sa progression
-	if (relay1 == 1) {MoveBack(); _delay_ms(DELAY_STOP);}
+	if (relay1) {MoveBack(); _delay_ms(DELAY_STOP);}
 
 	//Sinon si le bateau recule (RELAY_2 en travail, RELAY_1 en repos), on donne un petit coup de marche avant (RELAY_2 en repos, RELAY_1 en travail) pour arrêter sa progression
-	else if (relay2 == 1) {MoveForward(); _delay_ms(DELAY_STOP);}
+	else if (relay2) {MoveForward(); _delay_ms(DELAY_STOP);}
 
 	//Puis on inactive RELAY_1 et RELAY_2
-	PORTC &= (0 << RELAY_1) & (0 << RELAY_2);
+	PORTC &= ~((1 << RELAY_1) | (1 << RELAY_2));
 }
 //--------------------------------------------------------------------------
 
@@ -127,8 +127,8 @@ void Stop()
 //Fonction Rotate-------------------------------------------------------------faux
 void Rotate(int delay)
 {
-	PORTB |= (1 << RUDDER); _delay_ms(delay);		//On active la patte du gouvernail pendant le délai souhaité
-	PORTB &= (0 << RUDDER);		//Puis on désactive la patte du gouvernail
+	PORTB |= (1 << RUDDER); for (int i = 0; i < delay; i++) _delay_ms(1);		//On active la patte du gouvernail pendant le délai souhaité
+	PORTB &= ~(1 << RUDDER);		//Puis on désactive la patte du gouvernail (corrigé : « &= (0 << RUDDER) » éteignait tout le port B)
 }
 //--------------------------------------------------------------------------
 

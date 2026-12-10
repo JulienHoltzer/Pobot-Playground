@@ -1,6 +1,7 @@
 #include <avr/io.h>
 #include <inttypes.h>
 #include <avr/interrupt.h>
+#include <util/atomic.h>
 
 #include "timers_2_conf.h"
 #include "timers_2.h"

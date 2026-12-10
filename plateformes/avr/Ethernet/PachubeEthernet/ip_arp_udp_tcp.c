@@ -30,13 +30,13 @@ static uint8_t wwwport_h=0;  // Note: never use same as TCPCLIENT_SRC_PORT_H
 #if defined (WWW_client)
 static uint8_t browsertype=0; // 0 = get, 1 = post
 static uint8_t client_state=0;
-static prog_char *client_additionalheaderline;
-static prog_char *client_method;
+static const char *client_additionalheaderline;
+static const char *client_method;
 static char *client_postval;
 static void (*client_browser_callback)(uint8_t,uint16_t);
-static prog_char *client_urlbuf;
+static const char *client_urlbuf;
 static char *client_urlbuf_var;
-static prog_char *client_hoststr;
+static const char *client_hoststr;
 // just lower byte, the upper byte is TCPCLIENT_SRC_PORT_H:
 static uint8_t tcpclient_src_port_l=1; 
 #define TCPCLIENT_SRC_PORT_H 11
@@ -465,7 +465,7 @@ void init_len_info(uint8_t *buf)
 // fill in tcp data at position pos. pos=0 means start of
 // tcp data. Returns the position at which the string after
 // this string could be filled.
-uint16_t fill_tcp_data_p(uint8_t *buf,uint16_t pos, const prog_char *progmem_s)
+uint16_t fill_tcp_data_p(uint8_t *buf,uint16_t pos, const char *progmem_s)
 {
         char c;
         // fill in tcp data at position pos
@@ -605,7 +605,7 @@ void www_server_reply(uint8_t *buf,uint16_t dlen)
 
 #if defined (WWW_client) || defined (NTP_client) ||  defined (WOL_client)
 // fill buffer with a prog-mem string
-void fill_buf_p(uint8_t *buf,uint16_t len, const prog_char *progmem_s)
+void fill_buf_p(uint8_t *buf,uint16_t len, const char *progmem_s)
 {
         while (len){
                 *buf= pgm_read_byte(progmem_s);
@@ -951,7 +951,7 @@ void client_syn(uint8_t *buf,uint8_t srcport,uint8_t dstport_h,uint8_t dstport_l
 // to know to which site you want to go.
 // statuscode is zero if the answer from the web server is 200 OK (e.g HTTP/1.1 200 OK)
 //
-void client_browse_url(prog_char *urlbuf, char *urlbuf_varpart, prog_char *hoststr,void (*callback)(uint8_t,uint16_t))
+void client_browse_url(const char *urlbuf, char *urlbuf_varpart, const char *hoststr,void (*callback)(uint8_t,uint16_t))
 {
         client_urlbuf=urlbuf;
         client_urlbuf_var=urlbuf_varpart;
@@ -967,7 +967,7 @@ void client_browse_url(prog_char *urlbuf, char *urlbuf_varpart, prog_char *hosts
 // postval is a string buffer which can only be de-allocated by the caller 
 // when the post operation was really done (e.g when callback was executed).
 // postval must be urlencoded.
-void client_http_post(prog_char *urlbuf, prog_char *hoststr, prog_char *additionalheaderline, prog_char *method, char *postval,void (*callback)(uint8_t,uint16_t))
+void client_http_post(const char *urlbuf, const char *hoststr, const char *additionalheaderline, const char *method, char *postval,void (*callback)(uint8_t,uint16_t))
 {
         client_urlbuf=urlbuf;
         client_hoststr=hoststr;

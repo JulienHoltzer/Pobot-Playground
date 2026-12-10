@@ -100,19 +100,19 @@ void cmdMoteursFunction(void);
 void cmdOdometresFunction(void);
 
 // boucle des traitements 
-void inline travailCyclique(void);
+static inline void travailCyclique(void);
 
 // calculs d'odométrie
-void inline calculPosition(void);
+static inline void calculPosition(void);
 
 // gestion des servomoteurs
-void inline gestionServos(void);
+static inline void gestionServos(void);
 
 // lecture I2C des informations des odomètres
-void inline readOdometres(void);
+static inline void readOdometres(void);
 
 // envoi I2C des consignes de vitesse et sens à la carte moteur
-void inline sendConsignesVitesses(void);
+static inline void sendConsignesVitesses(void);
 
 // envoi I2C du caractère suivant dans le parcours de la matrice 4x
 void afficheNextChar(void);
@@ -224,7 +224,7 @@ int main(void)
 /**
  *
  */
-void inline travailCyclique(void)
+static inline void travailCyclique(void)
 {
 	sbi(PORTA,0); // pour vérifier à l'oscillo les 50 ms
 	
@@ -405,7 +405,7 @@ void cmdOdometresFunction(void)
 	
 }
 
-void inline sendConsignesVitesses(void)
+static inline void sendConsignesVitesses(void)
 {
 	// initialisation du buffer à envoyer
 	localI2CBufferLength = 0;
@@ -427,7 +427,7 @@ void inline sendConsignesVitesses(void)
  *  - on n'utilise pas d'interruption
  * 	- on boucle jusqu'à avoir parcouru le créneau
  */ 
-void inline gestionServos(void)
+static inline void gestionServos(void)
 {
 	u08 subcompteur;
 	u16 compteur;
@@ -468,7 +468,7 @@ void inline gestionServos(void)
 /**
  *
  */
-void inline readOdometres(void)
+static inline void readOdometres(void)
 {
 	i2cMasterReceive(SLAVE_CODEUR_ADDR, sizeof(stOdo_Message), localI2CBuffer);
 	
@@ -482,7 +482,7 @@ void inline readOdometres(void)
 /**
  * Calculs d'odométrie
  */
-void inline calculPosition(void)
+static inline void calculPosition(void)
 {
 
 	double dAngle = 0;

@@ -135,7 +135,7 @@ volatile u08 ovf8ms_cnt = 0 ;
 volatile u08 rx_frame_cnt = 0 ;
 volatile u08 communication_lost = 0 ;
 
-SIGNAL(SIG_OVERFLOW0) {
+ISR(TIMER0_OVF_vect) {
 	if(++ovf8ms_cnt == OVFCNT_1SEC) {
 		// surveillance de la communication
 		communication_lost = (rx_frame_cnt == 0) ;
@@ -416,7 +416,7 @@ u08 winch_speed = 0;
  * ATTENTION : si la pin du signal du capteur est changée, modifier l'interrupt en conséquence
  */
 
-SIGNAL(SIG_INTERRUPT6) {
+ISR(INT6_vect) {
 //#define DEBOUNCE_LG
 #ifdef DEBOUNCE_LG
 	static u08 last_ovf8ms_cnt = 0 ;

@@ -32,7 +32,7 @@ u08 cur_servo = 0;
  Le passage à cette valeur déclenche le rebouclage du compteur, et
  correspond au début du créneau.
  */
-SIGNAL(SIG_OUTPUT_COMPARE1A) {
+ISR(TIMER1_COMPA_vect) {
 	// On monte la sortie du servo en cours de traitement (s'il est utilisé et activé)
 	if (_BV(cur_servo) & SERVOS_IN_USE & servo_enable_mask) {
 		PORT_SERVOS |= _BV(cur_servo);
@@ -56,7 +56,7 @@ SIGNAL(SIG_OUTPUT_COMPARE1A) {
  Le passage à cette valeur correspond à la fin du créneau pour
  le servo en cours.
  */
-SIGNAL(SIG_OUTPUT_COMPARE1B) {
+ISR(TIMER1_COMPB_vect) {
 	// on descend la sortie du servo en cours de traitement (sans effet sur un servo disabled, puisque le
 	// front montant n'a pas été généré)
 	PORT_SERVOS &= ~_BV(cur_servo);

@@ -61,6 +61,8 @@ FORMAT = ihex
 # Source Directory.
 SRCDIR	=	Source/
 OBJDIR  =	build/
+# Crée le dossier de compilation s'il n'existe pas (sinon « can't create build/*.o »)
+$(shell mkdir -p $(OBJDIR))
 
 # Target file name (without extension).
 TARGET 	= 	demoLCD

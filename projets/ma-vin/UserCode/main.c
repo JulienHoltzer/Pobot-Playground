@@ -70,7 +70,7 @@ bool GetMicVal(u08 nLevel)
     
     if(fMicSample){
        
-        ADC_CHANNEL(MIC_IN);				// Mic¸¦ ad ÄÁ¹öÅÍ·Î ¿¬°á 
+        ADC_CHANNEL(MIC_IN);				// Mic를 ad 컨버터로 연결 
         tempMic = GetADC();				// AD start	
         fMicSample = 0;	 	          
     }

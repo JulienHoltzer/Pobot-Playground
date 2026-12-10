@@ -12,9 +12,9 @@
 #define PAC3	SBIT(PORTC,3)
 #define PAC4	SBIT(PORTC,4)
 
-void inline allumer(void);
+static inline void allumer(void);
 
-void inline eteindre(void);
+static inline void eteindre(void);
 
 int main(void)
 {	
@@ -43,7 +43,7 @@ int main(void)
 	return 0;	
 }
 
-void inline allumer(void)
+static inline void allumer(void)
 {
 	// pourrait faire 100 lignes de ce genre :
 	
@@ -59,7 +59,7 @@ void inline allumer(void)
 	PAC4 = 1;
 }
 
-void inline eteindre(void)
+static inline void eteindre(void)
 {
 	/*
 	cbi(PORTC,4);	

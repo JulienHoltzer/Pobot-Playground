@@ -8,8 +8,8 @@
 #define LCD_ADDR	0xC6	// adresse I2C de l'écran LCD
 
 // local data buffer
-unsigned char localBuffer[] = "12345678901234567890";
-unsigned char localBufferLength = 0x20;
+static unsigned char localBuffer[] = "12345678901234567890";
+static unsigned char localBufferLength = 0x20;
 
 /**
  *

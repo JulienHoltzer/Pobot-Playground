@@ -68,7 +68,7 @@
 // section of your processor's datasheet for more information.
 
 // Interrupt Configuration
-#define ENC0_SIGNAL					SIG_INTERRUPT0	// Interrupt signal name
+#define ENC0_SIGNAL					INT0_vect	// Interrupt signal name
 #define ENC0_INT					INT0	// matching INTx bit in GIMSK/EIMSK
 #define ENC0_ICR					MCUCR	// matching Int. Config Register (MCUCR,EICRA/B)
 #define ENC0_ISCX0					ISC00	// matching Interrupt Sense Config bit0
@@ -94,7 +94,7 @@
 // section of your processor's datasheet for more information.
 
 // Interrupt Configuration
-#define ENC1_SIGNAL					SIG_INTERRUPT1	// Interrupt signal name
+#define ENC1_SIGNAL					INT1_vect	// Interrupt signal name
 #define ENC1_INT					INT1	// matching INTx bit in GIMSK/EIMSK
 #define ENC1_ICR					MCUCR	// matching Int. Config Register (MCUCR,EICRA/B)
 #define ENC1_ISCX0					ISC10	// matching Interrupt Sense Config bit0
