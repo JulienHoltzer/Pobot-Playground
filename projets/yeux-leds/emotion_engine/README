@@ -15,10 +15,10 @@ rs232 TX send the image to the screens in a trame format:
 
 
 function ("mode") to be implemented:
-         visé
+         visÃ©
          tire
          arriver au waypoint.
          fin de match
          ennuis
-         énerver l'adversaire
+         Ã©nerver l'adversaire
          bypass (? for debuging use the parameters as images lines)
