@@ -108,7 +108,6 @@ jobs:
             - projets/pobot-easy/arduino/VitesseServo2
             - projets/pobot-easy/arduino/VitesseServo3
             - projets/tourelle-servo/TourelleServo
-            - projets/tourelle-servo/TourelleServo_JHR
             - projets/zar-rp5/PremierTestRP5
             - projets/zar-rp5/SecondTestRP5
             - projets/zar-rp5/TestVitesseRP5
