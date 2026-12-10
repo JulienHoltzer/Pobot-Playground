@@ -30,7 +30,11 @@
 #ifndef WiiChuck_h
 #define WiiChuck_h
 
-#include "WProgram.h" 
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
+#include "WProgram.h"
+#endif 
 #include <Wire.h>
 #include <math.h>
 
@@ -72,8 +76,8 @@ class WiiChuck {
             cnt = 0;
             averageCounter = 0;
             Wire.beginTransmission (0x52);	// transmit to device 0x52
-            Wire.send (0x40);		// sends memory address
-            Wire.send (0x00);		// sends memory address
+            Wire.write(0x40);		// sends memory address
+            Wire.write(0x00);		// sends memory address
             Wire.endTransmission ();	// stop transmitting
             update();            
             for (i = 0; i<3;i++) {
@@ -94,7 +98,7 @@ class WiiChuck {
             Wire.requestFrom (0x52, 6);	// request data from nunchuck
             while (Wire.available ()) {
                 // receive byte as an integer
-                status[cnt] = _nunchuk_decode_byte (Wire.receive()); //
+                status[cnt] = _nunchuk_decode_byte (Wire.read()); //
                 cnt++;
             }
             if (cnt > 5) {
@@ -195,7 +199,7 @@ class WiiChuck {
         void _send_zero()
         {
             Wire.beginTransmission (0x52);	// transmit to device 0x52
-            Wire.send (0x00);		// sends one byte
+            Wire.write(0x00);		// sends one byte
             Wire.endTransmission ();	// stop transmitting
         }
 

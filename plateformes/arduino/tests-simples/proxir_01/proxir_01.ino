@@ -62,8 +62,8 @@ void loop()
   // préparer l'étape suivante en transférant l'état courant dans la mémoire
   memoire = courant;
 
-  Serial.print(0xff, BYTE);
-  Serial.print( (val >> 8) & 0xff, BYTE);
-  Serial.print( val & 0xff, BYTE);  
+  Serial.write(0xff);
+  Serial.write((val >> 8) & 0xff);
+  Serial.write(val & 0xff);  
  
 }

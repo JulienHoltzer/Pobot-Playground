@@ -2,7 +2,11 @@
 #ifndef _WII_MPLUS_H
 #define _WII_MPLUS_H
 
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
 #include "WProgram.h"
+#endif
 #include "Wire.h"
 
 class WiiMPlus {

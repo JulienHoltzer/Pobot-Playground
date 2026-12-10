@@ -6,7 +6,11 @@
 #ifndef _EASY_ROBOT_H
 #define _EASY_ROBOT_H
 
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
 #include "WProgram.h"
+#endif
 #include "Servo.h"
 
 // mechanical values

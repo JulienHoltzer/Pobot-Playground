@@ -6,13 +6,13 @@ void setup()
   Wire.begin(); // initialisation I2C
   //
   Wire.beginTransmission(2);
-  Wire.send(0x41);
-  Wire.send('2');
+  Wire.write(0x41);
+  Wire.write('2');
   Wire.endTransmission();
   //
   Wire.beginTransmission(2);
-  Wire.send(0x41);
-  Wire.send('E');
+  Wire.write(0x41);
+  Wire.write('E');
   Wire.endTransmission();
   //
 } 
@@ -21,11 +21,11 @@ void setup()
 void loop()
 {
   Wire.beginTransmission(0x02);
-  Wire.send(0x53);
+  Wire.write(0x53);
   Wire.endTransmission();
   Wire.requestFrom(0x02, 1);
   if( Wire.available() ) {
-    byte b = Wire.receive();
+    byte b = Wire.read();
     Serial.print(b); 
   }
   Serial.println();

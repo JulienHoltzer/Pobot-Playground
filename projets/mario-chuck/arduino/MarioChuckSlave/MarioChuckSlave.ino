@@ -1,4 +1,4 @@
-#include <MegaServo.h>
+#include <Servo.h>
 
 
 #define YEUX_MIN  42
@@ -16,7 +16,7 @@
 #define PITCH_MAX  135
 #define PITCH_MED  90
 
-MegaServo servo[4];
+Servo servo[4];
 
 int consigne[4];
 

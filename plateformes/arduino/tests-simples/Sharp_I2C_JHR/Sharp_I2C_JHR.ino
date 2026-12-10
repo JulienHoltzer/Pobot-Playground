@@ -45,41 +45,41 @@ void setup()
   Serial.println("Init Sharp");
   //
   Wire.beginTransmission(DIST_ADDR);
-  Wire.send(0x41);
-  Wire.send(0x33);
+  Wire.write(0x41);
+  Wire.write(0x33);
   Wire.endTransmission();
   //
   Wire.beginTransmission(DIST_ADDR);
-  Wire.send(DIST_REG_CMD);
-  Wire.send(DIST_CMD_ENERGIZED);
+  Wire.write(DIST_REG_CMD);
+  Wire.write(DIST_CMD_ENERGIZED);
   Wire.endTransmission();
   
   Serial.println("Demarrage OK");
   
   // Affichage de l'ID  
   Wire.beginTransmission(DIST_ADDR);
-  Wire.send(DIST_REG_DEVICEID);     
+  Wire.write(DIST_REG_DEVICEID);     
   Wire.endTransmission(); 
   delay(200);
   Wire.requestFrom(0x02,2);
   Serial.print("ID: ");
   while (Wire.available())
   {
-    Serial.print((int)Wire.receive(),HEX);
+    Serial.print((int)Wire.read(),HEX);
     Serial.print(" ");
   }
   Serial.println();
   
   // Affichage du type de module
   Wire.beginTransmission(DIST_ADDR);
-  Wire.send(DIST_REG_MODULE_TYPE);
+  Wire.write(DIST_REG_MODULE_TYPE);
   Wire.endTransmission();     
   delay(200);
   Wire.requestFrom(0x02,2);
   Serial.print("Module: ");
   while (Wire.available())
   {
-    Serial.print((int)Wire.receive(),HEX);
+    Serial.print((int)Wire.read(),HEX);
     Serial.print(" ");
   }
   Serial.println();
@@ -91,21 +91,21 @@ void loop()
 {
   Serial.print("> LSB: ");   
   Wire.beginTransmission(DIST_ADDR);
-  Wire.send(DIST_REG_DIST_LSB);    
+  Wire.write(DIST_REG_DIST_LSB);    
   Wire.endTransmission();
   Wire.requestFrom (0x03, 2);  
-  Serial.print((int)Wire.receive(),HEX);
+  Serial.print((int)Wire.read(),HEX);
   Serial.print(" ");
-  Serial.print((int)Wire.receive(),HEX);  
+  Serial.print((int)Wire.read(),HEX);  
   
   Serial.print("> MSB: ");   
   Wire.beginTransmission(DIST_ADDR);
-  Wire.send(DIST_REG_DIST_MSB);    
+  Wire.write(DIST_REG_DIST_MSB);    
   Wire.endTransmission();
   Wire.requestFrom (0x03, 2);  
-  Serial.print((int)Wire.receive(),HEX);
+  Serial.print((int)Wire.read(),HEX);
   Serial.print(" ");
-  Serial.print((int)Wire.receive(),HEX);  
+  Serial.print((int)Wire.read(),HEX);  
   
   Serial.println();
   delay(1000);

@@ -14,8 +14,8 @@ void loop()
 
   Serial.print("STOP  ");
   Wire.beginTransmission(0x02);
-  Wire.send(0x41);
-  Wire.send(0x00); 
+  Wire.write(0x41);
+  Wire.write(0x00); 
   Wire.endTransmission();
   
   // 2) attendre
@@ -23,8 +23,8 @@ void loop()
   
   Serial.print("START  ");  
   Wire.beginTransmission(0x02);
-  Wire.send(0x41);
-  Wire.send(0x02);
+  Wire.write(0x41);
+  Wire.write(0x02);
   Wire.endTransmission();
   
   // 3) lire  
@@ -37,7 +37,7 @@ void loop()
   Wire.requestFrom(0x03,8);
   while (Wire.available() > 0)
   {
-    Serial.print(Wire.receive(),HEX);
+    Serial.print(Wire.read(),HEX);
     Serial.print("-");
   }
   Serial.println();  

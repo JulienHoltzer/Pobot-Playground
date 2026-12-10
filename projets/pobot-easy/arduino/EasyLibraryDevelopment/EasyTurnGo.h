@@ -6,7 +6,11 @@
 #ifndef _EASY_TURNGO_H
 #define _EASY_TURNGO_H
 
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
 #include "WProgram.h"
+#endif
 #include "EasyRobot.h"
 #include "EasyOdo.h"
 

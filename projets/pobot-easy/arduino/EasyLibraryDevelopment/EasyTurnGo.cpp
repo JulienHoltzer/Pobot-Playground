@@ -26,9 +26,9 @@ void EasyTurnGo::avance(int value, int vitesse)
    count++;
    // affichage de la variable
    int val = 500+tgodo->tgvar;
-   Serial.print( 0xff, BYTE);
-   Serial.print( (val >> 8) & 0xff, BYTE);
-   Serial.print( val & 0xff, BYTE);
+   Serial.write(0xff);
+   Serial.write((val >> 8) & 0xff);
+   Serial.write(val & 0xff);
    }
    
    tgrobot->stopRobot();

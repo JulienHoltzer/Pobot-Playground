@@ -32,7 +32,11 @@
 #define WiiChuck_h
 
 
-#include "WProgram.h" 
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
+#include "WProgram.h"
+#endif 
 #include <Wire.h>
 #include <math.h>
 
@@ -102,7 +106,7 @@ private:
   void _send_zero()
   {
     Wire.beginTransmission (0x52);	// transmit to device 0x52
-    Wire.send (0x00);		// sends one byte
+    Wire.write(0x00);		// sends one byte
     Wire.endTransmission ();	// stop transmitting
   }
 

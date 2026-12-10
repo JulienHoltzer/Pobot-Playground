@@ -42,8 +42,8 @@ void nunchuck_init()
 { 
   Wire.begin();	                // join i2c bus as master
   Wire.beginTransmission(0x52);	// transmit to device 0x52
-  Wire.send(0x40);		// sends memory address
-  Wire.send(0x00);		// sends sent a zero.  
+  Wire.write(0x40);		// sends memory address
+  Wire.write(0x00);		// sends sent a zero.  
   Wire.endTransmission();	// stop transmitting
 }
 
@@ -52,7 +52,7 @@ void nunchuck_init()
 void nunchuck_send_request()
 {
   Wire.beginTransmission(0x52);	// transmit to device 0x52
-  Wire.send(0x00);		// sends one byte
+  Wire.write(0x00);		// sends one byte
   Wire.endTransmission();	// stop transmitting
 }
 
@@ -63,7 +63,7 @@ int nunchuck_get_data()
     Wire.requestFrom (0x52, 6);	// request data from nunchuck
     while (Wire.available ()) {
       // receive byte as an integer
-      nunchuck_buf[cnt] = nunchuk_decode_byte(Wire.receive());
+      nunchuck_buf[cnt] = nunchuk_decode_byte(Wire.read());
       cnt++;
     }
     nunchuck_send_request();  // send request for next data payload
@@ -145,9 +145,9 @@ void nunchuck_print_data()
   // la transformer
   val *= 4; // 0;255  --> 0;1000
 
-  Serial.print(0xff, BYTE);
-  Serial.print( (val >> 8) & 0xff, BYTE);
-  Serial.print( val & 0xff, BYTE);  
+  Serial.write(0xff);
+  Serial.write((val >> 8) & 0xff);
+  Serial.write(val & 0xff);  
   
   */
   i++;

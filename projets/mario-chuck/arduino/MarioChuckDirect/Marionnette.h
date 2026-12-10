@@ -2,7 +2,11 @@
 #ifndef MARIO_CHUCK_MARIONNETTE
 #define MARIO_CHUCK_MARIONNETTE
 
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
 #include "WProgram.h"
+#endif
 #include "Articulation.h"
 #include "WiiChuck.h"
 

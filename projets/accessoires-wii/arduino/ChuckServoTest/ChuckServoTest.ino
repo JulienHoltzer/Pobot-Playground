@@ -1,13 +1,13 @@
 #include "Servo.h"
-#include "SoftwareServo.h"
+#include <Servo.h>
 #include "Wire.h"
 #include "WiiChuck.h"
 
 Servo servGauche;
 Servo servDroite;
 
-SoftwareServo servBras;
-SoftwareServo servPince;
+Servo servBras;
+Servo servPince;
 
 WiiChuck chuck = WiiChuck();
 
@@ -51,6 +51,6 @@ void loop() {
   
   //  
   delay(50);
-  SoftwareServo::refresh();
+  // SoftwareServo::refresh(); inutile avec Servo (pilote par interruption)
 }
 

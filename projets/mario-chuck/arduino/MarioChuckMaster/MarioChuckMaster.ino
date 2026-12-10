@@ -66,7 +66,7 @@ void loop()
   {
     lastRoll = roll;
     Serial.print('r');
-    Serial.print(roll,BYTE);    
+    Serial.write(roll);    
   }
   
   int pitch = (chuck.readPitch())/10;
@@ -74,7 +74,7 @@ void loop()
   {
     lastPitch = pitch;
     Serial.print('p');
-    Serial.print(pitch,BYTE);    
+    Serial.write(pitch);    
   }
 
  

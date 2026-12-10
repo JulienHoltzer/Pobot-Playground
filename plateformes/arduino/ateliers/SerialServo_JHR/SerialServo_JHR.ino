@@ -1,12 +1,11 @@
-#include "SoftwareServo.h"
+#include <Servo.h>
 
-SoftwareServo servo1;
+Servo servo1;
 
 void setup()
 {
   pinMode(13,OUTPUT);
-  servo1.attach(5);
-  servo1.setMaximumPulse(2200);
+  servo1.attach(5, 544, 2200); // ancien setMaximumPulse(2200)
   Serial.begin(9600);
   Serial.println();
   Serial.println("Ready");
@@ -33,5 +32,5 @@ void loop()
     }
   }
   delay(20);
-  SoftwareServo::refresh();
+  // SoftwareServo::refresh(); inutile avec Servo (pilote par interruption)
 }

@@ -20,9 +20,9 @@ void loop()
   static int v = 0; // l'angle souhaité
   //
   int val = analogRead(0);
-  Serial.print( 0xff, BYTE);
-  Serial.print( (val >> 8) & 0xff, BYTE);
-  Serial.print( val & 0xff, BYTE);
+  Serial.write(0xff);
+  Serial.write((val >> 8) & 0xff);
+  Serial.write(val & 0xff);
   //
   if ( Serial.available()) {
     // récupérer le caractère suivant disponible sur la liaison série

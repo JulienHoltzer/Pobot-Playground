@@ -3,7 +3,7 @@
 
 #include "Sequences.h"
 
-// à partir de combien de millisecondes on passe en mode automatique (5000 = 5 secondes)
+// À partir de combien de millisecondes on passe en mode automatique (5000 = 5 secondes)
 #define DELAY_SWITCHMODE  5000
 
 #define FORWARD  0

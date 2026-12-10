@@ -4,14 +4,14 @@
 
 void WiiMPlus::wmpOn(){
   Wire.beginTransmission(0x53); //WM+ starts out deactivated at address 0x53
-  Wire.send(0xfe); //send 0x04 to address 0xFE to activate WM+
-  Wire.send(0x04);
+  Wire.write(0xfe); //send 0x04 to address 0xFE to activate WM+
+  Wire.write(0x04);
   Wire.endTransmission(); //WM+ jumps to address 0x52 and is now active
 }
 
 void WiiMPlus::wmpSendZero(){
   Wire.beginTransmission(0x52); //now at address 0x52
-  Wire.send(0x00); //send zero to signal we want info
+  Wire.write(0x00); //send zero to signal we want info
   Wire.endTransmission();
 }
 
@@ -22,7 +22,7 @@ void WiiMPlus::calibrateZeroes(boolean debug){
     wmpSendZero();
     Wire.requestFrom(0x52,6);
     for (int i=0;i<6;i++){
-      data[i]=Wire.receive();
+      data[i]=Wire.read();
     }
     accY += ((data[3]>>2)<<8) + data[0]; //average 10 readings
     accP += ((data[4]>>2)<<8) + data[1];
@@ -49,7 +49,7 @@ void WiiMPlus::receiveData(){
   wmpSendZero(); //send zero before each request (same as nunchuck)
   Wire.requestFrom(0x52,6); //request the six bytes from the WM+
   for (int i=0;i<6;i++){
-    data[i]=Wire.receive();
+    data[i]=Wire.read();
   }
   yaw=((data[3]>>2)<<8)+data[0]-yaw0; 
   pitch=((data[4]>>2)<<8)+data[1]-pitch0; 

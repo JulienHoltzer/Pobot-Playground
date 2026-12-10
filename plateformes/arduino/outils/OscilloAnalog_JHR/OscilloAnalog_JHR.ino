@@ -30,7 +30,7 @@ void setup() {
 
 void loop() {
   int val = analogRead(ANALOG_IN);
-  Serial.print( 0xff, BYTE);
-  Serial.print( (val >> 8) & 0xff, BYTE);
-  Serial.print( val & 0xff, BYTE);
+  Serial.write(0xff);
+  Serial.write((val >> 8) & 0xff);
+  Serial.write(val & 0xff);
 }

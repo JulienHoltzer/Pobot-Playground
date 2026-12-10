@@ -2,15 +2,19 @@
 #ifndef MARIO_CHUCK_ARTICULATION
 #define MARIO_CHUCK_ARTICULATION
 
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
 #include "WProgram.h"
-#include <MegaServo.h>
+#endif
+#include <Servo.h>
 
 class Articulation
 {
 
 private:
 
-  MegaServo servo;
+  Servo servo;
 
   // on ne stocke que les valeurs intéressantes
 

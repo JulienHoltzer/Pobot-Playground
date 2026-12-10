@@ -39,15 +39,15 @@ void setup()
 
     // premier octet
     Wire.beginTransmission(ADRESSE); 
-    Wire.send(0xF0); // adresse
-    Wire.send(0x55); // donnée.
+    Wire.write(0xF0); // adresse
+    Wire.write(0x55); // donnée.
 
     // si le premier est passé, on essaie le second
     if (Wire.endTransmission() == 0) 
     {
       Wire.beginTransmission(ADRESSE);
-      Wire.send(0xFB); 
-      Wire.send(0x00); 
+      Wire.write(0xFB); 
+      Wire.write(0x00); 
       // on teste le second
       if (Wire.endTransmission() == 0) 
       {
@@ -66,12 +66,12 @@ void loop()
 
   for(int i = 0; (i < 6) && Wire.available (); i++)
   {
-    outbuf[i] = Wire.receive();
+    outbuf[i] = Wire.read();
   }
 
   // Vider le buffer I2C
   while (Wire.available()) {
-    Wire.receive();
+    Wire.read();
   }
 
   // Afficher les valeurs du Nunchuck
@@ -85,7 +85,7 @@ void loop()
   for(byte i = 0; i < 3; i++)
   {
     Wire.beginTransmission(ADRESSE); 
-    Wire.send(0x00);
+    Wire.write(0x00);
     Wire.endTransmission(); 
   }
   

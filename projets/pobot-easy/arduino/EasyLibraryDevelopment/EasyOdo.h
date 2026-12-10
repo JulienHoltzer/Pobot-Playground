@@ -10,7 +10,11 @@
 #define RAD_TO_DEG(r)  ((float)r*180.0/PI)
 #define DEG_TO_RAD(d)  ((int)d*PI/180.0)
 
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
 #include "WProgram.h"
+#endif
 
 #include "EasyRobot.h"
 

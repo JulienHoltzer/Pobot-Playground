@@ -1,4 +1,8 @@
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
 #include "WProgram.h"
+#endif
 
 // sur la carte Roméo, le moteur A est sur D4 et D5
 // et le moteur B est sur D6 et D7

@@ -57,14 +57,14 @@ void loop()
     int val = analogRead(0);
 
     // envoyer sur la liaison série
-    Serial.print( 0xff, BYTE);
-    Serial.print( (position >> 8) & 0xff, BYTE);
-    Serial.print( position & 0xff, BYTE);
+    Serial.write(0xff);
+    Serial.write((position >> 8) & 0xff);
+    Serial.write(position & 0xff);
     
     Serial.print( (sens==LEFT?0x00:0x01) );
        
-    Serial.print( (val >> 8) & 0xff, BYTE);
-    Serial.print( val & 0xff, BYTE);
+    Serial.write((val >> 8) & 0xff);
+    Serial.write(val & 0xff);
     Serial.println();
   }
 

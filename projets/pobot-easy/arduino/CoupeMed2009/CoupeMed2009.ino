@@ -9,7 +9,6 @@
  */
 
 #include <Servo.h>
-#include <SoftwareServo.h>
 #include <MsTimer2.h>
 
 // constantes indiquant la position (en degrés) neutre (roue immobile)
@@ -23,8 +22,8 @@
 Servo servG;
 Servo servD;
 
-SoftwareServo servP;
-SoftwareServo servB;
+Servo servP;
+Servo servB;
 
 // vitesses (entre -100 et 100)
 int vg;
@@ -97,7 +96,7 @@ void loop()
     Serial.flush();
   //}
   delay(20);
-  SoftwareServo::refresh();
+  // SoftwareServo::refresh(); inutile avec Servo (pilote par interruption)
   
   cpt++;
   // traitement de l'envoi d'infos toutes les secondes

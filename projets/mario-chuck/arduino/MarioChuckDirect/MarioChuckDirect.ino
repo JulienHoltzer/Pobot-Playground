@@ -1,5 +1,5 @@
 #include <Wire.h>
-#include <MegaServo.h>
+#include <Servo.h>
 
 #include "Marionnette.h"
 #include "WiiChuck.h"
