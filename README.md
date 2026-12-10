@@ -138,12 +138,18 @@ Les corrections sont détaillées dans les messages de commit. En résumé :
 1. `plateformes/avr/TestMyAVR` et `plateformes/avr/AvrX_LCD` : quel
    microcontrôleur visaient-ils (le Makefile dit ATmega8, le code utilise le
    port A d'un ATmega16/32) ?
-2. Licence : le dépôt n'en indique pas. Certains fichiers (Pobot Easy)
-   mentionnent la licence MIT ; faut-il l'appliquer à tout le dépôt, en
-   accord avec l'association et les autres auteurs (Eric Pascual, Fabrice
-   Rubino…) ?
-3. Faut-il proposer ces changements au dépôt de l'association
-   (pobot/Pobot-Playground) ?
+2. Faut-il proposer ces changements au dépôt de l'association
+   (pobot/Pobot-Playground) ? Ce dépôt n'a plus bougé depuis novembre 2011 ;
+   l'organisation GitHub `pobot` a eu une dernière activité en novembre 2022
+   (`nono_2022`). À voir avec l'association, joignable par le formulaire de
+   contact de <https://www.pobot.org>.
+
+## Licence
+
+Le code écrit par Pobot est publié sous licence MIT (voir [LICENSE](LICENSE)),
+décision de Julien Holtzer, président de l'association à l'époque et auteur
+de la plupart des programmes. Les bibliothèques tierces et les fichiers
+recopiés d'autres auteurs gardent leur propre licence (liste dans `LICENSE`).
 
 ## Historique des choix
 
