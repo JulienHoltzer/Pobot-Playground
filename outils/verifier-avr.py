@@ -20,6 +20,12 @@ import sys
 import tempfile
 
 
+# Avertissements devenus des erreurs dans GCC 14 : on les active aussi avec
+# les compilateurs plus anciens pour obtenir le même résultat partout.
+ERREURS_GCC14 = ["-Werror=implicit-function-declaration", "-Werror=implicit-int",
+                 "-Werror=incompatible-pointer-types", "-Werror=int-conversion"]
+
+
 def lire_makefile(chemin, avrlib):
     """Retourne les variables du Makefile et une fonction d'expansion $(VAR)."""
     texte = open(chemin, encoding="latin-1").read().replace("\\\n", " ")
@@ -77,7 +83,8 @@ def verifier(dossier, avrlib):
         cpp = src.endswith(".cpp")
         obj = os.path.join(sortie, os.path.basename(src) + ".o")
         cmd = ["avr-g++" if cpp else "avr-gcc", "-mmcu=" + mcu, "-Os", "-Wall"]
-        cmd += [] if cpp else ["-std=gnu99"]
+        cmd += ["-fno-common"]  # comportement par défaut depuis GCC 10
+        cmd += [] if cpp else ["-std=gnu99"] + ERREURS_GCC14
         cmd += ["-c", src, "-o", obj] + options
         r = subprocess.run(cmd, cwd=dossier, capture_output=True, text=True)
         if r.returncode:

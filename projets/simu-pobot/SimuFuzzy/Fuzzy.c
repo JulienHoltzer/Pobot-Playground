@@ -10,6 +10,11 @@
 #include <stdio.h>
 #include "Fuzzy.h"
 
+// Définitions des tableaux déclarés « extern » dans Fuzzy.h
+float fuzzy_inputs[8][8];
+float fuzzy_outputs[4][8];
+float rule_strengths[64];
+
 int	num_inputs = 4;
 int	num_outputs = 2;
 int	num_rules = 12;

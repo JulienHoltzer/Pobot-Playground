@@ -18,6 +18,7 @@ plateformes/avr/TestOptimization
 projets/coupe-de-france-2006/CarteMoteurs
 projets/coupe-de-france-2008/CarteMoteurs
 projets/coupe-de-france-2008/CarteOdo
+projets/coupe-de-france-2008/CartePrincipale
 projets/coupe-de-france-2008/CarteTelecommande
 projets/ma-vin/Mavin_FdS2008
 projets/ma-vin/Mavin_TestSimple

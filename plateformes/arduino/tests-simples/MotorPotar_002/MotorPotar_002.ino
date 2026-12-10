@@ -81,10 +81,10 @@ void setup()
 
 void loop ()
 {
-    while (serialAvailable())
+    while (Serial.available())
     {
-	cmdChar = serialRead ();
-	printByte (cmdChar);
+	cmdChar = Serial.read();
+	Serial.write(cmdChar);
 	switch (cmdChar)
 	{
 	  case 13 : // retour chariot commande

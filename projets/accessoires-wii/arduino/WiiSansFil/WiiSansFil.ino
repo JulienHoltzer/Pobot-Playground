@@ -4,7 +4,7 @@
 #define ADRESSE  0x52
 
 #include <Wire.h>
-#include <utility\twi.h>
+#include <utility/twi.h>
 
 // tableau de stockage en sortie
 int outbuf[6]; 

@@ -24,9 +24,9 @@ struct Rule {
 	int             consequent[8];
 };
 
-float           fuzzy_inputs[8][8];
-float           fuzzy_outputs[4][8];
-float           rule_strengths[64];
+extern float           fuzzy_inputs[8][8];
+extern float           fuzzy_outputs[4][8];
+extern float           rule_strengths[64];
 
 void    fuzzy_step(float *, float *);
 void    fuzzify_input(int, float);

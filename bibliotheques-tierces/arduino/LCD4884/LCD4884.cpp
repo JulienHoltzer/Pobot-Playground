@@ -6,7 +6,11 @@ extern "C"
 {
 #include <avr/pgmspace.h>
 #include <avr/io.h>
+#if ARDUINO >= 100
+#include "Arduino.h"
+#else
 #include "WConstants.h"
+#endif
 }
 
 

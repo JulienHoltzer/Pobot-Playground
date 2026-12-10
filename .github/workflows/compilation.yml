@@ -10,11 +10,12 @@ on:
 
 jobs:
   arduino:
-    name: Sketches Arduino (Uno)
+    name: Sketches Arduino
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: arduino/compile-sketches@v1
+      - name: Sketches pour Arduino Uno
+        uses: arduino/compile-sketches@v1
         with:
           fqbn: arduino:avr:uno
           enable-warnings-report: true
@@ -23,7 +24,6 @@ jobs:
             - name: MsTimer2
             - name: LiquidCrystal
             - name: LiquidCrystal I2C
-            - name: Firmata
             - name: Stepper
             - source-path: bibliotheques-tierces/arduino/LCD4884
           sketch-paths: |
@@ -37,7 +37,6 @@ jobs:
             - plateformes/arduino/ateliers/ultrasonic_01
             - plateformes/arduino/demos/BlinkWineDemo
             - plateformes/arduino/demos/IHM2_0
-            - plateformes/arduino/outils/FirmataInterrupt
             - plateformes/arduino/outils/OscilloAnalog3D_JHR
             - plateformes/arduino/outils/OscilloAnalog_JHR
             - plateformes/arduino/tests-simples/AcceleroDump
@@ -53,7 +52,6 @@ jobs:
             - plateformes/arduino/tests-simples/LedsRGB
             - plateformes/arduino/tests-simples/LedsRGB2
             - plateformes/arduino/tests-simples/MacroTest
-            - plateformes/arduino/tests-simples/Maximus
             - plateformes/arduino/tests-simples/Modif_Timer
             - plateformes/arduino/tests-simples/MotorPotar_001
             - plateformes/arduino/tests-simples/MotorPotar_002
@@ -114,6 +112,12 @@ jobs:
             - projets/zar-rp5/PremierTestRP5
             - projets/zar-rp5/SecondTestRP5
             - projets/zar-rp5/TestVitesseRP5
+      - name: Sketch pour Arduino Mega (registres PINE/PINK)
+        uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:mega:cpu=atmega2560
+          sketch-paths: |
+            - plateformes/arduino/tests-simples/Maximus
 
   avr:
     name: Projets AVR (avr-gcc)

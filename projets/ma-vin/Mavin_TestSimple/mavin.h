@@ -666,7 +666,7 @@ void ClkTickFunc(void)
 {		// 진입주기 64uSec
 	
 	static u08 tickcnt  = 0;
-	static CLKTickCnt = 0;	
+	static int CLKTickCnt = 0;	
   	static u08 sec6cnt = 0;
   	
  

@@ -13,7 +13,7 @@
 #include "math.h"
 
 #include "lcd03.h"		// include lcd03
-#include "Fuzzy.h"		// include Fuzzy
+// #include "Fuzzy.h" : logique floue non utilisée ici (voir testfuzzy.c)
 
 /** Définition des constantes **/
 

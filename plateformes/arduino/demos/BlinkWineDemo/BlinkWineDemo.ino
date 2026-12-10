@@ -104,10 +104,10 @@ void loop()
     }    
   }  
   // changer les inputs
-  while (serialAvailable())
+  while (Serial.available())
   {
-    cmdChar = serialRead ();
-    printByte (cmdChar);        
+    cmdChar = Serial.read();
+    Serial.write(cmdChar);        
     switch (cmdChar)
     {
       case '0':  // tout éteint

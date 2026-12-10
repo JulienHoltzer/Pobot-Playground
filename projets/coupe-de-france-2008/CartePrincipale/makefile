@@ -28,7 +28,9 @@
 #  They will be compiled in the order you list them, so it's probably best
 #  to list $(TRG).c, your top-level target file, last.
 
-	SRC = $(AVRLIB)/timer.c $(AVRLIB)/buffer.c $(AVRLIB)/uart.c $(AVRLIB)/rprintf.c $(AVRLIB)/vt100.c $(AVRLIB)/cmdline.c $(AVRLIB)/i2c.c Fuzzy.c lcd03.c $(TRG).c
+	# Fuzzy.c retiré : principale.c ne l'utilise pas et ses tableaux (≈1,4 Ko)
+	# faisaient déborder les 2 Ko de RAM de l'ATmega32 (voir testfuzzy.c)
+	SRC = $(AVRLIB)/timer.c $(AVRLIB)/buffer.c $(AVRLIB)/uart.c $(AVRLIB)/rprintf.c $(AVRLIB)/vt100.c $(AVRLIB)/cmdline.c $(AVRLIB)/i2c.c lcd03.c $(TRG).c
 
 #put additional assembler source file here
 #  The ASRC line allows you to list files which contain assembly code/routines that

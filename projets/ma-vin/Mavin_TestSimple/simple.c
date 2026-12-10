@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "mavin.h"
 #include "ModuleFunction.h"
 
